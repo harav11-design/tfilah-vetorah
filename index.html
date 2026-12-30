@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d2240">
+<link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/icon-192.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="תפילה ותורה">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="תפילה ותורה יומי מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א, ושיעורי הרב צבי יהודה הכהן קוק זצ״ל לפרשת השבוע: סידורי תפילה בארבעה נוסחים, חוק לישראל, שיחות הרב צבי יהודה מחולקות לשישה ימים, זוהר יומי, הלכה יומית מהרמב״ם, פתגם יומי, השיעור השבועי, תקצירי הדף היומי, לוח עברי וזמני היום.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<title>תפילה ותורה יומי - מבית המדרש כתר שאול</title>
+<style>
+:root{
+  --bg:#f4f1e8; --card:#fffdf6; --ink:#1c2433; --muted:#5b6474;
+  --navy:#0d2240; --navy2:#16345e; --gold:#b8860b; --gold2:#d4af37;
+  --blue:#1450c8; --bluebg:#e3ecfd; --line:#ddd3ba; --btn:#0d2240; --btnink:#fff;
+  --readerbg:#fffdf6;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1220; --card:#131e33; --ink:#eef1f7; --muted:#a7b2c6;
+    --navy:#0a1a33; --navy2:#1b3a68; --gold:#d4af37; --gold2:#e6c65c;
+    --blue:#7aa7ff; --bluebg:#16294f; --line:#2a3c5e; --btn:#d4af37; --btnink:#0d2240;
+    --readerbg:#101a2e; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Frank Ruhl Libre","David Libre",David,"Times New Roman",serif;
+  font-size:19px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select{min-height:44px;font-family:inherit;cursor:pointer}
+a{color:var(--blue)}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px 40px}
+header.top{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;
+  padding:18px 14px 14px;text-align:center;border-bottom:4px solid var(--gold2)}
+header.top .rights{font-size:16px;font-weight:bold;color:var(--gold2);margin:0 0 10px;letter-spacing:.01em}
+header.top h1{margin:0;font-size:clamp(36px,9vw,52px);line-height:1.15;font-weight:bold}
+header.top .ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 10px;max-width:340px;color:var(--gold2)}
+header.top .ornament::before,header.top .ornament::after{content:"";height:1.5px;flex:1;background:linear-gradient(to left,transparent,var(--gold2),transparent)}
+header.top .ornament span{font-size:15px;line-height:1}
+header.top .beit{margin:0;font-size:clamp(23px,6vw,30px);line-height:1.3;font-weight:bold;color:var(--gold2)}
+header.top .dedication{margin:5px 0 0;font-size:clamp(18px,4.8vw,22px);line-height:1.4;color:#eef2fb}
+header.top .headed{margin:3px 0 0;font-size:clamp(18px,4.8vw,22px);line-height:1.4;color:#dbe4f5}
+.installbtn{display:block;width:min(520px,100%);margin:14px auto 2px;background:#c0392b;color:#fff;
+  border:0;border-radius:14px;font-size:22px;font-weight:bold;padding:14px 10px;min-height:56px}
+nav.chips{position:sticky;top:0;z-index:30;background:var(--bg);display:flex;gap:8px;
+  padding:10px 0;flex-wrap:wrap}
+nav.chips a{flex:0 0 auto;text-decoration:none;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-size:18px;font-weight:bold}
+section{margin-top:22px}
+section>h2{font-size:27px;margin:0 0 12px;color:var(--navy);border-bottom:2.5px solid var(--gold2);padding-bottom:5px}
+@media (prefers-color-scheme: dark){section>h2{color:var(--gold2)}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.today{text-align:center}
+.today .hdate{font-size:34px;font-weight:bold;line-height:1.25}
+.today .gdate{color:var(--muted);font-size:18px}
+.today .parasha{font-size:23px;margin-top:6px}
+.today .parasha b{color:var(--gold)}
+.special{margin-top:12px;border-radius:12px;padding:12px;font-size:20px;font-weight:bold;
+  background:var(--bluebg);color:var(--blue);border:2px solid var(--blue)}
+.special .yaaleh{font-weight:normal;font-size:21px;line-height:1.7;margin-top:8px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bigbtn{background:var(--btn);color:var(--btnink);border:0;border-radius:14px;
+  font-size:21px;font-weight:bold;padding:16px 8px;min-height:60px;width:100%}
+.bigbtn.alt{background:var(--card);color:var(--ink);border:2px solid var(--navy2)}
+.bigbtn.gold{background:var(--gold);color:#fff}
+.bigbtn small{display:block;font-size:15px;font-weight:normal;opacity:.85}
+a.bigbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.zmanim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.zman{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 10px;text-align:center}
+.zman .zn{font-size:16.5px;color:var(--muted)}
+.zman .zt{font-size:24px;font-weight:bold;direction:ltr}
+.zman.next{border:2.5px solid var(--gold);background:var(--bluebg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+select,input[type=text]{font-size:19px;padding:10px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font-family:inherit}
+.nusach{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.nusach button{border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:21px;font-weight:bold;padding:14px 6px;min-height:58px}
+.nusach button.on{background:var(--navy);color:#fff;border-color:var(--gold2)}
+.note{color:var(--muted);font-size:16.5px}
+.dafhead{font-size:25px;font-weight:bold}
+.linklist a{display:block;padding:13px 4px;font-size:20px;font-weight:bold;text-decoration:none;border-bottom:1px solid var(--line)}
+.linklist a:last-child{border-bottom:0}
+.linklist .d{display:block;font-weight:normal;font-size:16.5px;color:var(--muted)}
+/* reader */
+#reader{position:fixed;inset:0;z-index:60;background:var(--readerbg);display:none;flex-direction:column}
+#reader.open{display:flex}
+.rhead{background:var(--navy);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rhead .rt{font-size:21px;font-weight:bold;flex:1 1 auto}
+.rhead button{background:var(--gold2);color:#0d2240;border:0;border-radius:10px;
+  font-size:19px;font-weight:bold;padding:8px 16px;min-height:44px}
+.rhead select{max-width:46vw}
+.rbody{overflow-y:auto;padding:18px 16px 60px;max-width:820px;width:100%;margin:0 auto;
+  font-size:var(--rfs,24px);line-height:1.85;text-align:right}
+.rbody h3{font-size:1.15em;color:var(--gold);margin:1.1em 0 .35em;text-align:center}
+.rbody p{margin:.32em 0}
+.rbody p.s,.rbody .sm{font-size:.72em;color:var(--muted)}
+.rbody p.blue{color:var(--blue);font-weight:bold;background:var(--bluebg);
+  border-radius:10px;padding:8px 12px}
+.rbody .sumline{margin:.45em 0}
+.rbody .sumline b{color:var(--gold)}
+.rbody .vn{color:var(--gold);font-weight:bold}
+.rbody .tg{color:var(--muted)}
+.rbody .cm{font-size:.82em;color:var(--muted)}
+.rbody .cl{font-weight:bold;color:var(--gold)}
+.rbody .kv{font-size:.8em;color:var(--blue)}
+.chokdays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.chokdays button{border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:18px;font-weight:bold;padding:10px 4px;min-height:50px}
+.chokdays button.on{background:var(--navy);color:#fff;border-color:var(--gold2)}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+.modal h3{margin-top:0;font-size:24px}
+.modal ol{font-size:19px;line-height:1.7;padding-inline-start:24px}
+.loading{text-align:center;font-size:21px;padding:30px 0;color:var(--muted)}
+
+/* classic refinement */
+header.top{position:relative;padding-top:26px}
+header.top::after{content:"";position:absolute;inset:8px;border:1.5px solid rgba(212,175,55,.55);border-radius:4px;pointer-events:none}
+.prayer-icon{width:92px;height:92px;margin:4px auto 6px;display:block}
+.card{box-shadow:0 2px 10px rgba(13,34,64,.08)}
+section>h2{text-align:center;border-bottom:0;display:flex;align-items:center;gap:14px}
+section>h2::before,section>h2::after{content:"";flex:1;height:2px;background:linear-gradient(to left,transparent,var(--gold2),transparent)}
+.video-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.video-grid{grid-template-columns:1fr 1fr}}
+.video-card{border:2px solid var(--gold2);border-radius:18px;padding:16px;background:var(--card);box-shadow:0 3px 14px rgba(13,34,64,.10)}
+.video-card h3{margin:0 0 4px;font-size:26px;color:var(--navy);text-align:center}
+@media (prefers-color-scheme: dark){.video-card h3{color:var(--gold2)}}
+.video-sub{text-align:center;color:var(--muted);font-size:17px;margin:0 0 12px}
+.player{aspect-ratio:16/9;background:linear-gradient(160deg,var(--navy),var(--navy2));border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eef2fb;text-align:center;padding:18px;overflow:hidden}
+.player video{width:100%;height:100%;border-radius:14px;background:#000}
+.player .play{width:64px;height:64px;border:2.5px solid var(--gold2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.player .play svg{margin-inline-start:4px}
+.player p{margin:2px 0;font-size:19px;line-height:1.5}
+.player .small{font-size:16px;color:#c9d6ee}
+.archive{margin-top:12px}
+.archive h4{margin:0 0 6px;font-size:19px;color:var(--gold)}
+.archive button{display:block;width:100%;text-align:right;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:18.5px;margin-bottom:8px;color:var(--ink)}
+.archive button.on{border-color:var(--gold2);font-weight:bold}
+.archive .empty{color:var(--muted);font-size:17px;margin:4px 0}
+.player.portrait{aspect-ratio:9/16;max-height:74vh;max-width:430px;margin:0 auto}
+.player.portrait video{object-fit:contain}
+.nowplaying{text-align:center;font-size:22px;font-weight:bold;color:var(--navy);margin:0 0 10px}
+@media (prefers-color-scheme: dark){.nowplaying{color:var(--gold2)}}
+.vidnav{display:flex;gap:10px;margin-top:12px}
+.vidnav button{flex:1}
+.archive button .dur{float:left;color:var(--muted);font-size:16px;direction:ltr}
+.chok-dedication{text-align:center;font-size:20px;font-weight:bold;color:var(--gold);margin:2px 0 8px}
+footer{text-align:center;color:var(--muted);font-size:16px;margin-top:30px;line-height:1.7}
+/* ===== royal finish ===== */
+body{background:linear-gradient(180deg,#e9e2cf 0,var(--bg) 340px)}
+@media (prefers-color-scheme: dark){body{background:linear-gradient(180deg,#0a1830 0,var(--bg) 340px)}}
+header.top{
+  background:
+    linear-gradient(180deg,rgba(7,20,43,.88) 0%,rgba(10,30,61,.82) 55%,rgba(7,20,43,.92) 100%),
+    url(assets/kotel.svg) center 38%/cover no-repeat;
+  padding:30px 18px 24px;border-bottom:5px solid var(--gold2);
+  box-shadow:0 10px 34px rgba(7,20,43,.35)}
+header.top::after{inset:10px;border:2px solid rgba(212,175,55,.75);border-radius:6px;
+  box-shadow:inset 0 0 0 4px rgba(7,20,43,.35),inset 0 0 0 5.5px rgba(212,175,55,.45)}
+header.top h1{font-weight:900;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+header.top .beit{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+header.top .purple{margin:14px auto 0;max-width:640px;color:#d9b8ff;font-weight:bold;
+  font-size:clamp(19px,5vw,24px);line-height:1.55;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+.installbtn{background:linear-gradient(180deg,#d64541,#a93226);border:1.5px solid #f0c9a8;
+  box-shadow:0 6px 18px rgba(0,0,0,.35)}
+nav.chips{background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+@media (max-width:759px){nav.chips{position:static}section{scroll-margin-top:12px}}
+nav.chips a{box-shadow:0 2px 8px rgba(13,34,64,.10)}
+section>h2{font-weight:900}
+.card{border-radius:18px;box-shadow:0 4px 18px rgba(13,34,64,.10)}
+.bigbtn{border-radius:15px;box-shadow:0 3px 12px rgba(13,34,64,.18)}
+.bigbtn.gold{background:linear-gradient(180deg,#c99a1e,#9a7408)}
+.today{border:2px solid var(--gold2)}
+.pitgam{text-align:center;border:2px solid var(--gold2);
+  background:linear-gradient(180deg,var(--card),var(--bluebg))}
+.pitgam .pq{font-size:clamp(23px,6vw,29px);line-height:1.75;font-weight:500;margin:8px 0 4px}
+.pitgam .ps{font-size:15.5px;color:var(--muted);margin:0}
+.pitgam .pt{font-size:17px;color:var(--gold);font-weight:bold;margin:0}
+.royal-card{border:2px solid var(--gold2)}
+.progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(to left,var(--gold),var(--gold2))}
+section{scroll-margin-top:168px}
+
+/* ===== royal design + share/download ===== */
+body{background:
+  radial-gradient(circle at 15% 0,rgba(212,175,55,.16),transparent 34rem),
+  radial-gradient(circle at 88% 12rem,rgba(88,28,135,.10),transparent 30rem),
+  linear-gradient(180deg,#e7dcbd 0,var(--bg) 420px)}
+@media (prefers-color-scheme: dark){body{background:
+  radial-gradient(circle at 15% 0,rgba(212,175,55,.14),transparent 34rem),
+  radial-gradient(circle at 88% 12rem,rgba(124,58,237,.14),transparent 30rem),
+  linear-gradient(180deg,#08162e 0,var(--bg) 420px)}}
+header.top{padding:24px 18px 24px}
+header.top>*{position:relative;z-index:1}
+header.top .beit{color:#f3d97b}
+header.top .dedication,header.top .headed{color:#ffffff}
+header.top h1{font-size:clamp(34px,10.5vw,56px);color:#f6dc7d;
+  text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 22px rgba(212,175,55,.35);
+  white-space:normal;overflow-wrap:break-word}
+.prayer-icon{width:76px;height:76px;filter:drop-shadow(0 4px 14px rgba(212,175,55,.35))}
+header.top .purple{border-top:1px solid rgba(212,175,55,.55);border-bottom:1px solid rgba(212,175,55,.55);
+  padding:10px 8px;margin-top:18px}
+.royal-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(560px,100%);margin:20px auto 4px;position:relative;z-index:1}
+.royal-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border-radius:16px;padding:14px 8px 12px;min-height:76px;font-size:23px;font-weight:900;line-height:1.2;
+  border:2px solid #f0d98a;box-shadow:0 8px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .15s ease,box-shadow .15s ease}
+.royal-btn:active{transform:translateY(1px)}
+.royal-btn svg{width:27px;height:27px;margin-bottom:2px}
+.royal-btn small{font-size:14.5px;font-weight:600;opacity:.92}
+.royal-btn.share{background:linear-gradient(180deg,#f6e27a,#d4af37 55%,#a97e10);color:#14264a}
+.royal-btn.download{background:linear-gradient(180deg,#5b21b6,#3b1478 60%,#2a0e57);color:#fff7d6}
+.royal-btn.wide{width:100%}
+@media (max-width:520px){.royal-btn{font-size:19px;min-height:72px;padding:12px 4px 10px}.royal-btn small{font-size:13px}}
+nav.chips a{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#f7ecd0;border-color:rgba(212,175,55,.75)}
+nav.chips a:active{background:var(--gold);color:#14264a}
+.card{border-color:rgba(184,134,11,.55);box-shadow:0 6px 22px rgba(13,34,64,.12),inset 0 0 0 3px var(--card),inset 0 0 0 4px rgba(212,175,55,.35)}
+.today{background:linear-gradient(165deg,var(--navy2),var(--navy) 70%);color:#f4ecd2;border:2px solid var(--gold2)}
+.today .hdate{color:#f3d97b}
+.today .gdate{color:#c9d6ee}
+.today .parasha b{color:#f3d97b}
+section>h2{font-size:29px}
+.bigbtn{border:1.5px solid rgba(212,175,55,.65)}
+.spread-card{text-align:center;border:2px solid var(--gold2);
+  background:linear-gradient(180deg,var(--card),var(--bluebg))}
+.spread-card p{margin:4px 0 14px;font-size:20px}
+.spread-card .royal-actions{margin-top:0}
+.modal .box{border:2px solid var(--gold2);box-shadow:0 18px 50px rgba(0,0,0,.4),inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(212,175,55,.4)}
+.modal h3{text-align:center;color:var(--navy)}
+@media (prefers-color-scheme: dark){.modal h3{color:var(--gold2)}}
+.share-options{display:grid;gap:10px;margin-top:14px}
+.share-options a,.share-options button{display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:58px;border-radius:14px;font-size:21px;font-weight:bold;text-decoration:none;padding:12px}
+.share-wa{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;border:2px solid #bbf7d0}
+.share-copy{background:linear-gradient(180deg,#f6e27a,#d4af37);color:#14264a;border:2px solid #f0d98a}
+.share-system{background:linear-gradient(180deg,#5b21b6,#3b1478);color:#fff7d6;border:2px solid #c4b5fd;font-family:inherit}
+.share-options button{font-family:inherit;cursor:pointer;width:100%}
+.share-linkbox{margin-top:14px;text-align:center}
+.share-linkbox label{display:block;font-size:17px;font-weight:bold;margin-bottom:6px}
+.share-linkbox textarea{width:100%;direction:rtl;text-align:right;font-size:15px;line-height:1.45;
+  padding:10px 12px;border-radius:12px;border:2px solid rgba(184,134,11,.65);
+  background:var(--bg);color:var(--ink);resize:none;overflow-wrap:anywhere}
+.share-status{min-height:26px;text-align:center;font-size:17px;font-weight:bold;margin:10px 0 0;color:var(--navy)}
+@media (prefers-color-scheme: dark){.share-status{color:var(--gold2)}}
+footer{border-top:2px solid var(--gold2);padding-top:16px}
+@media (prefers-reduced-motion: reduce){.royal-btn{transition:none}html{scroll-behavior:auto}}
+
+/* ===== sichot + app polish ===== */
+:root{--purple:#5b21b6;--purple2:#7c3aed;--glass:rgba(13,34,64,.92)}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.bigbtn,.nusach button,.chokdays button,nav.chips a,.archive button{font-family:"Heebo",sans-serif}
+.bigbtn{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+.bigbtn:active{transform:scale(.98)}
+@media(hover:hover){.bigbtn:hover{filter:brightness(1.07)}nav.chips a:hover{filter:brightness(1.15)}}
+header.top{background:
+  linear-gradient(180deg,rgba(5,16,36,.90) 0%,rgba(10,30,61,.80) 52%,rgba(20,14,54,.90) 100%),
+  url(assets/kotel.svg) center 34%/cover no-repeat;
+  padding:28px 18px 26px;border-radius:0 0 28px 28px}
+header.top h1{background:linear-gradient(180deg,#fff3c4,#f3d97b 55%,#c99a1e);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.65))}
+header.top .sichot-line{margin:10px auto 0;max-width:640px;color:#e9d5ff;font-weight:bold;
+  font-size:clamp(19px,5vw,24px);line-height:1.5;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+header.top .memorial{display:flex;align-items:center;justify-content:center;gap:8px;
+  margin:14px auto 0;max-width:620px;color:#f7ecd0;font-size:15.5px;line-height:1.55;
+  background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.5);
+  border-radius:999px;padding:7px 16px;backdrop-filter:blur(4px)}
+header.top .memorial svg{flex:0 0 auto}
+.wrap{padding-bottom:118px}
+nav.chips{gap:7px;padding:12px 2px}
+nav.chips a{font-size:16.5px;padding:9px 15px;border-radius:999px}
+section{margin-top:30px}
+.card{border-radius:22px;padding:18px}
+.today{background:linear-gradient(155deg,#1b3a68,#0d2240 58%,#2a1454);border-radius:24px;
+  box-shadow:0 14px 34px rgba(13,34,64,.30),inset 0 0 0 3px rgba(212,175,55,.25)}
+.today .hdate{font-size:clamp(30px,7.5vw,38px)}
+.zman{border-radius:16px;padding:11px 8px;background:linear-gradient(180deg,var(--card),var(--bg))}
+.zman.next{background:linear-gradient(180deg,#f6e27a,#d4af37);color:#14264a;border-color:#fff3c4;
+  box-shadow:0 6px 18px rgba(184,134,11,.40)}
+.zman.next .zn{color:#3d2f05;font-weight:bold}
+.bigbtn{background:linear-gradient(180deg,var(--navy2),var(--navy))}
+.bigbtn.alt{background:linear-gradient(180deg,var(--card),var(--bg))}
+.bigbtn.gold{background:linear-gradient(180deg,#e0b93e,#b8860b 60%,#966f06);color:#fffdf0;
+  text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.nusach button,.chokdays button{border-radius:16px;transition:transform .12s ease,background .12s ease}
+.nusach button:active,.chokdays button:active{transform:scale(.97)}
+.nusach button.on,.chokdays button.on{background:linear-gradient(180deg,var(--navy2),var(--navy))}
+.video-card{border-radius:24px}
+.player{border-radius:20px;box-shadow:0 10px 28px rgba(13,34,64,.25)}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:8px}
+.archive-grid button{display:flex;flex-direction:column;align-items:center;gap:1px;
+  text-align:center;padding:10px 4px;border-radius:14px;margin:0}
+.archive-grid button b{font-size:19px;line-height:1.2}
+.archive-grid button .dur{float:none;font-size:13.5px}
+.archive-grid button.on{background:linear-gradient(180deg,#f6e27a,#d4af37);color:#14264a;border-color:#fff3c4}
+.archive-grid button.on .dur{color:#3d2f05}
+/* sichot */
+.sichot-card{border:2px solid var(--gold2);border-radius:24px;overflow:hidden;padding:0;
+  background:linear-gradient(180deg,var(--card),var(--bluebg))}
+.sichot-head{background:linear-gradient(150deg,#1b3a68,#0d2240 55%,#3b1478);color:#f7ecd0;
+  text-align:center;padding:20px 16px 16px}
+.sichot-head .sh-kicker{margin:0;color:#d9b8ff;font-weight:bold;font-size:17px}
+.sichot-head .sh-parasha{margin:2px 0 0;font-size:clamp(27px,7vw,34px);font-weight:900;color:#f3d97b;line-height:1.25}
+.sichot-head .sh-info{margin:4px 0 0;font-size:17.5px;color:#eef2fb}
+.sichot-body{padding:16px 18px 18px}
+.weekdays{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:2px 0 6px}
+.weekdays button{border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font-family:"Heebo",sans-serif;font-size:16.5px;font-weight:700;padding:9px 2px;min-height:52px;line-height:1.25}
+.weekdays button small{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.weekdays button.on{background:linear-gradient(180deg,#5b21b6,#3b1478);color:#fff7d6;border-color:var(--gold2);
+  box-shadow:0 6px 16px rgba(59,20,120,.35)}
+.weekdays button.on small{color:#e9d5ff}
+.weekdays button.today{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.sichot-progress{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.sichot-progress i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(to left,var(--purple2),var(--gold2));transition:width .35s ease}
+.sichot-title{text-align:center;font-size:clamp(24px,6.2vw,30px);font-weight:900;color:var(--navy);margin:0;line-height:1.35}
+@media (prefers-color-scheme: dark){.sichot-title{color:var(--gold2)}}
+.sichot-part{text-align:center;color:var(--purple);font-weight:bold;font-size:17px;margin:4px 0 10px}
+@media (prefers-color-scheme: dark){.sichot-part{color:#d9b8ff}}
+.sichot-text{font-size:clamp(21px,5.4vw,24px);line-height:1.85;text-align:right;margin:0}
+.sichot-source{text-align:center;color:var(--muted);font-size:15.5px;margin:14px 0 0;line-height:1.6}
+.sichot-actions{display:grid;gap:10px;margin-top:14px}
+@media(min-width:760px){.sichot-actions{grid-template-columns:1fr 1fr 1fr}}
+/* bottom tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1.5px solid rgba(212,175,55,.65);box-shadow:0 -8px 28px rgba(7,20,43,.35);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  transform:translateY(110%);transition:transform .3s ease}
+.tabbar.show{transform:none}
+.tabbar-inner{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:62px;padding:7px 2px 6px;color:#c9d6ee;text-decoration:none;background:none;border:0;
+  font-family:"Heebo",sans-serif;font-size:14.5px;font-weight:700;line-height:1.2;cursor:pointer}
+.tabbar svg{width:25px;height:25px}
+.tabbar a.on,.tabbar button.on{color:#f3d97b}
+.tabbar a:active,.tabbar button:active{color:#fff3c4}
+@media print{.tabbar{display:none}.wrap{padding-bottom:40px}}
+/* reader polish */
+.rhead{background:linear-gradient(150deg,#1b3a68,#0d2240 60%,#2a1454)}
+#rProgress{height:5px;background:rgba(212,175,55,.25)}
+#rProgress i{display:block;height:100%;width:0;background:linear-gradient(to left,var(--purple2),var(--gold2))}
+.rbody h3{display:flex;align-items:center;gap:14px}
+.rbody h3::before,.rbody h3::after{content:"";flex:1;height:1.5px;
+  background:linear-gradient(to left,transparent,var(--gold2),transparent)}
+.modal .box{border-radius:24px}
+@media (prefers-reduced-motion: reduce){
+  .bigbtn,.nusach button,.chokdays button,.sichot-progress i{transition:none}}
+@media (max-width:759px){section{scroll-margin-top:14px}}
+@media (max-width:640px){
+  header.top{padding:16px 14px 18px;border-radius:0 0 22px 22px}
+  header.top .rights{font-size:13.5px;margin-bottom:2px}
+  .prayer-icon{width:52px;height:52px;margin:2px auto 2px}
+  header.top h1{font-size:34px}
+  header.top .ornament{margin:6px auto 6px}
+  header.top .beit{font-size:22px}
+  header.top .dedication,header.top .headed{font-size:17.5px}
+  header.top .sichot-line{font-size:17.5px;margin-top:6px}
+  header.top .purple{font-size:16.5px;padding:7px 6px;margin-top:10px}
+  header.top .memorial{font-size:13.5px;padding:6px 12px;margin-top:10px}
+  .royal-actions{margin-top:12px;gap:9px}
+  .royal-btn{min-height:62px;font-size:17.5px;padding:9px 4px 8px}
+  .royal-btn svg{width:21px;height:21px}
+  .royal-btn small{font-size:12px}
+  .weekdays button{font-size:14.5px;min-height:50px}
+  .sichot-body{padding:14px 14px 16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <p class="rights">© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א</p>
+  <svg class="prayer-icon" viewBox="0 0 100 100" role="img" aria-label="סמל תפילה - כתר מעל סידור פתוח">
+    <path d="M28 26 L36 12 L46 22 L50 8 L54 22 L64 12 L72 26 Z" fill="none" stroke="#d4af37" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="36" cy="9" r="3" fill="#d4af37"/><circle cx="50" cy="5" r="3.4" fill="#d4af37"/><circle cx="64" cy="9" r="3" fill="#d4af37"/>
+    <path d="M50 44 C40 36 26 34 14 38 L14 82 C26 78 40 80 50 88 C60 80 74 78 86 82 L86 38 C74 34 60 36 50 44 Z" fill="rgba(212,175,55,.12)" stroke="#d4af37" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M50 44 L50 88" stroke="#d4af37" stroke-width="2.5"/>
+    <path d="M22 48 C30 45 38 46 44 50 M22 58 C30 55 38 56 44 60 M22 68 C30 65 38 66 44 70 M78 48 C70 45 62 46 56 50 M78 58 C70 55 62 56 56 60 M78 68 C70 65 62 66 56 70" fill="none" stroke="#e6c65c" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>
+  <h1>תפילה ותורה יומי</h1>
+  <div class="ornament" aria-hidden="true"><span>◆</span></div>
+  <p class="beit">מבית המדרש כתר שאול</p>
+  <p class="dedication">על שם רבי שאול נחמיאש זיע״א</p>
+  <p class="headed">בראשות הרה״ג יוסף אלנקווה שליט״א</p>
+  <p class="sichot-line">ושיעורי הרב צבי יהודה הכהן קוק זצ״ל לפרשת השבוע</p>
+  <p class="purple">להצלחת חיילי צבא ההגנה לישראל וכוחות הבטחון להצלחת כלל ישראל שיבנה המקדש במהרה בימינו אמן</p>
+  <p class="memorial"><svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1 C10.5 5 12 7.5 12 10.5 A4 4 0 1 1 4 10.5 C4 7.5 5.5 5 8 1Z" fill="#f3d97b"/><rect x="6.8" y="15" width="2.4" height="6" rx="1" fill="#d4af37"/></svg><span>נר לנשמת הורינו רבי חיים וסוזאן אנקאווא, רבי יצחק ושולמית לוזון, מנוחתם עדן</span></p>
+  <div class="royal-actions">
+    <button type="button" class="royal-btn share" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>שיתוף האפליקציה<small>שליחת הקישור לזיכוי הרבים</small></button>
+    <button type="button" class="royal-btn download" id="installBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>הורדת האפליקציה<small>הוספה למסך הבית</small></button>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="chips">
+  <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידור תפילה</a><a href="#limud">לימוד יומי</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#about">על האפליקציה</a>
+</nav>
+
+<section id="today">
+  <div class="card today">
+    <div class="hdate" id="hdate">…</div>
+    <div class="gdate" id="gdate"></div>
+    <div class="parasha" id="parasha"></div>
+    <div id="special"></div>
+  </div>
+  <div class="grid" id="quick"></div>
+  <div class="card" style="margin-top:14px">
+    <div class="row">
+      <b style="font-size:22px;flex:0 0 auto">זמני היום</b>
+      <select id="city" aria-label="בחירת עיר"></select>
+      <button class="bigbtn alt" id="geoBtn" style="flex:0 0 auto;padding:10px 16px;min-height:48px;font-size:18px">המיקום שלי</button>
+    </div>
+    <div class="zmanim" id="zmanim" style="margin-top:12px"></div>
+    <p class="note">הזמנים מחושבים לפי מיקום העיר שנבחרה (ברירת מחדל: ירושלים). סוף זמן קריאת שמע ותפילה לפי הגר״א, ומובא גם לפי המגן אברהם. לשבת וחג יש לנהוג לפי לוח העיר.</p>
+  </div>
+</section>
+
+<section id="pitgam">
+  <h2>פתגם יומי</h2>
+  <div class="card pitgam">
+    <p class="pt">מפתגמי הרב צבי יהודה הכהן קוק זצ״ל</p>
+    <p class="pq" id="pitgamQ">…</p>
+    <p class="ps" id="pitgamS"></p>
+    <p class="note" id="pitgamInfo" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<section id="sichot">
+  <h2>שיחות הרב צבי יהודה לפרשת השבוע</h2>
+  <div class="card sichot-card">
+    <div class="sichot-head">
+      <p class="sh-kicker">משיחות הרב צבי יהודה הכהן קוק זצ״ל</p>
+      <p class="sh-parasha" id="sichotParasha">פרשת השבוע</p>
+      <p class="sh-info" id="sichotInfo">שיחות הפרשה מחולקות לשישה ימים, מיום ראשון עד יום שישי</p>
+    </div>
+    <div class="sichot-body">
+      <div class="weekdays" id="sichotDays"></div>
+      <div class="sichot-progress" aria-hidden="true"><i id="sichotBar" style="width:0%"></i></div>
+      <h3 class="sichot-title" id="sichotTitle">…</h3>
+      <p class="sichot-part" id="sichotPart"></p>
+      <p class="sichot-text" id="sichotText">טוען את שיחת היום…</p>
+      <p class="sichot-source" id="sichotSource"></p>
+      <div class="sichot-actions">
+        <button class="bigbtn gold" id="sichotReadBtn">קריאת החלק של היום<small>באותיות גדולות, עם מעבר לימים</small></button>
+        <button class="bigbtn" id="sichotWeekBtn">כל השיחה<small>ששת החלקים ברצף, ראשון עד שישי</small></button>
+        <button class="bigbtn alt" id="sichotMoreBtn">שיחות נוספות לפרשה<small>עוד משיחות הרב צבי יהודה על הפרשה</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="siddur">
+  <h2>סידור תפילה</h2>
+  <div class="nusach" id="nusachBtns"></div>
+  <div class="grid" id="serviceBtns"></div>
+  <p class="note" id="siddurNote"></p>
+</section>
+
+<section id="limud">
+  <h2>לימוד יומי</h2>
+  <div class="card">
+    <div class="dafhead">התנך היומי</div>
+    <p style="margin:6px 0">דף התנ״ך של היום, נפתח אוטומטית בדף היומי לפי התאריך העברי.</p>
+    <a class="bigbtn gold" href="https://muse.ai/s/htnk-hyvmy-rd7fvh33qxmh/pbbkUMgWaBohFH6bwTx3hWIaHpmMi2AV635f-0QWfZo" target="_blank" rel="noopener">פתיחת התנך היומי</a>
+  </div>
+  <div class="card">
+    <div class="dafhead" style="text-align:center">חוק לישראל</div>
+    <p class="chok-dedication">מתורת רבי שאול נחמיאש זיע״א</p>
+    <p style="margin:6px 0" id="chokInfo">…</p>
+    <button class="bigbtn gold" id="chokBtn">חוק לישראל של היום<small>תורה · נביאים · כתובים · משנה · גמרא · זוהר · הלכה · מוסר</small></button>
+    <div class="chokdays" id="chokDays"></div>
+    <button class="bigbtn alt" id="aliyahBtn" style="margin-top:10px">עליית התורה של היום</button>
+    <p class="note" id="chokNote"></p>
+  </div>
+  <div class="card">
+    <div class="dafhead" id="dafBavliHead">תקציר הדף היומי - בבלי</div>
+    <p style="margin:6px 0" id="dafBavliInfo">…</p>
+    <div class="grid">
+      <button class="bigbtn" id="sumBavliBtn">תקציר הדף מאת הרב</button>
+      <button class="bigbtn alt" id="sumBavliPrev">הדף הקודם</button>
+      <button class="bigbtn alt" id="sumBavliNext">הדף הבא</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="dafhead" id="dafYerHead">תקציר הדף היומי - ירושלמי</div>
+    <p style="margin:6px 0" id="dafYerInfo">…</p>
+    <div class="grid">
+      <button class="bigbtn" id="sumYerBtn">תקציר הדף מאת הרב</button>
+      <button class="bigbtn alt" id="sumYerPrev">הדף הקודם</button>
+      <button class="bigbtn alt" id="sumYerNext">הדף הבא</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="shiur">
+  <h2>השיעור השבועי</h2>
+  <div class="card royal-card">
+    <div class="dafhead" style="text-align:center">חמדת התורה - שיעורו השבועי של הרב</div>
+    <p class="chok-dedication">ואלה שמות בני ישראל - פרשת שמות</p>
+    <p style="margin:6px 0">תמלול השיעור השבועי של הרב יוסף אלנקווה שליט״א בפרשת השבוע, לקריאה באותיות גדולות, עם מעבר לפרקים.</p>
+    <button class="bigbtn gold" id="shiurBtn">קריאת תמלול השיעור השבועי<small>ואלה שמות בני ישראל - חומש הגאולה</small></button>
+    <div class="grid" style="margin-top:10px">
+      <a class="bigbtn" href="https://www.youtube.com/channel/UCfAwe_LiamGmzE830YT_3gw" target="_blank" rel="noopener">שיעורי הרב ביוטיוב<small>ערוץ לשכת הרב יוסף אלנקווה</small></a>
+      <a class="bigbtn alt" href="https://www.kolhalashon.com" target="_blank" rel="noopener">שיעורי הרב בקול הלשון<small>אתר קול הלשון</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="zohar">
+  <h2>זוהר יומי והלכה יומית מהרמב״ם</h2>
+  <div class="card royal-card">
+    <div class="dafhead" style="text-align:center">הזוהר היומי</div>
+    <p style="margin:6px 0" id="zoharInfo">…</p>
+    <button class="bigbtn gold" id="zoharBtn">הזוהר של היום<small>דף מהזוהר הקדוש לפרשת השבוע, נפתח כאן באפליקציה</small></button>
+    <div class="chokdays" id="zoharDays" style="grid-template-columns:repeat(4,1fr)"></div>
+    <p class="note" id="zoharNote"></p>
+  </div>
+  <div class="card royal-card">
+    <div class="dafhead" style="text-align:center">הלכה יומית מהרמב״ם</div>
+    <p style="margin:6px 0" id="rambamInfo">…</p>
+    <div class="progress" aria-hidden="true"><i id="rambamBar" style="width:0%"></i></div>
+    <p class="note" id="rambamProgress" style="margin-top:2px"></p>
+    <div class="grid">
+      <button class="bigbtn gold" id="rambamBtn">הפרק של היום</button>
+      <button class="bigbtn alt" id="rambamPrev">הפרק הקודם</button>
+      <button class="bigbtn alt" id="rambamNext">הפרק הבא</button>
+    </div>
+    <p class="note">פרק אחד ביום לפי הסדר, מתחילת משנה תורה: ספר המדע, הלכות יסודי התורה. דפוס ורשא־ווילנא.</p>
+  </div>
+</section>
+
+<section id="dvar">
+  <h2>דבר תורה יומי</h2>
+  <div class="video-grid" style="grid-template-columns:1fr">
+    <div class="video-card">
+      <h3>דבר תורה יומי מאת הרב</h3>
+      <p class="video-sub">סרטון קצר של הרב יוסף אלנקווה שליט״א, כשתי דקות, בכל יום</p>
+      <div class="player" id="dvarPlayer"></div>
+      <div class="archive" id="dvarArchive"></div>
+    </div>
+  </div>
+</section>
+
+<section id="halacha">
+  <h2>הלכה יומית</h2>
+  <div class="video-grid" style="grid-template-columns:1fr">
+    <div class="video-card">
+      <h3>הלכה יומית מאת הרב</h3>
+      <p class="video-sub">סרטוני הלכה יומית של הרב יוסף אלנקווה שליט״א ביוטיוב</p>
+      <p class="nowplaying" id="halachaNow"></p>
+      <div class="player" id="halachaPlayer"></div>
+      <div class="archive" id="halachaArchive"></div>
+    </div>
+  </div>
+</section>
+
+<section id="shiurim">
+  <h2>שיעורי הרב יוסף אלנקווה</h2>
+  <p class="note" style="font-size:18px">שיעורי הרב יוסף אלנקווה שליט״א ביוטיוב ובקול הלשון.</p>
+  <div class="card linklist">
+    <a href="https://www.youtube.com/channel/UCfAwe_LiamGmzE830YT_3gw" target="_blank" rel="noopener">לשכת הרב יוסף אלנקווה ביוטיוב<span class="d">שיעורי הדף היומי, פרשת השבוע ועוד</span></a>
+    <a href="https://www.kolhalashon.com" target="_blank" rel="noopener">קול הלשון<span class="d">שיעורי הרב בקול הלשון</span></a>
+    <a href="tel:+972732951268">קול הדף בקול הלשון - חיוג ישיר<span class="d">073-2951268 - הדף היומי בטלפון</span></a>
+  </div>
+</section>
+
+<section id="synagogues">
+  <h2>בתי כנסת בארץ</h2>
+  <div class="card linklist">
+    <a href="https://kavhalacha.co.il/?view=article&id=6241%3A%D7%9E%D7%90%D7%92%D7%A8-%D7%91%D7%AA%D7%99-%D7%9B%D7%A0%D7%A1%D7%AA&catid=452&limit=5&startat=1740" target="_blank" rel="noopener">מאגר בתי כנסת - קו ההלכה<span class="d">חיפוש לפי עיר וישוב, כתובת וטלפון הגבאי - אלפי בתי כנסת בארץ</span></a>
+    <a href="https://datinfo.co.il" target="_blank" rel="noopener">דתינפו<span class="d">חיפוש בית כנסת וזמני תפילה לפי מיקום, עדה וסגנון תפילה</span></a>
+    <a href="https://jewishresearchadvisory.com/categories/shuls-zmanim/israel" target="_blank" rel="noopener">בתי כנסת ומניינים בישראל<span class="d">רשימת בתי כנסת לפי ערים</span></a>
+  </div>
+  <p class="note">הרשימות מתעדכנות באתרים עצמם. מומלץ לברר זמני תפילה בטלפון לפני ההגעה.</p>
+</section>
+
+<section id="spread">
+  <h2>הפצה לזיכוי הרבים</h2>
+  <div class="card spread-card">
+    <p>מצוה להפיץ את האפליקציה לשימוש חינמי לזיכוי הרבים.</p>
+    <div class="royal-actions">
+      <button type="button" class="royal-btn share" id="shareBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>שיתוף האפליקציה<small>שליחת הקישור לזיכוי הרבים</small></button>
+      <button type="button" class="royal-btn download" id="installBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>הורדת האפליקציה<small>הוספה למסך הבית</small></button>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>על האפליקציה</h2>
+  <div class="card" id="aboutBox"></div>
+</section>
+
+<footer>
+  © כל הזכויות שמורות לרב יוסף אלנקווה שליט״א<br>
+  תפילה ותורה יומי - מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א
+</footer>
+</div>
+
+<nav class="tabbar" aria-label="ניווט ראשי">
+  <div class="tabbar-inner">
+    <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>היום</a>
+    <a href="#siddur" data-tab="siddur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5Z"/><path d="M12 6v14"/></svg>סידור</a>
+    <a href="#sichot" data-tab="sichot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>שיחות הרב</a>
+    <a href="#limud" data-tab="limud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>לימוד</a>
+    <button type="button" id="tabShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>שיתוף</button>
+  </div>
+</nav>
+
+<div id="reader" role="dialog" aria-modal="true">
+  <div class="rhead">
+    <button id="rBack">‹ חזרה</button>
+    <div class="rt" id="rTitle"></div>
+    <select id="rToc" aria-label="מעבר לפרק"></select>
+    <button id="rMinus" aria-label="הקטנת אות">א−</button>
+    <button id="rPlus" aria-label="הגדלת אות">א+</button>
+  </div>
+  <div id="rProgress" aria-hidden="true"><i></i></div>
+  <div class="rbody" id="rBody"></div>
+</div>
+
+<div class="modal" id="shareModal">
+  <div class="box">
+    <h3>שיתוף האפליקציה לזיכוי הרבים</h3>
+    <p style="text-align:center;margin:0">תפילה ותורה יומי מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>
+    <div class="share-options">
+      <a class="share-wa" id="shareWhatsApp" href="https://wa.me/?text=%D7%AA%D7%A4%D7%99%D7%9C%D7%94%20%D7%95%D7%AA%D7%95%D7%A8%D7%94%20%D7%99%D7%95%D7%9E%D7%99%20%D7%9E%D7%91%D7%99%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%A9%20%D7%9B%D7%AA%D7%A8%20%D7%A9%D7%90%D7%95%D7%9C%2C%20%D7%A2%D7%9C%20%D7%A9%D7%9D%20%D7%A8%D7%91%D7%99%20%D7%A9%D7%90%D7%95%D7%9C%20%D7%A0%D7%97%D7%9E%D7%99%D7%90%D7%A9%20%D7%96%D7%99%D7%A2%D7%B4%D7%90%2C%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%AA%20%D7%94%D7%A8%D7%94%D7%B4%D7%92%20%D7%99%D7%95%D7%A1%D7%A3%20%D7%90%D7%9C%D7%A0%D7%A7%D7%95%D7%95%D7%94%20%D7%A9%D7%9C%D7%99%D7%98%D7%B4%D7%90.%0A%D7%A1%D7%99%D7%93%D7%95%D7%A8%D7%99%20%D7%AA%D7%A4%D7%99%D7%9C%D7%94%20%D7%91%D7%90%D7%A8%D7%91%D7%A2%D7%94%20%D7%A0%D7%95%D7%A1%D7%97%D7%99%D7%9D%2C%20%D7%97%D7%95%D7%A7%20%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C%2C%20%D7%94%D7%AA%D7%A0%D7%9A%20%D7%94%D7%99%D7%95%D7%9E%D7%99%2C%20%D7%96%D7%95%D7%94%D7%A8%20%D7%99%D7%95%D7%9E%D7%99%2C%20%D7%A8%D7%9E%D7%91%D7%B4%D7%9D%20%D7%99%D7%95%D7%9E%D7%99%2C%20%D7%AA%D7%A7%D7%A6%D7%99%D7%A8%20%D7%94%D7%93%D7%A3%20%D7%94%D7%99%D7%95%D7%9E%D7%99%2C%20%D7%94%D7%9C%D7%9B%D7%94%20%D7%99%D7%95%D7%9E%D7%99%D7%AA%2C%20%D7%93%D7%91%D7%A8%20%D7%AA%D7%95%D7%A8%D7%94%20%D7%99%D7%95%D7%9E%D7%99%20%D7%95%D7%A4%D7%AA%D7%92%D7%9D%20%D7%99%D7%95%D7%9E%D7%99%20%D7%9E%D7%94%D7%A8%D7%91%20%D7%A6%D7%91%D7%99%20%D7%99%D7%94%D7%95%D7%93%D7%94%20%D7%A7%D7%95%D7%A7.%0A%D7%9E%D7%A6%D7%95%D7%94%20%D7%9C%D7%94%D7%A4%D7%99%D7%A5%20%D7%90%D7%AA%20%D7%94%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%9C%D7%A9%D7%99%D7%9E%D7%95%D7%A9%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%9C%D7%96%D7%99%D7%9B%D7%95%D7%99%20%D7%94%D7%A8%D7%91%D7%99%D7%9D.%0Ahttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1XmeX8h5QydlmT92ymK7rKCYX8owVovBC%26export%3Ddownload" target="_blank" rel="noopener">שיתוף בוואטסאפ</a>
+      <button type="button" class="share-copy" id="shareCopy">העתקת ההזמנה והקישור</button>
+      <button type="button" class="share-system" id="shareSystem">שיתוף מערכת</button>
+    </div>
+    <p class="share-status" id="shareStatus" role="status"></p>
+    <div class="share-linkbox">
+      <label for="shareLinkText" id="shareLinkLabel">ההזמנה והקישור להעתקה ידנית</label>
+      <textarea id="shareLinkText" rows="8" readonly dir="rtl" style="text-align:right">תפילה ותורה יומי מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.
+סידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, זוהר יומי, רמב״ם יומי, תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי ושיחות הרב צבי יהודה לפרשת השבוע מחולקות לשישה ימים.
+מצוה להפיץ את האפליקציה לשימוש חינמי לזיכוי הרבים.
+https://drive.google.com/uc?id=1XmeX8h5QydlmT92ymK7rKCYX8owVovBC&export=download</textarea>
+    </div>
+    <button class="bigbtn" id="shareClose" style="margin-top:14px">סגירה</button>
+  </div>
+</div>
+
+<div class="modal" id="installModal">
+  <div class="box">
+    <h3 id="installTitle">הורדת האפליקציה למסך הבית</h3>
+    <div id="installSteps"></div>
+    <button class="bigbtn" id="installClose" style="margin-top:14px">סגירה</button>
+  </div>
+</div>
+<script>
+'use strict';
+/* ---------- Hebrew calendar ---------- */
+function hElapsed(year){
+  var months=Math.floor((235*year-234)/19);
+  var parts=12084+13753*months;
+  var day=months*29+Math.floor(parts/25920);
+  if((3*(day+1))%7<3) day+=1;
+  return day;
+}
+function hDelay(year){
+  var ny0=hElapsed(year-1),ny1=hElapsed(year),ny2=hElapsed(year+1);
+  if(ny2-ny1===356) return 2;
+  if(ny1-ny0===382) return 1;
+  return 0;
+}
+function hLeap(year){ return ((7*year+1)%19)<7; }
+function hMonths(year){ return hLeap(year)?13:12; }
+function hYearDays(year){ return hElapsed(year+1)-hElapsed(year); }
+function hMonthDays(year,month){ // month: 1=Nisan ... 7=Tishrei ... 12=Adar,13=Adar II
+  if(month===2||month===4||month===6||month===10||month===13) return 29;
+  if(month===12 && !hLeap(year)) return 29;
+  if(month===8 && !(hYearDays(year)%10===5)) return 29; // Cheshvan
+  if(month===9 && (hYearDays(year)%10===3)) return 29;  // Kislev
+  return 30;
+}
+var H_EPOCH_JD=347998; // JD of 1 Tishrei year 1 minus 1? calibrated in tests
+function hebrewToJD(year,month,day){
+  var jd=H_EPOCH_JD+hElapsed(year)+hDelay(year)+day-1;
+  if(month<7){
+    for(var m=7;m<=hMonths(year);m++) jd+=hMonthDays(year,m);
+    for(var m2=1;m2<month;m2++) jd+=hMonthDays(year,m2);
+  }else{
+    for(var m3=7;m3<month;m3++) jd+=hMonthDays(year,m3);
+  }
+  return jd;
+}
+function jdToHebrew(jd){
+  var year=Math.floor((jd-H_EPOCH_JD)/366)+1;
+  while(jd>=hebrewToJD(year+1,7,1)) year++;
+  while(jd<hebrewToJD(year,7,1)) year--;
+  var month=jd<hebrewToJD(year,1,1)?7:1;
+  while(jd>hebrewToJD(year,month,hMonthDays(year,month))){
+    month++;
+    if(month>hMonths(year)) month=1;
+  }
+  var day=jd-hebrewToJD(year,month,1)+1;
+  return {year:year,month:month,day:day};
+}
+function gregToJD(y,m,d){ return Math.floor(Date.UTC(y,m-1,d)/86400000)+2440588; }
+var HMONTHS={1:'ניסן',2:'אייר',3:'סיוון',4:'תמוז',5:'אב',6:'אלול',7:'תשרי',8:'חשוון',9:'כסלו',10:'טבת',11:'שבט'};
+function hMonthName(year,month){
+  if(month===12) return hLeap(year)?'אדר א׳':'אדר';
+  if(month===13) return 'אדר ב׳';
+  return HMONTHS[month];
+}
+function heNum(n){
+  var u=['','א','ב','ג','ד','ה','ו','ז','ח','ט'],t=['','י','כ','ל','מ','נ','ס','ע','פ','צ'],h=['','ק','ר','ש','ת'];
+  var s='';
+  while(n>=400){s+='ת';n-=400;}
+  s+=h[Math.floor(n/100)];n%=100;
+  if(n===15)s+='טו';else if(n===16)s+='טז';
+  else{s+=t[Math.floor(n/10)];s+=u[n%10];}
+  if(s.length>=2)s=s.slice(0,-1)+'״'+s.slice(-1);
+  else if(s.length===1)s+='׳';
+  return s;
+}
+function heYear(year){ return heNum(year%1000); } // e.g. תשפ״ז
+/* ---------- Zmanim (NOAA solar) ---------- */
+function sunTimeUTC(date,lat,lon,zenith,isSunrise){
+  var start=Date.UTC(date.getUTCFullYear(),0,0);
+  var doy=Math.floor((Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-start)/86400000);
+  var lngHour=lon/15;
+  var t=doy+(((isSunrise?6:18)-lngHour)/24);
+  var M=(0.9856*t)-3.289;
+  var L=M+(1.916*Math.sin(M*Math.PI/180))+(0.020*Math.sin(2*M*Math.PI/180))+282.634;
+  L=((L%360)+360)%360;
+  var RA=Math.atan(0.91764*Math.tan(L*Math.PI/180))*180/Math.PI;
+  RA=((RA%360)+360)%360;
+  RA+=(Math.floor(L/90)*90-Math.floor(RA/90)*90);
+  RA/=15;
+  var sinDec=0.39782*Math.sin(L*Math.PI/180);
+  var cosDec=Math.cos(Math.asin(sinDec));
+  var cosH=(Math.cos(zenith*Math.PI/180)-(sinDec*Math.sin(lat*Math.PI/180)))/(cosDec*Math.cos(lat*Math.PI/180));
+  if(cosH>1||cosH<-1) return null;
+  var H=isSunrise?360-Math.acos(cosH)*180/Math.PI:Math.acos(cosH)*180/Math.PI;
+  H/=15;
+  var T=H+RA-(0.06571*t)-6.622;
+  var UT=T-lngHour;
+  UT=((UT%24)+24)%24;
+  return Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())+UT*3600000;
+}
+function fmtTime(ms){
+  if(ms==null) return '--:--';
+  return new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Jerusalem'}).format(new Date(ms));
+}
+function computeZmanim(date,lat,lon){
+  // use Israel civil date components
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(date).split('-');
+  var d=new Date(Date.UTC(+parts[0],+parts[1]-1,+parts[2]));
+  var sunrise=sunTimeUTC(d,lat,lon,90.833,true);
+  var sunset=sunTimeUTC(d,lat,lon,90.833,false);
+  var alot=sunTimeUTC(d,lat,lon,106.1,true);       // 16.1 deg
+  var misheyakir=sunTimeUTC(d,lat,lon,101.5,true); // 11.5 deg
+  var tzeit=sunTimeUTC(d,lat,lon,98.5,false);       // 8.5 deg
+  var shaah=(sunset-sunrise)/12;
+  var mgaStart=sunrise-72*60000, mgaEnd=sunset+72*60000, mgaShaah=(mgaEnd-mgaStart)/12;
+  var chatzot=(sunrise+sunset)/2;
+  return [
+    ['עלות השחר',alot],['משיכיר',misheyakir],['הנץ החמה',sunrise],
+    ['סוף זמן ק״ש מג״א',mgaStart+3*mgaShaah],['סוף זמן ק״ש גר״א',sunrise+3*shaah],
+    ['סוף זמן תפילה גר״א',sunrise+4*shaah],['חצות היום',chatzot],
+    ['מנחה גדולה',chatzot+0.5*shaah],['מנחה קטנה',sunrise+9.5*shaah],
+    ['פלג המנחה',sunrise+10.75*shaah],['שקיעת החמה',sunset],
+    ['צאת הכוכבים',tzeit],['צאת הכוכבים ר״ת',sunset+72*60000]
+  ];
+}
+/* ---------- Daf Yomi ---------- */
+var BAVLI=[["ברכות",64],["שבת",157],["עירובין",105],["פסחים",121],["שקלים",22],["יומא",88],["סוכה",56],["ביצה",40],["ראש השנה",35],["תענית",31],["מגילה",32],["מועד קטן",29],["חגיגה",27],["יבמות",122],["כתובות",112],["נדרים",91],["נזיר",66],["סוטה",49],["גיטין",90],["קידושין",82],["בבא קמא",119],["בבא מציעא",119],["בבא בתרא",176],["סנהדרין",113],["מכות",24],["שבועות",49],["עבודה זרה",76],["הוריות",14],["זבחים",120],["מנחות",110],["חולין",142],["בכורות",61],["ערכין",34],["תמורה",34],["כריתות",28],["מעילה",22],["קינים",24],["תמיד",33],["מידות",36],["נידה",73]];
+function bavliSeq(){
+  var seq=[];
+  BAVLI.forEach(function(tr){
+    var name=tr[0],last=tr[1],from=2;
+    if(name==='קינים')from=22; if(name==='תמיד')from=25; if(name==='מידות')from=34;
+    for(var d=from;d<=last;d++)seq.push([name,d]);
+  });
+  return seq;
+}
+var YER=[["ברכות",68],["פאה",37],["דמאי",34],["כלאים",44],["שביעית",31],["תרומות",59],["מעשרות",26],["מעשר שני",33],["חלה",28],["ערלה",20],["ביכורים",13],["שבת",92],["עירובין",65],["פסחים",71],["ביצה",22],["ראש השנה",22],["יומא",42],["סוכה",26],["תענית",26],["שקלים",33],["מגילה",34],["חגיגה",22],["מועד קטן",19],["יבמות",85],["כתובות",72],["סוטה",47],["נדרים",40],["נזיר",47],["גיטין",54],["קידושין",48],["בבא קמא",44],["בבא מציעא",37],["בבא בתרא",34],["שבועות",44],["מכות",9],["סנהדרין",57],["עבודה זרה",37],["הוריות",19],["נידה",13]];
+function yerSeq(){
+  var seq=[];
+  YER.forEach(function(tr){for(var d=1;d<=tr[1];d++)seq.push([tr[0],d]);});
+  return seq;
+}
+function dayDiff(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000);}
+function bavliDaf(date){
+  var seq=bavliSeq();
+  var idx=dayDiff(new Date(2020,0,5),date);
+  idx=((idx%seq.length)+seq.length)%seq.length;
+  return seq[idx];
+}
+function isYerSkip(date){
+  var h=jdToHebrew(gregToJD(date.getFullYear(),date.getMonth()+1,date.getDate()));
+  return (h.month===7&&h.day===10)||(h.month===5&&h.day===9); // Yom Kippur, Tisha B'Av
+}
+function yerDaf(date){
+  // anchor: 29 Dec 2026 = index 1498 (Avodah Zarah 14), no daf on YK / Tisha B'Av
+  var seq=yerSeq(), anchor=new Date(2026,11,29);
+  if(isYerSkip(date)) return null;
+  var diff=dayDiff(anchor,date), step=diff>=0?1:-1, count=0;
+  var cur=new Date(anchor);
+  while(dayDiff(cur,date)!==0){
+    cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+step);
+    if(!isYerSkip(cur)) count+=step;
+  }
+  var idx=((1498+count)%seq.length+seq.length)%seq.length;
+  return seq[idx];
+}
+
+
+/* ---------- UI ---------- */
+var YAALEH = {"ספרד": [["p", "אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא יַגִּיעַ יֵרָאֶה וְיֵרָצֶה יִשָּׁמַע יִפָּקֵד וְיִזָּכֵר זִכְרוֹנֵנוּ וּפִקְדוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדֶּךָ וְזִכְרוֹן יְרוּשָׁלַיִם עִיר קָדְשֶׁךָ וְזִכְרוֹן כָּל עַמְּךָ בֵּית יִשְׂרָאֵל לְפָנֶיךָ"], ["p", "לִפְלֵטָה לְטוֹבָה, לְחֵן לְחֶסֶד וּלְרַחֲמִים לְחַיִּים טוֹבִים וּלְשָׁלוֹם בְּיוֹם"], ["p", "<span class=\"sm\">בראש חודש:</span> רֹאשׁ הַחֹדֶשׁ הַזֶה <span class=\"sm\">בפסח:</span> חַג הַמַּצּוֹת הַזֶה <span class=\"sm\">בשבועות:</span> חַג הַשָּׁבוּעוֹת הַזֶה <span class=\"sm\">בראש השנה:</span> הַזִּכָּרוֹן הַזֶה <span class=\"sm\">בסוכות:</span> חַג הַסֻּכּוֹת הַזֶה <span class=\"sm\">בשמיני עצרת:</span> שְׁמִינִי עֲצֶרֶת הַחַג הַזֶה"], ["p", "זָכְרֵנוּ יְהֹוָה אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָּקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים טוֹבִים, וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחָנֵּנוּ, וְרַחֵם עָלֵינוּ, וְהוֹשִׁיעֵנוּ כִּי אֵלֶיךָ עֵינֵינוּ,"], ["p", "כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה."]], "אשכנז": [["p", "אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא יַגִּיעַ יֵרָאֶה וְיֵרָצֶה יִשָּׁמַע יִפָּקֵד וְיִזָּכֵר זִכְרוֹנֵנוּ וּפִקְדוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדֶּךָ וְזִכְרוֹן יְרוּשָׁלַיִם עִיר קָדְשֶׁךָ וְזִכְרוֹן כָּל עַמְּךָ בֵּית יִשְׂרָאֵל לְפָנֶיךָ"], ["p", "לִפְלֵטָה לְטוֹבָה, לְחֵן לְחֶסֶד וּלְרַחֲמִים לְחַיִּים וּלְשָׁלוֹם בְּיוֹם"], ["p", "<span class=\"sm\">בראש חודש:</span> רֹאשׁ הַחֹדֶשׁ הַזֶה <span class=\"sm\">בפסח:</span> חַג הַמַּצּוֹת הַזֶה <span class=\"sm\">בשבועות:</span> חַג הַשָּׁבוּעוֹת הַזֶה <span class=\"sm\">בראש השנה:</span> הַזִּכָּרוֹן הַזֶה <span class=\"sm\">בסוכות:</span> חַג הַסֻּכּוֹת הַזֶה <span class=\"sm\">בשמיני עצרת:</span> הַשְּׁמִינִי חַג הָעֲצֶרֶת הַזֶה"], ["p", "זָכְרֵנוּ יְהֹוָה אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָּקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים"], ["p", "וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחָנֵּנוּ, וְרַחֵם עָלֵינוּ, וְהוֹשִׁיעֵנוּ כִּי אֵלֶיךָ עֵינֵינוּ,"], ["p", "כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה."]], "עדות המזרח": [["p", "אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא יַגִּיעַ יֵרָאֶה וְיֵרָצֶה יִשָּׁמַע יִפָּקֵד וְיִזָּכֵר זִכְרוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, זִכְרוֹן יְרוּשָׁלַיִם עִירָךְ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדָּךְ, וְזִכְרוֹן כָּל-עַמְּךָ בֵּית יִשְׂרָאֵל לְפָנֶיךָ,"], ["p", "לִפְלֵטָה לְטוֹבָה, לְחֵן לְחֶסֶד וּלְרַחֲמִים לְחַיִּים טוֹבִים וּלְשָׁלוֹם בְּיוֹם"], ["p", "<span class=\"sm\">בראש חודש:</span> רֹאשׁ הַחֹדֶשׁ הַזֶה <span class=\"sm\">בפסח:</span> חַג הַמַּצּוֹת הַזֶה <span class=\"sm\">בשבועות:</span> חַג הַשָּׁבוּעוֹת הַזֶה <span class=\"sm\">בראש השנה:</span> הַזִּכָּרוֹן הַזֶה <span class=\"sm\">בסוכות:</span> חַג הַסֻּכּוֹת הַזֶה <span class=\"sm\">בשמיני עצרת:</span> שְׁמִינִי חַג עֲצֶרֶת הַזֶה <span class=\"sm\">במועדים:</span> בְּיוֹם (<span class=\"sm\">ביום טוב:</span> טוֹב) מִקְרָא קֹדֶשׁ הַזֶּה, לְרַחֵם בּוֹ עָלֵינוּ וּלְהוֹשִׁיעֵנוּ."], ["p", "זָכְרֵנוּ יְהֹוָה אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָּקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים טוֹבִים, בִּדְבַר יְשׁוּעָה וְרַחֲמִים; חוּס וְחָנֵּנוּ, וַחֲמֹל וְרַחֵם עָלֵינוּ, וְהוֹשִׁיעֵנוּ כִּי אֵלֶיךָ עֵינֵינוּ,"], ["p", "כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה."]], "בלדי": [["p", "אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא יַגִּיעַ יֵרָאֶה וְיֵרָצֶה יִשָּׁמַע יִפָּקֵד וְיִזָּכֵר זִכְרוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, זִכְרוֹן יְרוּשָׁלַיִם עִירָךְ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדָּךְ, וְזִכְרוֹן כָּל-עַמְּךָ בֵּית יִשְׂרָאֵל לְפָנֶיךָ,"], ["p", "לִפְלֵטָה לְטוֹבָה, לְחֵן לְחֶסֶד וּלְרַחֲמִים לְחַיִּים וּלְשָׁלוֹם בְּיוֹם"], ["p", "<span class=\"sm\">בראש חודש:</span> רֹאשׁ הַחֹדֶשׁ הַזֶה <span class=\"sm\">בפסח:</span> חַג הַמַּצּוֹת הַזֶה <span class=\"sm\">בשבועות:</span> חַג הַשָּׁבוּעוֹת הַזֶה <span class=\"sm\">בראש השנה:</span> הַזִּכָּרוֹן הַזֶה <span class=\"sm\">בסוכות:</span> חַג הַסֻּכּוֹת הַזֶה <span class=\"sm\">בשמיני עצרת:</span>"], ["p", "זָכְרֵנוּ יְהֹוָה אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָּקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים חוּס וְחָנֵּנוּ, וְרַחֵם עָלֵינוּ, וְהוֹשִׁיעֵנוּ כִּי אֵלֶיךָ עֵינֵינוּ,"], ["p", "כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה."]], "מרוקו": [["p", "אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא יַגִּיעַ יֵרָאֶה וְיֵרָצֶה יִשָּׁמַע יִפָּקֵד וְיִזָּכֵר זִכְרוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, זִכְרוֹן יְרוּשָׁלַיִם עִירָךְ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדָּךְ, וְזִכְרוֹן כָּל-עַמְּךָ בֵּית יִשְׂרָאֵל לְפָנֶיךָ,"], ["p", "לִפְלֵטָה לְטוֹבָה, לְחֵן לְחֶסֶד וּלְרַחֲמִים לְחַיִּים טוֹבִים וּלְשָׁלוֹם בְּיוֹם"], ["p", "<span class=\"sm\">בראש חודש:</span> רֹאשׁ הַחֹדֶשׁ הַזֶה <span class=\"sm\">בפסח:</span> חַג הַמַּצּוֹת הַזֶה <span class=\"sm\">בשבועות:</span> חַג הַשָּׁבוּעוֹת הַזֶה <span class=\"sm\">בראש השנה:</span> הַזִּכָּרוֹן הַזֶה <span class=\"sm\">בסוכות:</span> חַג הַסֻּכּוֹת הַזֶה <span class=\"sm\">בשמיני עצרת:</span> שְׁמִינִי חַג עֲצֶרֶת הַזֶה <span class=\"sm\">במועדים:</span> בְּיוֹם (<span class=\"sm\">ביום טוב:</span> טוֹב) מִקְרָא קֹדֶשׁ הַזֶּה, לְרַחֵם בּוֹ עָלֵינוּ וּלְהוֹשִׁיעֵנוּ."], ["p", "זָכְרֵנוּ יְהֹוָה אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָּקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים טוֹבִים, בִּדְבַר יְשׁוּעָה וְרַחֲמִים; חוּס וְחָנֵּנוּ, וַחֲמֹל וְרַחֵם עָלֵינוּ, וְהוֹשִׁיעֵנוּ כִּי אֵלֶיךָ עֵינֵינוּ,"], ["p", "כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה."], ["p", "אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא יַגִּיעַ יֵרָאֶה וְיֵרָצֶה יִשָּׁמַע יִפָּקֵד וְיִזָּכֵר <span class=\"sm\">נוסח אשכנזים:</span> זִכְרוֹנֵנוּ וּפִקְדוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדֶּךָ וְזִכְרוֹן יְרוּשָׁלַיִם עִיר קָדְשֶׁךָ וְזִכְרוֹן כָּל עַמְּךָ בֵּית יִשְׂרָאֵל לְפָנֶיךָ <span class=\"sm\">כל השאר:</span> זִכְרוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, זִכְרוֹן יְרוּשָׁלַיִם עִירָךְ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדָּךְ, וְזִכְרוֹן כָּל-עַמְּךָ בֵּית יִשְׂרָאֵל לְפָנֶיךָ,"], ["p", "לִפְלֵטָה לְטוֹבָה, לְחֵן לְחֶסֶד וּלְרַחֲמִים לְחַיִּים <span class=\"sm\">נוסח ספרד:</span> טוֹבִים <span class=\"sm\">נוסח עדות המזרח:</span> טוֹבִים וּלְשָׁלוֹם בְּיוֹם"], ["p", "<span class=\"sm\">בראש חודש:</span> רֹאשׁ הַחֹדֶשׁ הַזֶה <span class=\"sm\">בפסח:</span> חַג הַמַּצּוֹת הַזֶה <span class=\"sm\">בשבועות:</span> חַג הַשָּׁבוּעוֹת הַזֶה <span class=\"sm\">בראש השנה:</span> הַזִּכָּרוֹן הַזֶה <span class=\"sm\">בסוכות:</span> חַג הַסֻּכּוֹת הַזֶה <span class=\"sm\">בשמיני עצרת:</span> <span class=\"sm\">נוסח אשכנז:</span> הַשְּׁמִינִי חַג הָעֲצֶרֶת הַזֶה <span class=\"sm\">נוסח ספרד:</span> שְׁמִינִי עֲצֶרֶת הַחַג הַזֶה <span class=\"sm\">נוסח עדות המזרח:</span> שְׁמִינִי חַג עֲצֶרֶת הַזֶה <span class=\"sm\">נוסח עדות המזרח:</span> <span class=\"sm\">במועדים:</span> בְּיוֹם (<span class=\"sm\">ביום טוב:</span> טוֹב) מִקְרָא קֹדֶשׁ הַזֶּה, לְרַחֵם בּוֹ עָלֵינוּ וּלְהוֹשִׁיעֵנוּ."], ["p", "זָכְרֵנוּ יְהֹוָה אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפָּקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים<span class=\"sm\">נוסח אשכנז:</span> ; וּבִדְבַר יְשׁוּעָה וְרַחֲמִים <span class=\"sm\">נוסח ספרד:</span> טוֹבִים, וּבִדְבַר יְשׁוּעָה וְרַחֲמִים <span class=\"sm\">נוסח עדות המזרח:</span> טוֹבִים, בִּדְבַר יְשׁוּעָה וְרַחֲמִים; חוּס וְחָנֵּנוּ, <span class=\"sm\">נוסח עדות המזרח:</span> וַחֲמֹל וְרַחֵם עָלֵינוּ, וְהוֹשִׁיעֵנוּ כִּי אֵלֶיךָ עֵינֵינוּ,"], ["p", "כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה."]]};
+var NUSACHIM=[
+ {id:'edot',name:'ספרדי',sub:'עדות המזרח'},
+ {id:'ashkenaz',name:'אשכנז',sub:'נוסח אשכנז'},
+ {id:'sefard',name:'ספרד',sub:'חסידי'},
+ {id:'baladi',name:'בלדי',sub:'תימני'}
+];
+var SERVICES=[
+ {id:'shacharit',name:'שחרית'},{id:'mincha',name:'מנחה'},{id:'arvit',name:'ערבית'},
+ {id:'birkat',name:'ברכת המזון'},{id:'meein',name:'ברכת מעין שלוש'},
+ {id:'chatzot',name:'תיקון חצות'},{id:'shema',name:'קריאת שמע על המיטה'},
+ {id:'musaf',name:'מוסף ראש חודש'}
+];
+var SERVICE_NOTES={
+ baladi:{chatzot:'סדר האשמורות בנוסח בלדי.'}
+};
+var CITIES=[
+ ['ירושלים',31.7767,35.2345],['תל אביב',32.0853,34.7818],['בני ברק',32.0807,34.8338],
+ ['חיפה',32.7940,34.9896],['באר שבע',31.2518,34.7913],['צפת',32.9646,35.4960],
+ ['טבריה',32.7959,35.5310],['אשדוד',31.8044,34.6553],['אשקלון',31.6688,34.5743],
+ ['נתניה',32.3215,34.8532],['כפר סבא',32.1750,34.9069],['פתח תקוה',32.0841,34.8878],
+ ['חברון',31.5326,35.0958],['אילת',29.5577,34.9519]
+];
+var state={nusach:'edot',hebcal:null,aliyah:null,sumBavli:null,sumYer:null,
+  bavliOffset:0,yerOffset:0,cache:{},fontSize:24};
+var now=new Date();
+var todayIL=new Date(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)+'T12:00:00');
+function isoDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+var todayISO=isoDate(todayIL);
+var hToday=jdToHebrew(gregToJD(todayIL.getFullYear(),todayIL.getMonth()+1,todayIL.getDate()));
+var WEEKDAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function isRoshChodesh(h){return (h.day===1&&h.month!==7)||h.day===30;}
+function isChanukah(h){
+  if(h.month===9&&h.day>=25)return true;
+  if(h.month===10){var kislevDays=hMonthDays(h.year,9);return h.day<=(kislevDays===29?3:2);}
+  return false;
+}
+function isPurim(h){return h.day===14&&((hLeap(h.year)&&h.month===13)||(!hLeap(h.year)&&h.month===12));}
+function yaalehDay(h,events){
+  if(isRoshChodesh(h))return true;
+  return events.some(function(e){return /פסח|שבועות|סוכות|שמיני עצרת|ראש השנה/.test(e[1])&&e[0]==='holiday';});
+}
+
+/* header / today */
+function renderToday(){
+  $('hdate').textContent='יום '+WEEKDAYS[todayIL.getDay()]+', '+heNum(hToday.day)+' ב'+hMonthName(hToday.year,hToday.month)+' '+heYear(hToday.year);
+  $('gdate').textContent=new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'long',year:'numeric'}).format(todayIL);
+}
+function renderParashaAndSpecial(){
+  var events=(state.hebcal&&state.hebcal.events[todayISO])||[];
+  var par=null;
+  if(state.hebcal){
+    for(var i=0;i<state.hebcal.parashot.length;i++){
+      if(state.hebcal.parashot[i][0]>=todayISO){par=state.hebcal.parashot[i];break;}
+    }
+  }
+  state.parasha=par;
+  if(par){
+    var when=par[0]===todayISO?'היום שבת פרשת':'פרשת השבוע:';
+    $('parasha').innerHTML=when+' <b>'+esc(par[1])+'</b>';
+  }
+  var special=[];
+  events.forEach(function(e){
+    if(e[0]==='roshchodesh'||e[0]==='holiday'||e[0]==='fast')special.push(e[1]);
+  });
+  if(todayIL.getDay()===6&&!special.length)special.push('שבת קודש');
+  var html='';
+  if(isRoshChodesh(hToday)){
+    var variant=YAALEH[{edot:'עדות המזרח',ashkenaz:'אשכנז',sefard:'ספרד',baladi:'בלדי'}[state.nusach]]||[];
+    var ytext=variant.map(function(b){return b[1];}).join(' ');
+    ytext=ytext.replace(/בראש חודש: (רֹאשׁ הַחֹדֶשׁ הַזֶה)[^ב]*בפסח:[^ב]*בשבועות:[^ב]*בראש השנה:[^ז]*/,'בְּיוֹם רֹאשׁ הַחֹדֶשׁ הַזֶּה ');
+    html+='<div class="special">ראש חודש '+esc(hMonthName(hToday.year,hToday.day===30?hToday.month+1>hMonths(hToday.year)?1:hToday.month+1:hToday.month))+
+      ' - אומרים יעלה ויבוא בתפילה ובברכת המזון, ומתפללים מוסף ראש חודש'+
+      '<div class="yaaleh">'+ytext+'</div>'+
+      (state.nusach!=='baladi'?'<button class="bigbtn" style="margin-top:10px" onclick="openService(\'musaf\')">תפילת מוסף ראש חודש</button>':'')+
+      '</div>';
+  }else if(special.length){
+    html+='<div class="special">'+special.map(esc).join(' · ')+
+      (yaalehDay(hToday,events)?'<br>אומרים יעלה ויבוא בתפילה ובברכת המזון':'')+
+      ((isChanukah(hToday)||isPurim(hToday))?'<br>אומרים על הנסים בתפילה ובברכת המזון':'')+'</div>';
+  }
+  $('special').innerHTML=html;
+  renderChok();
+  renderZohar();
+  renderSichot();
+}
+function renderQuick(){
+  var hour=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',hour12:false}).format(now);
+  var cur=hour<12?'shacharit':(hour<18?'mincha':'arvit');
+  var items=[['shacharit','שחרית'],['mincha','מנחה'],['arvit','ערבית'],['birkat','ברכת המזון']];
+  $('quick').innerHTML=items.map(function(it){
+    return '<button class="bigbtn'+(it[0]===cur?' gold':'')+'" onclick="openService(\''+it[0]+'\')">'+it[1]+
+      (it[0]===cur?'<small>התפילה של עכשיו</small>':'')+'</button>';
+  }).join('');
+}
+/* zmanim */
+function renderZmanim(lat,lon,label){
+  var z=computeZmanim(now,lat,lon);
+  var nowMs=now.getTime(),nextIdx=-1;
+  for(var i=0;i<z.length;i++){if(z[i][1]&&z[i][1]>nowMs){nextIdx=i;break;}}
+  $('zmanim').innerHTML=z.map(function(x,i){
+    return '<div class="zman'+(i===nextIdx?' next':'')+'"><div class="zn">'+x[0]+'</div><div class="zt">'+fmtTime(x[1])+'</div></div>';
+  }).join('');
+  if(label)$('city').dataset.label=label;
+}
+function initCities(){
+  var sel=$('city');
+  sel.innerHTML=CITIES.map(function(c,i){return '<option value="'+i+'">'+c[0]+'</option>';}).join('');
+  sel.onchange=function(){var c=CITIES[+sel.value];renderZmanim(c[1],c[2],c[0]);};
+  renderZmanim(CITIES[0][1],CITIES[0][2],CITIES[0][0]);
+  $('geoBtn').onclick=function(){
+    if(!navigator.geolocation){showMsg('המכשיר אינו תומך באיתור מיקום','זמני היום');return;}
+    navigator.geolocation.getCurrentPosition(function(pos){
+      renderZmanim(pos.coords.latitude,pos.coords.longitude,'המיקום שלי');
+      $('geoBtn').textContent='לפי המיקום שלי';
+    },function(){showMsg('לא הצלחנו לאתר את המיקום. הזמנים נשארים לפי העיר שנבחרה.','זמני היום');},
+    {timeout:10000,maximumAge:600000});
+  };
+}
+function showMsg(msg,title){
+  $('installTitle').textContent=title||'הודעה';
+  $('installSteps').innerHTML='<p style="font-size:20px">'+esc(msg)+'</p>';
+  $('installModal').classList.add('open');
+}
+/* siddur */
+function renderNusach(){
+  $('nusachBtns').innerHTML=NUSACHIM.map(function(n){
+    return '<button class="'+(state.nusach===n.id?'on':'')+'" onclick="setNusach(\''+n.id+'\')">'+n.name+'<small style="display:block;font-size:15px;font-weight:normal">'+n.sub+'</small></button>';
+  }).join('');
+  $('serviceBtns').innerHTML=SERVICES.filter(function(s){
+    return !(state.nusach==='baladi'&&s.id==='musaf');
+  }).map(function(s){
+    return '<button class="bigbtn alt" onclick="openService(\''+s.id+'\')">'+s.name+'</button>';
+  }).join('');
+  var notes={
+    edot:'נוסח ספרדי - עדות המזרח.',
+    ashkenaz:'נוסח אשכנז.',
+    sefard:'נוסח ספרד (חסידי).',
+    baladi:'נוסח בלדי תימני. בתיקון חצות מובא סדר האשמורות.'
+  };
+  $('siddurNote').textContent=notes[state.nusach]+' בראש חודש ובמועדים, יעלה ויבוא ועל הנסים מודגשים בכחול בתוך התפילה.';
+}
+function setNusach(id){state.nusach=id;renderNusach();renderParashaAndSpecial();}
+function fetchJSON(url){
+  if(state.cache[url])return Promise.resolve(state.cache[url]);
+  return fetch(url).then(function(r){
+    if(!r.ok)throw new Error(r.status);
+    return r.json();
+  }).then(function(d){state.cache[url]=d;return d;});
+}
+function openReader(title){
+  state.readerSeq=(state.readerSeq||0)+1;
+  $('rTitle').textContent=title;
+  $('rBody').innerHTML='<div class="loading">טוען…</div>';
+  $('rBody').style.setProperty('--rfs',state.fontSize+'px');
+  $('reader').classList.add('open');
+  $('rBody').scrollTop=0;
+  return state.readerSeq;
+}
+function readerStale(seq){return seq!==state.readerSeq;}
+function closeReader(){state.readerSeq=(state.readerSeq||0)+1;$('reader').classList.remove('open');}
+function stripNikud(t){return t.replace(/[\u0591-\u05c7]/g,'');}
+function renderBlocks(blocks,noBlue){
+  var events=(state.hebcal&&state.hebcal.events[todayISO])||[];
+  var blueYaaleh=!noBlue&&yaalehDay(hToday,events);
+  var blueNissim=!noBlue&&(isChanukah(hToday)||isPurim(hToday));
+  var toc=[],blueLeft=0;
+  var html=blocks.map(function(b,i){
+    if(b[0]==='h'){toc.push([i,b[1]]);blueLeft=0;return '<h3 id="rb'+i+'">'+b[1]+'</h3>';}
+    var plain=stripNikud(b[1].replace(/<[^>]+>/g,''));
+    if(blueYaaleh&&(/אלהינו ואלהי אבותינו,? יעלה ויב/.test(plain)||plain.trim()==='יעלה ויבוא'))blueLeft=12;
+    if(blueNissim&&/על הני?סים/.test(plain)&&blueLeft===0)blueLeft=8;
+    var blue=blueLeft>0;
+    if(blue){
+      blueLeft--;
+      if(/כי אל מלך חנון/.test(plain)||/ובנה ירושלים/.test(plain))blueLeft=0;
+    }
+    return '<p class="'+(b[0]==='s'?'s':'')+(blue?' blue':'')+'">'+b[1]+'</p>';
+  }).join('');
+  $('rBody').innerHTML=html;
+  var sel=$('rToc');
+  sel.style.display=toc.length?'':'none';
+  sel.innerHTML='<option value="">מעבר לפרק…</option>'+toc.map(function(t){
+    return '<option value="'+t[0]+'">'+t[1].replace(/<[^>]+>/g,'').slice(0,40)+'</option>';
+  }).join('');
+  sel.onchange=function(){
+    if(sel.value==='')return;
+    var el=$('rb'+sel.value);
+    if(el)el.scrollIntoView({behavior:'smooth'});
+  };
+}
+function openService(svcId){
+  var nus=NUSACHIM.filter(function(n){return n.id===state.nusach;})[0];
+  var svc=SERVICES.filter(function(s){return s.id===svcId;})[0];
+  var seq=openReader(svc.name+' - נוסח '+nus.name);
+  var note=SERVICE_NOTES[state.nusach]&&SERVICE_NOTES[state.nusach][svcId];
+  fetchJSON('assets/siddur-'+state.nusach+'.json').then(function(data){
+    if(readerStale(seq))return;
+    var blocks=data[svcId];
+    if(!blocks||!blocks.length){
+      $('rBody').innerHTML=note?'<p>'+esc(note)+'</p>':'<p>התפילה בנוסח זה מובאת בסידור המודפס.</p>';
+      $('rToc').innerHTML='';$('rToc').style.display='none';
+      return;
+    }
+    var prefix=note?'<p class="s">'+esc(note)+'</p>':'';
+    renderBlocks(blocks);
+    if(prefix)$('rBody').insertAdjacentHTML('afterbegin',prefix);
+  }).catch(function(){
+    if(readerStale(seq))return;
+    $('rBody').innerHTML='<p>לא הצלחנו לטעון את הטקסט. בדקו את החיבור לרשת ונסו שוב.</p>';
+    $('rToc').style.display='none';
+  });
+}
+/* chok leYisrael + aliyah */
+var CHOK_SLUGS={'בראשית':'bereshit','נח':'noach','לך־לך':'lech-lecha','וירא':'vayera',
+ 'חיי שרה':'chayei-sara','תולדות':'toldot','ויצא':'vayetzei','וישלח':'vayishlach',
+ 'וישב':'vayeshev','מקץ':'miketz','ויגש':'vayigash','ויחי':'vayechi','שמות':'shemot',
+ 'וארא':'vaera','בא':'bo','בשלח':'beshalach','יתרו':'yitro','משפטים':'mishpatim',
+ 'תרומה':'terumah','תצוה':'tetzaveh','כי תשא':'ki-tisa','ויקהל':'vayakhel','פקודי':'pekudei',
+ 'ויקרא':'vayikra','צו':'tzav','שמיני':'shmini','תזריע':'tazria','מצרע':'metzora',
+ 'אחרי מות':'achrei-mot','קדשים':'kedoshim','אמור':'emor','בהר':'behar','בחקתי':'bechukotai',
+ 'במדבר':'bamidbar','נשא':'nasso','בהעלתך':'behaalotcha','שלח־לך':'shlach','קורח':'korach',
+ 'חוקת':'chukat','בלק':'balak','פינחס':'pinchas','מטות':'matot','מסעי':'masei',
+ 'דברים':'devarim','ואתחנן':'vaetchanan','עקב':'eikev','ראה':'reeh','שופטים':'shoftim',
+ 'כי־תצא':'ki-teitzei','כי־תבוא':'ki-tavo','נצבים':'nitzavim','וילך':'vayeilech',
+ 'האזינו':'haazinu','וזאת הברכה':'vezot-haberakhah'};
+function chokSlugs(parName){
+  if(CHOK_SLUGS[parName])return [CHOK_SLUGS[parName]];
+  // combined parashot, e.g. ויקהל־פקודי
+  return parName.split('־').map(function(p){return CHOK_SLUGS[p.trim()];}).filter(Boolean);
+}
+function openChok(dayIdx){
+  var par=state.parasha;
+  if(!par){showMsg('פרשת השבוע עדיין נטענת. נסו שוב בעוד רגע.','חוק לישראל');return;}
+  var slugs=chokSlugs(par[1]);
+  var seq=openReader('חוק לישראל - פרשת '+par[1]+', יום '+WEEKDAYS[dayIdx]);
+  Promise.all(slugs.map(function(s){return fetchJSON('assets/chok-'+s+'.json');}))
+  .then(function(datas){
+    if(readerStale(seq))return;
+    var blocks=[];
+    datas.forEach(function(data){
+      var day=data.days[String(dayIdx)];
+      if(!day)return;
+      if(datas.length>1)blocks.push(['h','פרשת '+data.name]);
+      blocks=blocks.concat(day.blocks);
+    });
+    if(!blocks.length){
+      $('rBody').innerHTML='<p>חוק לישראל ליום זה מובא בספר חוק לישראל לפרשת '+esc(par[1])+'.</p>';
+      $('rToc').innerHTML='';$('rToc').style.display='none';return;
+    }
+    blocks.push(['s','ספר חק לישראל עם יוסף לחק, לשימוש חינמי ולא למטרות מסחר.']);
+    renderBlocks(blocks,true);
+  }).catch(function(){
+    if(readerStale(seq))return;
+    $('rBody').innerHTML='<p>לא הצלחנו לטעון את חוק לישראל. בדקו את החיבור לרשת ונסו שוב.</p>';
+    $('rToc').innerHTML='';$('rToc').style.display='none';
+  });
+}
+function renderChok(){
+  var par=state.parasha;
+  var dow=todayIL.getDay(); // 0=Sunday .. 6=Shabbat
+  var chokDay=dow===6?5:dow; // on Shabbat show Friday's chok
+  if(par){
+    $('chokInfo').innerHTML='פרשת <b>'+esc(par[1])+'</b>, יום '+WEEKDAYS[dow]+
+      (dow===6?' - בשבת אין חוק יומי; מובא החוק של יום שישי, ואפשר לבחור כל יום בשבוע.':
+        ' - סדר הלימוד היומי של היום.');
+    // list today's sections from the embedded text
+    var slugs=chokSlugs(par[1]);
+    if(slugs.length){
+      fetchJSON('assets/chok-'+slugs[0]+'.json').then(function(data){
+        var day=data.days[String(chokDay)];
+        if(day&&state.parasha===par){
+          $('chokInfo').innerHTML='פרשת <b>'+esc(par[1])+'</b>, יום '+WEEKDAYS[dow]+
+            (dow===6?' - בשבת אין חוק יומי; מובא החוק של יום שישי.':'')+
+            '<br>היום לומדים: '+day.refs.map(esc).join(' · ');
+        }
+      }).catch(function(){});
+    }
+  }
+  if(!par)$('chokInfo').textContent='פרשת השבוע נטענת…';
+  var mainBtn=$('chokBtn');
+  mainBtn.innerHTML=(dow===6?'חוק לישראל של יום שישי':'חוק לישראל של היום (יום '+WEEKDAYS[dow]+')')+
+    '<small>תורה · נביאים · כתובים · משנה · גמרא · זוהר · הלכה · מוסר</small>';
+  mainBtn.onclick=function(){openChok(chokDay);};
+  $('chokDays').innerHTML=[0,1,2,3,4,5].map(function(i){
+    return '<button class="'+(i===chokDay?'on':'')+'" onclick="openChok('+i+')">יום '+WEEKDAYS[i]+'</button>';
+  }).join('');
+  var btn=$('aliyahBtn');
+  var aliyahIdx=dow===6?6:dow; // Sunday=1st ... Friday=6th, Shabbat=7th
+  btn.textContent='עליית התורה של היום ('+['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי'][aliyahIdx]+')';
+  btn.onclick=function(){
+    var seq=openReader('עליית התורה - פרשת '+(par?par[1]:''));
+    fetchJSON('assets/aliyah.json').then(function(al){
+      if(readerStale(seq))return;
+      var entry=par&&al[par[0]];
+      if(!entry){
+        $('rBody').innerHTML='<p>פסוקי התורה של חוק לישראל של היום מובאים במדור «חוק לישראל של היום».</p>';
+        $('rToc').innerHTML='';$('rToc').style.display='none';return;
+      }
+      var blocks=[['h','פרשת '+entry.name+' - עליית '+['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי'][aliyahIdx]],
+                  ['p',esc(entry.texts[aliyahIdx]||'')]];
+      renderBlocks(blocks,true);
+    }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון. בדקו את החיבור לרשת.</p>';$('rToc').style.display='none';}});
+  };
+  $('chokNote').textContent='בשבוע של פרשיות מחוברות מובא החוק של שתי הפרשיות.';
+}
+/* daf summaries */
+function offsetDate(off){var d=new Date(todayIL);d.setDate(d.getDate()+off);return d;}
+function renderDaf(){
+  var b=bavliDaf(offsetDate(state.bavliOffset));
+  $('dafBavliInfo').innerHTML=(state.bavliOffset===0?'היום: ':'')+'מסכת <b>'+b[0]+'</b> דף '+heNum(b[1])+
+    ' <span class="note">('+new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'numeric'}).format(offsetDate(state.bavliOffset))+')</span>';
+  var y=yerDaf(offsetDate(state.yerOffset));
+  $('dafYerInfo').innerHTML=y?((state.yerOffset===0?'היום: ':'')+'מסכת <b>'+y[0]+'</b> דף '+heNum(y[1])+
+    ' <span class="note">('+new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'numeric'}).format(offsetDate(state.yerOffset))+')</span>')
+    :'היום אין דף יומי בירושלמי (יום הכיפורים / תשעה באב).';
+}
+function openSummary(kind){
+  var off=kind==='bavli'?state.bavliOffset:state.yerOffset;
+  var date=offsetDate(off), iso=isoDate(date);
+  var daf=kind==='bavli'?bavliDaf(date):yerDaf(date);
+  var seq=openReader('תקציר הדף היומי '+(kind==='bavli'?'בבלי':'ירושלמי')+' - '+(daf?daf[0]+' '+heNum(daf[1]):''));
+  fetchJSON('assets/sum-'+kind+'.json').then(function(data){
+    if(readerStale(seq))return;
+    var entry=data[iso];
+    if(!entry){
+      $('rBody').innerHTML='<p>אפשר לשמוע את השיעור ביוטיוב או בקול הלשון, או לחייג לקול הדף: <a href="tel:+972732951268">073-2951268</a>.</p>';
+      $('rToc').innerHTML='';$('rToc').style.display='none';return;
+    }
+    var html='<h3>תקציר הדף היומי '+(kind==='bavli'?'':'ירושלמי ')+esc(entry.m)+' דף '+heNum(entry.d)+'</h3>'+
+      '<p class="s">מאת הרב יוסף אלנקווה שליט״א</p>';
+    html+=entry.p.map(function(p){
+      var m=p.match(/^([א-ת]{1,3}[׳״][א-ת]?)\.\s*(.*)$/);
+      if(m&&p.length>12)return '<p class="sumline"><b>'+esc(m[1])+'.</b> '+esc(m[2])+'</p>';
+      if(p.length<60&&/הלכה|רמב|שולחן ערוך|משנה|גמרא/.test(p))return '<h3>'+esc(p)+'</h3>';
+      return '<p class="sumline">'+esc(p)+'</p>';
+    }).join('');
+    $('rBody').innerHTML=html;
+    $('rToc').innerHTML='';$('rToc').style.display='none';
+  }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את התקציר. בדקו את החיבור לרשת.</p>';$('rToc').style.display='none';}});
+}
+
+/* daily videos: add entries {date:'YYYY-MM-DD', title:'...', src:''} */
+var DVAR_VIDEOS=[];
+var HALACHA_VIDEOS=[];
+function hebrewDateOf(iso){
+  var p=iso.split('-'),h=jdToHebrew(gregToJD(+p[0],+p[1],+p[2]));
+  return heNum(h.day)+' ב'+hMonthName(h.year,h.month)+' '+heYear(h.year);
+}
+function renderVideos(kind){
+  var list=(kind==='dvar'?DVAR_VIDEOS:HALACHA_VIDEOS).slice().sort(function(a,b){return a.date<b.date?1:-1;});
+  var player=$(kind+'Player'),arch=$(kind+'Archive');
+  var label=kind==='dvar'?'דבר התורה היומי':'ההלכה היומית';
+  function play(v){
+    player.style.padding='0';
+    player.innerHTML='<video controls playsinline preload="metadata" src="'+esc(v.src)+'"></video>';
+    var vid=player.querySelector('video'); if(vid)vid.play();
+    arch.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.date===v.date);});
+  }
+  if(!list.length){
+    player.innerHTML='<p>'+label+' מאת הרב</p><p class="small">דברי התורה של הרב יוסף אלנקווה שליט״א</p>'+
+      '<a class="bigbtn gold" style="margin-top:12px;width:auto;padding:12px 26px" href="https://www.youtube.com/channel/UCfAwe_LiamGmzE830YT_3gw" target="_blank" rel="noopener">לצפייה ביוטיוב</a>';
+    arch.innerHTML='';
+    return;
+  }
+  var latest=list[0];
+  player.style.padding='0';
+  player.innerHTML='<video controls playsinline preload="metadata" src="'+esc(latest.src)+'"></video>';
+  arch.innerHTML='<h4>ארכיון לפי תאריך עברי</h4>'+list.map(function(v,i){
+    return '<button data-date="'+esc(v.date)+'" class="'+(i===0?'on':'')+'">'+esc(hebrewDateOf(v.date))+(v.title?' - '+esc(v.title):'')+'</button>';
+  }).join('');
+  arch.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){play(list[i]);};});
+}
+
+function fmtDur(sec){var m=Math.floor(sec/60),r=sec%60;return m+':'+String(r).padStart(2,'0');}
+function renderHalacha(){
+  var player=$('halachaPlayer'),arch=$('halachaArchive'),nowEl=$('halachaNow');
+  nowEl.textContent='';
+  player.innerHTML='<p>הלכה יומית מאת הרב יוסף אלנקווה שליט״א</p>'+
+    '<a class="bigbtn gold" style="margin-top:12px;width:auto;padding:12px 26px" href="https://www.youtube.com/channel/UCfAwe_LiamGmzE830YT_3gw" target="_blank" rel="noopener">לצפייה בהלכה היומית ביוטיוב</a>';
+  arch.innerHTML='';
+}
+/* pitgam / shiur / zohar / rambam */
+var CYCLE_START=new Date(2026,11,29);
+function cycleDay(){return dayDiff(CYCLE_START,todayIL);}
+function renderPitgam(){
+  fetchJSON('assets/pitgamim.json').then(function(items){
+    var idx=((cycleDay()%items.length)+items.length)%items.length;
+    var it=items[idx];
+    $('pitgamQ').textContent=it.q;
+    $('pitgamS').textContent=it.s;
+    $('pitgamInfo').textContent='נושא: '+it.t+' · פתגם '+heNum(idx+1)+' מתוך '+items.length+' במחזור היומי, מתוך ספר פתגמי הרב צבי יהודה הכהן קוק';
+  }).catch(function(){$('pitgamQ').textContent='פתגם היום יופיע כאן. בדקו את החיבור לרשת ורעננו את הדף.';$('pitgamS').textContent='';$('pitgamInfo').textContent='';});
+}
+/* sichot HaRav Tzvi Yehuda on the parasha: one sicha each week,
+   divided into six parts, Sunday to Friday (not Shabbat).
+   The sicha rotates by Hebrew year among the sichot on the parasha. */
+var sichotDay=null;
+function sichotTodayIdx(){var d=todayIL.getDay();return d===6?5:d;}
+function sichotWeekOf(entry){
+  var idx=((hToday.year%entry.weeks.length)+entry.weeks.length)%entry.weeks.length;
+  return entry.weeks[idx];
+}
+function renderSichot(){
+  var par=state.parasha;
+  if(!par)return;
+  if(sichotDay===null)sichotDay=sichotTodayIdx();
+  fetchJSON('assets/sichot.json').then(function(data){
+    var entry=data[par[1]];
+    if(!entry)return;
+    state.sichot=entry;
+    state.sichotWeek=sichotWeekOf(entry);
+    var dow=todayIL.getDay();
+    $('sichotParasha').textContent='פרשת '+par[1];
+    $('sichotInfo').textContent=dow===6
+      ?'בשבת אין חלק יומי חדש - השיחה כולה לפניכם, מחולקת לשישה חלקים מיום ראשון עד יום שישי'
+      :'השיחה מחולקת לשישה חלקים, מיום ראשון עד יום שישי - היום יום '+WEEKDAYS[dow];
+    $('sichotDays').innerHTML=[0,1,2,3,4,5].map(function(i){
+      return '<button class="'+(i===sichotDay?'on':'')+(i===sichotTodayIdx()&&dow!==6?' today':'')+
+        '" onclick="setSichotDay('+i+')">יום '+WEEKDAYS[i]+'<small>חלק '+heNum(i+1)+'</small></button>';
+    }).join('');
+    showSichotDay();
+  }).catch(function(){
+    $('sichotText').textContent='שיחת היום תופיע כאן. בדקו את החיבור לרשת ורעננו את הדף.';
+  });
+}
+function setSichotDay(i){sichotDay=i;renderSichot();}
+function showSichotDay(){
+  var week=state.sichotWeek;if(!week)return;
+  var day=week.days[sichotDay];
+  $('sichotBar').style.width=Math.round((sichotDay+1)/6*100)+'%';
+  $('sichotTitle').textContent=week.t;
+  $('sichotPart').textContent='יום '+WEEKDAYS[sichotDay]+' - חלק '+heNum(sichotDay+1)+' מתוך שישה של השיחה';
+  $('sichotText').textContent=day.p;
+  $('sichotSource').innerHTML=esc(week.s)+
+    ' · <a href="https://beit-harav.org.il/images/hz/hz'+week.n+'.pdf" target="_blank" rel="noopener">לעלון המקורי</a>';
+}
+function sichaSourceBlock(week){
+  return ['s',esc(week.s)+' · <a href="https://beit-harav.org.il/images/hz/hz'+week.n+'.pdf" target="_blank" rel="noopener">לעלון המקורי בבית הרב קוק</a>'];
+}
+function openSichaDay(){
+  var par=state.parasha,week=state.sichotWeek;
+  if(!par||!week){showMsg('שיחת הפרשה עדיין נטענת. נסו שוב בעוד רגע.','שיחות הרב צבי יהודה');return;}
+  openReader('שיחות הרב צבי יהודה - פרשת '+par[1]+', יום '+WEEKDAYS[sichotDay]);
+  renderBlocks([['h','משיחות הרב צבי יהודה הכהן קוק זצ״ל - פרשת '+par[1]],
+    ['h',esc(week.t)],
+    ['s','יום '+WEEKDAYS[sichotDay]+' - חלק '+heNum(sichotDay+1)+' מתוך שישה של השיחה'],
+    ['p',esc(week.days[sichotDay].p)],
+    sichaSourceBlock(week)],true);
+}
+function openSichotWeek(){
+  var par=state.parasha,week=state.sichotWeek;
+  if(!par||!week){showMsg('שיחת הפרשה עדיין נטענת. נסו שוב בעוד רגע.','שיחות הרב צבי יהודה');return;}
+  openReader('שיחות הרב צבי יהודה - פרשת '+par[1]+', כל השיחה');
+  var blocks=[['h','משיחות הרב צבי יהודה הכהן קוק זצ״ל - פרשת '+par[1]],
+    ['h',esc(week.t)],
+    ['s','השיחה מחולקת לשישה חלקים, מיום ראשון עד יום שישי.']];
+  week.days.forEach(function(day,i){
+    blocks.push(['h','יום '+WEEKDAYS[i]+' - חלק '+heNum(i+1)]);
+    blocks.push(['p',esc(day.p)]);
+  });
+  blocks.push(sichaSourceBlock(week));
+  renderBlocks(blocks,true);
+}
+function openSichotMore(){
+  var par=state.parasha,entry=state.sichot,week=state.sichotWeek;
+  if(!par||!entry){showMsg('שיחות הפרשה עדיין נטענות. נסו שוב בעוד רגע.','שיחות הרב צבי יהודה');return;}
+  openReader('שיחות נוספות - פרשת '+par[1]);
+  var blocks=[['h','עוד משיחות הרב צבי יהודה הכהן קוק זצ״ל - פרשת '+par[1]]];
+  entry.weeks.forEach(function(w){
+    if(w===week)return;
+    blocks.push(['h',esc(w.t)]);
+    w.days.forEach(function(day){blocks.push(['p',esc(day.p)]);});
+    blocks.push(sichaSourceBlock(w));
+  });
+  renderBlocks(blocks,true);
+}
+function openShiur(){
+  var seq=openReader('השיעור השבועי - ואלה שמות בני ישראל');
+  fetchJSON('assets/shiur-shvui.json').then(function(d){
+    if(readerStale(seq))return;
+    renderBlocks(d.blocks.concat([['s','© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א. השיעור נשמע גם ביוטיוב «לשכת הרב יוסף אלנקווה» ובקול הלשון.']]),true);
+  }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את התמלול. בדקו את החיבור לרשת.</p>';$('rToc').style.display='none';}});
+}
+var ZOHAR_MISSING={'ראה':1,'מסעי':1,'כי־תבוא':1,'נצבים':1,'וזאת הברכה':1};
+function zoharSlug(){
+  var par=state.parasha; if(!par)return null;
+  var slugs=chokSlugs(par[1]);
+  return slugs.length?slugs[0]:null;
+}
+function renderZohar(){
+  var par=state.parasha, dow=todayIL.getDay();
+  var info=$('zoharInfo'), note=$('zoharNote');
+  if(!par){info.textContent='פרשת השבוע נטענת…';return;}
+  if(ZOHAR_MISSING[par[1]]){
+    info.innerHTML='פרשת <b>'+esc(par[1])+'</b>, יום '+WEEKDAYS[dow]+' - חלק הזוהר של חוק לישראל לאותו יום.';
+    note.textContent='הזוהר היומי מתוך חוק לישראל לפרשת השבוע.';
+  }else{
+    info.innerHTML='פרשת <b>'+esc(par[1])+'</b>, יום '+WEEKDAYS[dow]+' - חלק הזוהר של היום מתוך שבעה חלקי הזוהר על הפרשה, אחד לכל יום בשבוע.';
+    note.textContent='הזוהר על פרשת השבוע מחולק לשבעה חלקים לפי ימי השבוע, ומתחלף בכל יום ובכל פרשה.';
+  }
+  $('zoharBtn').onclick=function(){openZohar(dow);};
+  $('zoharDays').innerHTML=[0,1,2,3,4,5,6].map(function(i){
+    return '<button class="'+(i===dow?'on':'')+'" onclick="openZohar('+i+')">יום '+WEEKDAYS[i]+'</button>';
+  }).join('');
+}
+var ZOHAR_NO_FILE={'masei':1,'ki-tavo':1,'nitzavim':1,'vezot-haberakhah':1};
+function openZoharFromChok(dayIdx,seq){
+  var par=state.parasha, slugs=chokSlugs(par[1]), cday=dayIdx===6?5:dayIdx;
+  Promise.all(slugs.map(function(sl){return fetchJSON('assets/chok-'+sl+'.json');}))
+  .then(function(datas){
+    if(readerStale(seq))return;
+    var blocks=[];
+    datas.forEach(function(d){
+      var day=d.days[String(cday)],on=false;
+      (day?day.blocks:[]).forEach(function(b){
+        if(b[0]==='h')on=b[1].indexOf('זוהר')===0;
+        if(on)blocks.push(b);
+      });
+    });
+    if(!blocks.length){
+      $('rBody').innerHTML='<p>הזוהר היומי מתוך חוק לישראל לפרשת '+esc(par[1])+', יום '+WEEKDAYS[dayIdx]+'.</p>';
+      $('rToc').innerHTML='';$('rToc').style.display='none';return;
+    }
+    blocks.unshift(['h','הזוהר היומי מתוך חוק לישראל - פרשת '+par[1]]);
+    renderBlocks(blocks,true);
+  }).catch(function(){
+    if(readerStale(seq))return;
+    $('rBody').innerHTML='<p>לא הצלחנו לטעון את הזוהר. בדקו את החיבור לרשת ונסו שוב.</p>';
+    $('rToc').style.display='none';
+  });
+}
+function openZohar(dayIdx){
+  var par=state.parasha;
+  if(!par){showMsg('פרשת השבוע עדיין נטענת. נסו שוב בעוד רגע.','זוהר יומי');return;}
+  var seq=openReader('הזוהר היומי - פרשת '+par[1]+', יום '+WEEKDAYS[dayIdx]);
+  var slugs=chokSlugs(par[1]).filter(function(sl){return !ZOHAR_NO_FILE[sl];});
+  if(ZOHAR_MISSING[par[1]]||!slugs.length){openZoharFromChok(dayIdx,seq);return;}
+  fetchJSON('assets/zohar-'+slugs[0]+'.json').then(function(d){
+    if(readerStale(seq))return;
+    var blocks=(d.days[dayIdx]||[]).slice();
+    var textLen=blocks.reduce(function(n,b){return n+(b[1]?b[1].length:0);},0);
+    if(!blocks.length||textLen<300){openZoharFromChok(dayIdx,seq);return;}
+    blocks.unshift(['h','ספר הזהר - פרשת '+par[1]+', יום '+WEEKDAYS[dayIdx]]);
+    renderBlocks(blocks,true);
+  }).catch(function(){
+    if(readerStale(seq))return;
+    openZoharFromChok(dayIdx,seq);
+  });
+}
+var rambamOffset=0;
+function rambamIdx(total){var d=cycleDay()+rambamOffset;return ((d%total)+total)%total;}
+function renderRambam(){
+  fetchJSON('assets/rambam-index.json').then(function(d){
+    var idx=rambamIdx(d.total), e=d.index[idx];
+    $('rambamInfo').innerHTML=(rambamOffset===0?'היום: ':'')+'ספר <b>'+esc(e[0])+'</b>, הלכות <b>'+esc(e[1])+'</b>, פרק '+heNum(e[2]);
+    $('rambamBar').style.width=Math.max(1,Math.round((idx+1)/d.total*100))+'%';
+    $('rambamProgress').textContent='פרק '+(idx+1)+' מתוך '+d.total+' פרקי משנה תורה במחזור, פרק אחד ביום לפי הסדר, וחוזר חלילה.';
+  }).catch(function(){$('rambamInfo').textContent='הלכה יומית מהרמב״ם - פרק אחד ביום לפי הסדר.';});
+}
+function openRambam(){
+  var seq=openReader('הלכה יומית מהרמב״ם');
+  fetchJSON('assets/rambam-index.json').then(function(d){
+    var idx=rambamIdx(d.total), e=d.index[idx];
+    return fetchJSON('assets/rambam-book-'+e[3]+'.json').then(function(book){
+      if(readerStale(seq))return;
+      var blocks=[['h','משנה תורה - ספר '+e[0]+', הלכות '+e[1]+', פרק '+heNum(e[2])]]
+        .concat(book[String(idx)]||[])
+        .concat([['s','משנה תורה לרמב״ם, דפוס ורשא־ווילנא.']]);
+      renderBlocks(blocks,true);
+    });
+  }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את הפרק. בדקו את החיבור לרשת.</p>';$('rToc').style.display='none';}});
+}
+/* install */
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+function installFlow(){
+  if(deferredPrompt){
+    var dp=deferredPrompt;deferredPrompt=null;
+    var showInstallPrompt=dp.prompt.bind(dp);
+    showInstallPrompt();
+    if(dp.userChoice)dp.userChoice.catch(function(){});
+    return;
+  }
+  var ua=navigator.userAgent;
+  var steps;
+  if(/iPhone|iPad|iPod/.test(ua)){
+    steps='<ol><li>פתחו את הקישור בדפדפן Safari.</li><li>לחצו על כפתור השיתוף (ריבוע עם חץ למעלה).</li><li>בחרו «הוספה למסך הבית» ואשרו.</li></ol><p>אז יופיע סמל «תפילה ותורה» במסך הבית, ובלחיצה אחת תיפתח האפליקציה.</p>';
+  }else if(/WhatsApp/.test(ua)){
+    steps='<ol><li>לחצו על שלוש הנקודות למעלה.</li><li>בחרו «פתיחה בדפדפן» (כרום).</li><li>בכרום לחצו על שלוש הנקודות ובחרו «הוספה למסך הבית» או «התקנת אפליקציה», ואשרו.</li></ol><p>אז יופיע סמל «תפילה ותורה» במסך הבית, ובלחיצה אחת תיפתח האפליקציה.</p>';
+  }else{
+    steps='<ol><li>פתחו את הקישור בדפדפן כרום.</li><li>לחצו על שלוש הנקודות למעלה בצד.</li><li>בחרו «הוספה למסך הבית» או «התקנת אפליקציה», ואשרו.</li></ol><p>אז יופיע סמל «תפילה ותורה» במסך הבית, ובלחיצה אחת תיפתח האפליקציה.</p>';
+  }
+  $('installTitle').textContent='הורדת האפליקציה למסך הבית';
+  $('installSteps').innerHTML=steps;
+  $('installModal').classList.add('open');
+}
+
+/* share */
+var SHARE_TEXT='תפילה ותורה יומי מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, זוהר יומי, רמב״ם יומי, תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי ושיחות הרב צבי יהודה לפרשת השבוע מחולקות לשישה ימים.\nמצוה להפיץ את האפליקציה לשימוש חינמי לזיכוי הרבים.';
+/* The download link is fixed and always included at the end of every
+   invitation - WhatsApp, system share and copy alike. The address of
+   this page itself is never shared: inside the installed app and inside
+   Muse it is internal or local and will not open for the recipient. */
+var DOWNLOAD_URL=(function(){try{if(/^https?:$/.test(location.protocol)&&location.hostname&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){return location.origin+location.pathname.replace(/index\.html$/,'');}}catch(e){}return 'https://drive.google.com/uc?id=1XmeX8h5QydlmT92ymK7rKCYX8owVovBC&export=download';})();
+function shareMessage(){
+  return SHARE_TEXT+'\n'+DOWNLOAD_URL;
+}
+function prepareShare(){
+  /* WhatsApp is a plain direct link, ready before any tap: no JS runs on click. */
+  var wa=$('shareWhatsApp');
+  if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(shareMessage());
+  var box=$('shareLinkText');
+  if(box){
+    box.value=shareMessage();
+    box.rows=8;
+    box.dir='rtl';
+    box.style.textAlign='right';
+  }
+  var label=$('shareLinkLabel');
+  if(label)label.textContent='ההזמנה והקישור להעתקה ידנית';
+  var copyBtn=$('shareCopy');
+  if(copyBtn)copyBtn.textContent='העתקת ההזמנה והקישור';
+  var subs=document.querySelectorAll('#shareBtn small,#shareBtn2 small');
+  for(var i=0;i<subs.length;i++)subs[i].textContent='שליחת הקישור לזיכוי הרבים';
+}
+function openShareModal(){
+  prepareShare();
+  $('shareSystem').textContent='שיתוף מערכת';
+  $('shareStatus').textContent='';
+  $('shareModal').classList.add('open');
+}
+function shareFlow(){ openShareModal(); }
+function systemShare(){
+  /* Inside the installed app, navigator.share is rejected by WebView.
+     The native AndroidShare bridge opens the real system share sheet
+     with the full invitation, download link included. */
+  if(window.AndroidShare&&AndroidShare.share){
+    try{
+      AndroidShare.share(shareMessage());
+      $('shareModal').classList.remove('open');
+      return;
+    }catch(e){}
+  }
+  /* The full invitation, link included, goes in text itself. A separate
+     url field is dropped by WhatsApp and other apps, which left the
+     recipient with words and no link. */
+  var data={title:'תפילה ותורה יומי - מבית המדרש כתר שאול',text:shareMessage()};
+  function unavailable(){
+    $('shareModal').classList.add('open');
+    $('shareStatus').textContent='שיתוף המערכת לא נפתח במכשיר זה - לחצו שיתוף בוואטסאפ או העתקת ההזמנה והקישור.';
+  }
+  if(!navigator.share||(navigator.canShare&&!navigator.canShare(data))){
+    unavailable();
+    return;
+  }
+  try{
+    var pr=navigator.share(data);
+    if(pr&&pr.then)pr.then(function(){$('shareModal').classList.remove('open');})
+      .catch(function(err){
+        if(err&&err.name==='AbortError')return;
+        unavailable();
+      });
+  }catch(e){
+    unavailable();
+  }
+}
+function copyShare(){
+  var msg=shareMessage(),btn=$('shareCopy');
+  function done(){
+    btn.textContent='ההזמנה והקישור הועתקו - אפשר להדביק ולשלוח';
+    $('shareStatus').textContent='ההזמנה והקישור הועתקו.';
+  }
+  function failed(){
+    btn.textContent='העתקת ההזמנה והקישור';
+    $('shareStatus').textContent='ההעתקה האוטומטית לא עבדה - ההזמנה והקישור מסומנים למטה, לחצו עליהם ארוך ובחרו העתקה.';
+    var box=$('shareLinkText');
+    if(box){box.value=msg;box.focus();box.select();try{box.setSelectionRange(0,msg.length);}catch(e){}}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(done).catch(function(){
+      if(fallbackCopy(msg))done();else failed();
+    });
+  }else if(fallbackCopy(msg)){done();}else{failed();}
+}
+prepareShare();
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+  var ok=false;
+  try{ok=document.execCommand('copy');}catch(e){ok=false;}
+  document.body.removeChild(ta);
+  return ok;
+}
+window.addEventListener('appinstalled',function(){
+  showMsg('האפליקציה נוספה למסך הבית. תפילה ותורה יומי מבית המדרש כתר שאול.','הורדת האפליקציה למסך הבית');
+});
+/* about */
+function renderAbout(){
+  $('aboutBox').innerHTML=
+   '<p style="margin:0 0 6px">תפילה ותורה יומי מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>'+
+   '<p style="margin:0 0 6px">סידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, זוהר יומי ורמב״ם יומי.</p>'+
+   '<p style="margin:0 0 6px">תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי ושיחות הרב צבי יהודה לפרשת השבוע מחולקות לשישה ימים.</p>'+
+   '<p style="margin:0 0 6px">© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א.</p>'+
+   '<p style="margin:0">מצוה להפיץ את האפליקציה לשימוש חינמי לזיכוי הרבים.</p>';
+}
+/* init */
+document.addEventListener('DOMContentLoaded',function(){
+  renderToday();renderQuick();initCities();renderNusach();renderDaf();renderAbout();renderVideos('dvar');renderHalacha();renderPitgam();renderRambam();
+  renderParashaAndSpecial();
+  fetchJSON('assets/hebcal.json').then(function(d){
+    state.hebcal=d;renderParashaAndSpecial();
+  }).catch(function(){
+    $('parasha').textContent='';
+    $('chokInfo').textContent='חוק לישראל לפי פרשת השבוע.';
+    $('zoharInfo').textContent='זוהר יומי לפרשת השבוע.';
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if($('shareModal').classList.contains('open'))$('shareModal').classList.remove('open');
+    else if($('installModal').classList.contains('open'))$('installModal').classList.remove('open');
+    else if($('reader').classList.contains('open'))closeReader();
+  });
+  $('installBtn').onclick=installFlow;
+  $('installBtn2').onclick=installFlow;
+  $('shareBtn').onclick=shareFlow;
+  $('shareBtn2').onclick=shareFlow;
+  prepareShare();
+  $('shareCopy').onclick=copyShare;
+  $('shareSystem').onclick=systemShare;
+  $('shareLinkText').addEventListener('click',function(){this.select();try{this.setSelectionRange(0,this.value.length);}catch(e){}});
+  $('shareClose').onclick=function(){$('shareModal').classList.remove('open');};
+  $('shareModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+  $('installClose').onclick=function(){$('installModal').classList.remove('open');};
+  $('installModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+  $('rBack').onclick=closeReader;
+  $('rPlus').onclick=function(){state.fontSize=Math.min(40,state.fontSize+2);$('rBody').style.setProperty('--rfs',state.fontSize+'px');};
+  $('rMinus').onclick=function(){state.fontSize=Math.max(16,state.fontSize-2);$('rBody').style.setProperty('--rfs',state.fontSize+'px');};
+  $('sumBavliBtn').onclick=function(){openSummary('bavli');};
+  $('sumYerBtn').onclick=function(){openSummary('yer');};
+  $('sumBavliPrev').onclick=function(){state.bavliOffset--;renderDaf();};
+  $('sumBavliNext').onclick=function(){state.bavliOffset++;renderDaf();};
+  $('sumYerPrev').onclick=function(){state.yerOffset--;renderDaf();};
+  $('sumYerNext').onclick=function(){state.yerOffset++;renderDaf();};
+  $('shiurBtn').onclick=openShiur;
+  $('sichotReadBtn').onclick=openSichaDay;
+  $('sichotWeekBtn').onclick=openSichotWeek;
+  $('sichotMoreBtn').onclick=openSichotMore;
+  $('tabShare').onclick=shareFlow;
+  function tabbarOnScroll(){
+    document.querySelector('.tabbar').classList.toggle('show',window.scrollY>420);
+  }
+  window.addEventListener('scroll',tabbarOnScroll,{passive:true});
+  tabbarOnScroll();
+  document.querySelectorAll('.tabbar a').forEach(function(a){
+    a.onclick=function(){
+      document.querySelectorAll('.tabbar a').forEach(function(x){x.classList.toggle('on',x===a);});
+    };
+  });
+  $('rBody').addEventListener('scroll',function(){
+    var el=$('rBody'),bar=document.querySelector('#rProgress i');
+    if(!bar)return;
+    var max=el.scrollHeight-el.clientHeight;
+    bar.style.width=(max>0?Math.min(100,el.scrollTop/max*100):0)+'%';
+  });
+  $('rambamBtn').onclick=openRambam;
+  $('rambamPrev').onclick=function(){rambamOffset--;renderRambam();};
+  $('rambamNext').onclick=function(){rambamOffset++;renderRambam();};
+});
+
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>
