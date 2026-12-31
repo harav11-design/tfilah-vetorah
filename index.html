@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0d2240">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="תפילה ותורה">
@@ -164,7 +164,7 @@ body{background:linear-gradient(180deg,#e9e2cf 0,var(--bg) 340px)}
 header.top{
   background:
     linear-gradient(180deg,rgba(7,20,43,.88) 0%,rgba(10,30,61,.82) 55%,rgba(7,20,43,.92) 100%),
-    url(assets/kotel.jpg) center 38%/cover no-repeat;
+    url(assets/kotel.svg) center 38%/cover no-repeat;
   padding:30px 18px 24px;border-bottom:5px solid var(--gold2);
   box-shadow:0 10px 34px rgba(7,20,43,.35)}
 header.top::after{inset:10px;border:2px solid rgba(212,175,55,.75);border-radius:6px;
@@ -267,7 +267,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 @media(hover:hover){.bigbtn:hover{filter:brightness(1.07)}nav.chips a:hover{filter:brightness(1.15)}}
 header.top{background:
   linear-gradient(180deg,rgba(5,16,36,.90) 0%,rgba(10,30,61,.80) 52%,rgba(20,14,54,.90) 100%),
-  url(assets/kotel.jpg) center 34%/cover no-repeat;
+  url(assets/kotel.svg) center 34%/cover no-repeat;
   padding:28px 18px 26px;border-radius:0 0 28px 28px}
 header.top h1{background:linear-gradient(180deg,#fff3c4,#f3d97b 55%,#c99a1e);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -379,9 +379,20 @@ section{margin-top:30px}
   .weekdays button{font-size:14.5px;min-height:50px}
   .sichot-body{padding:14px 14px 16px}
 }
+.updatebar{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,#0d2240,#132c52);padding:10px 14px;display:flex;align-items:center;gap:12px;justify-content:center;border-bottom:3px solid var(--gold2);box-shadow:0 4px 16px rgba(7,20,43,.35)}
+.updatebar button{background:linear-gradient(180deg,#e8c65c,#c99a1e);color:#231a02;border:2px solid #fff3cf;border-radius:14px;font-size:23px;font-weight:900;padding:12px 30px;min-height:56px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.updatebar span{color:#f3d97b;font-size:17px;font-weight:bold}
+.azkara-letter{font-size:24px;font-weight:900;color:var(--navy);margin:16px 0 6px}
+@media (prefers-color-scheme: dark){.azkara-letter{color:var(--gold2)}}
+.azkara-verse{font-size:21px;line-height:1.85;margin:4px 0}
+.azkara-src{font-size:16px;color:var(--muted)}
+details.azkara{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:var(--card)}
+details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(--navy)}
+@media (prefers-color-scheme: dark){details.azkara summary{color:var(--gold2)}}
 </style>
 </head>
 <body>
+<div class="updatebar"><button type="button" class="update-version">עדכון גרסה</button><span>גרסה 1, כ׳ בטבת התשפ״ז</span></div>
 <header class="top">
   <p class="rights">© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א</p>
   <svg class="prayer-icon" viewBox="0 0 100 100" role="img" aria-label="סמל תפילה - כתר מעל סידור פתוח">
@@ -401,7 +412,7 @@ section{margin-top:30px}
   <p class="memorial"><svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1 C10.5 5 12 7.5 12 10.5 A4 4 0 1 1 4 10.5 C4 7.5 5.5 5 8 1Z" fill="#f3d97b"/><rect x="6.8" y="15" width="2.4" height="6" rx="1" fill="#d4af37"/></svg><span>נר לנשמת הורינו רבי חיים וסוזאן אנקאווא, רבי יצחק ושולמית לוזון, מנוחתם עדן</span></p>
   <div class="royal-actions">
     <button type="button" class="royal-btn share" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>שיתוף האפליקציה<small>שליחת הקישור לזיכוי הרבים</small></button>
-    <button type="button" class="royal-btn" id="updateBtn">עדכון גרסה<small>גרסה 1, כ׳ בטבת התשפ״ז</small></button>
+    <button type="button" class="royal-btn update-version" id="updateBtn">עדכון גרסה<small>גרסה 1, כ׳ בטבת התשפ״ז</small></button>
     <button type="button" class="royal-btn download" id="installBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>הורדת האפליקציה<small>הוספה למסך הבית</small></button>
   </div>
 </header>
@@ -409,7 +420,7 @@ section{margin-top:30px}
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידור תפילה</a><a href="#limud">לימוד יומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#taamim">טעמים ובקשות</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#taamim">טעמים ובקשות</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -660,15 +671,39 @@ section{margin-top:30px}
   <div class="card calc-card">
     <h3>פדיון הבן</h3>
     <div class="calc-row"><label for="pidGreg">תאריך לידה לועזי</label><input type="date" id="pidGreg"><button class="bigbtn" id="pidBtn" style="flex:1">חישוב יום הפדיון</button></div>
+    <div class="calc-row"><label>או תאריך לידה עברי</label>
+      <input type="number" id="pidHDay" min="1" max="30" aria-label="יום לידה עברי">
+      <select id="pidHMonth" aria-label="חודש לידה עברי"></select>
+      <input type="number" id="pidHYear" aria-label="שנת לידה עברית">
+      <button class="bigbtn alt" id="pidHebBtn" style="flex:1">חישוב</button></div>
     <div class="calc-out" id="pidOut"></div>
     <p class="note">הפדיון ביום השלושים ואחד ללידה, כשהלידה היא היום הראשון. חל יום הפדיון בשבת או ביום טוב, הפדיון נדחה ליום שלאחריו.</p>
   </div>
 
   <div class="card calc-card">
-    <h3>שלושים ויארצייט</h3>
+    <h3>שלושים ויארצייט, יום השנה</h3>
     <div class="calc-row"><label for="shlGreg">תאריך פטירה לועזי</label><input type="date" id="shlGreg"><button class="bigbtn" id="shlBtn" style="flex:1">חישוב</button></div>
+    <div class="calc-row"><label>או תאריך פטירה עברי</label>
+      <input type="number" id="shlHDay" min="1" max="30" aria-label="יום פטירה עברי">
+      <select id="shlHMonth" aria-label="חודש פטירה עברי"></select>
+      <input type="number" id="shlHYear" aria-label="שנת פטירה עברית">
+      <button class="bigbtn alt" id="shlHebBtn" style="flex:1">חישוב</button></div>
     <div class="calc-out" id="shlOut"></div>
-    <p class="note">השלושים ביום השלושים מהפטירה, כשהפטירה היא היום הראשון. היארצייט באותו תאריך עברי בכל שנה.</p>
+    <p class="note">השלושים ביום השלושים מהפטירה, כשהפטירה היא היום הראשון. היארצייט, יום השנה, באותו תאריך עברי בכל שנה. נפטר באדר א׳, היארצייט באדר א׳ גם בשנה מעוברת. נפטר באדר בשנה פשוטה, בשנה מעוברת היארצייט באדר שני. נפטר בל׳ חשון או בל׳ כסלו ובשנה זו החודש חסר, היארצייט בראש חודש שלאחריו.</p>
+  </div>
+
+  <div class="card calc-card" id="azkara">
+    <h3>לימוד משנה לפי אותיות נשמה ואותיות השם</h3>
+    <div class="calc-row"><label for="mishnahName">שם הנפטר</label><input type="text" id="mishnahName" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="mishnahBtn" style="flex:1">הצגת משניות</button></div>
+    <div class="calc-out" id="mishnahOut"></div>
+    <p class="note">משניות המתחילות באותיות שם הנפטר ובאותיות נ־ש־מ־ה, מנהג ללמוד לעילוי נשמת הנפטר, שהרי משנה אותיות נשמה. הטקסט ממקור המשנה בספריא.</p>
+  </div>
+
+  <div class="card calc-card">
+    <h3>תהילים קי״ט לפי אותיות לאזכרה</h3>
+    <div class="calc-row"><label for="tehillimName">שם הנפטר</label><input type="text" id="tehillimName" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="tehillimBtn" style="flex:1">הצגת הפסוקים</button></div>
+    <div class="calc-out" id="tehillimOut"></div>
+    <p class="note">פסוקי תהילים קי״ט של אותיות שם הנפטר ואותיות נ־ש־מ־ה, מנוקדים מנוסח ברויאר, כמנהג לקרוא לאזכרה ולעילוי נשמה.</p>
   </div>
 
   <div class="card calc-card">
@@ -886,7 +921,7 @@ function jdToHebrew(jd){
   return {year:year,month:month,day:day};
 }
 function gregToJD(y,m,d){ return Math.floor(Date.UTC(y,m-1,d)/86400000)+2440588; }
-var HMONTHS={1:'ניסן',2:'אייר',3:'סיוון',4:'תמוז',5:'אב',6:'אלול',7:'תשרי',8:'חשוון',9:'כסלו',10:'טבת',11:'שבט'};
+var HMONTHS={1:'ניסן',2:'אייר',3:'סיון',4:'תמוז',5:'אב',6:'אלול',7:'תשרי',8:'חשון',9:'כסלו',10:'טבת',11:'שבט'};
 function hMonthName(year,month){
   if(month===12) return hLeap(year)?'אדר א׳':'אדר';
   if(month===13) return 'אדר ב׳';
@@ -1419,7 +1454,7 @@ function renderHalacha(){
     cur=Math.max(0,Math.min(HALACHA_VIDEOS.length-1,i));
     var v=HALACHA_VIDEOS[cur];
     player.style.padding='0';
-    player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.jpg" src="'+v.src+'"></video>';
+    player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.svg" src="'+v.src+'"></video>';
     nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · '+fmtDur(v.sec);
     arch.querySelectorAll('button[data-n]').forEach(function(b){b.classList.toggle('on',+b.dataset.n===v.n);});
     var prev=$('halPrev'),next=$('halNext');
@@ -1847,7 +1882,7 @@ function jdToGreg(jd){var d=new Date((jd-2440588)*86400000);return {y:d.getUTCFu
 function fmtGreg(jd){var g=jdToGreg(jd);return 'יום '+WD[jdDow(jd)]+', '+g.d+' ב'+GM[g.m-1]+' '+g.y;}
 function heYearFull(y){var th=Math.floor(y/1000),rest=y%1000;return (th?heNum(th).replace('׳','׳'):'')+heNum(rest);}
 function fmtHeb(h){return heNum(h.day)+' ב'+hMonthName(h.year,h.month)+' '+heYearFull(h.year)+' לבריאת העולם';}
-function fmtBoth(jd){return '<b>'+fmtHeb(jdToHebrew(jd))+'</b><br>'+fmtGreg(jd);}
+function fmtBoth(jd){return '<b>תאריך עברי: '+fmtHeb(jdToHebrew(jd))+'</b><br>תאריך לועזי: '+fmtGreg(jd);}
 function parseGreg(id){var v=$(id).value;if(!v)return null;var p=v.split('-');return gregToJD(+p[0],+p[1],+p[2]);}
 var MONTH_OPTS=[[7,'תשרי'],[8,'חשון'],[9,'כסלו'],[10,'טבת'],[11,'שבט'],[12,'אדר / אדר א׳'],[13,'אדר ב׳'],[1,'ניסן'],[2,'אייר'],[3,'סיון'],[4,'תמוז'],[5,'אב'],[6,'אלול']];
 function fillMonths(id){$(id).innerHTML=MONTH_OPTS.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('');}
@@ -1862,14 +1897,14 @@ function readHeb(dId,mId,yId){
 function anniversary(b,targetYear){
   var month=b.month,day=b.day,note='';
   if(b.month===12){ /* born Adar I (leap) or Adar (plain): distinguish by birth year */
-    if(hLeap(b.year)){ month=12; if(hLeap(targetYear))note='נולד באדר א׳, ולכן היום באדר א׳ גם בשנה מעוברת.'; }
-    else { month=hLeap(targetYear)?13:12; if(hLeap(targetYear))note='נולד באדר בשנה פשוטה, ולכן בשנה מעוברת היום באדר שני.'; }
+    if(hLeap(b.year)){ month=12; if(hLeap(targetYear))note='התאריך באדר א׳, ולכן היום באדר א׳ גם בשנה מעוברת.'; }
+    else { month=hLeap(targetYear)?13:12; if(hLeap(targetYear))note='התאריך באדר בשנה פשוטה, ולכן בשנה מעוברת היום באדר שני.'; }
   }
-  if(b.month===13){ month=hLeap(targetYear)?13:12; if(!hLeap(targetYear))note='נולד באדר ב׳, ובשנה פשוטה היום באדר.'; }
+  if(b.month===13){ month=hLeap(targetYear)?13:12; if(!hLeap(targetYear))note='התאריך באדר ב׳, ובשנה פשוטה היום באדר.'; }
   if(day===30&&day>hMonthDays(targetYear,month)){
     var nm=month===13?1:(month===6?7:month+1);
     var ny=(month===6)?targetYear+1:targetYear;
-    note='נולד בל׳ '+hMonthName(b.year,b.month)+', ובשנה זו החודש חסר, ולכן היום בראש חודש שלאחריו.';
+    note='התאריך בל׳ '+hMonthName(b.year,b.month)+', ובשנה זו החודש חסר, ולכן היום בראש חודש שלאחריו, א׳ '+hMonthName(ny,nm)+'.';
     return {h:{year:ny,month:nm,day:1},note:note};
   }
   return {h:{year:targetYear,month:month,day:day},note:note};
@@ -1936,13 +1971,15 @@ function roshChodesh(y,m){
   return 'יום '+WD[jdDow(first)];
 }
 /* init defaults */
-['calcHMonth','bmHMonth'].forEach(fillMonths);
+['calcHMonth','bmHMonth','pidHMonth','shlHMonth'].forEach(fillMonths);
 var todayJD=gregToJD(todayIL.getFullYear(),todayIL.getMonth()+1,todayIL.getDate());
 var th=jdToHebrew(todayJD);
 function setGreg(id,jd){var g=jdToGreg(jd);$(id).value=g.y+'-'+String(g.m).padStart(2,'0')+'-'+String(g.d).padStart(2,'0');}
 ['calcGreg','bmGreg','pidGreg','shlGreg','ageGreg'].forEach(function(id){setGreg(id,todayJD);});
 $('calcHDay').value=th.day;$('calcHMonth').value=th.month;$('calcHYear').value=th.year;
 $('bmHDay').value=th.day;$('bmHMonth').value=th.month;$('bmHYear').value=th.year-13;
+$('pidHDay').value=th.day;$('pidHMonth').value=th.month;$('pidHYear').value=th.year;
+$('shlHDay').value=th.day;$('shlHMonth').value=th.month;$('shlHYear').value=th.year;
 $('yearInput').value=th.year;$('atbashYear').value=th.year;
 /* convert */
 function convertGreg(){var jd=parseGreg('calcGreg');if(jd==null)return;$('calcConvertOut').innerHTML=fmtBoth(jd);}
@@ -1969,23 +2006,86 @@ $('bmHebBtn').onclick=function(){var h=readHeb('bmHDay','bmHMonth','bmHYear');
   if(!h||h.error){$('bmOut').textContent=h?h.error:'יש למלא תאריך לידה עברי.';return;}barMitzvah(h);};
 /* pidyon */
 function isYomTov(h){return (h.month===1&&(h.day===15||h.day===21))||(h.month===3&&h.day===6)||(h.month===7&&(h.day===1||h.day===2||h.day===10||h.day===15||h.day===22));}
-$('pidBtn').onclick=function(){var jd=parseGreg('pidGreg');if(jd==null)return;
+function pidyon(jd){
   var pid=jd+30,orig=pid;
   while(jdDow(pid)===6||isYomTov(jdToHebrew(pid)))pid++;
-  var html='תאריך הלידה: '+fmtBoth(jd)+'<br>יום השלושים ואחד: '+fmtBoth(orig);
-  if(pid!==orig)html+='<br>חל בשבת או ביום טוב, ולכן הפדיון נדחה ל<b>'+fmtHeb(jdToHebrew(pid))+'</b>, '+fmtGreg(pid)+'.';
-  else html+='<br>זהו יום הפדיון.';
-  $('pidOut').innerHTML=html;};
+  var html='תאריך הלידה:<br>'+fmtBoth(jd)+'<br><br>יום השלושים ואחד:<br>'+fmtBoth(orig);
+  if(pid!==orig)html+='<br><br>חל בשבת או ביום טוב, ולכן הפדיון נדחה ל:<br>'+fmtBoth(pid);
+  else html+='<br><br>זהו יום הפדיון.';
+  $('pidOut').innerHTML=html;
+}
+$('pidBtn').onclick=function(){var jd=parseGreg('pidGreg');if(jd!=null)pidyon(jd);};
+$('pidHebBtn').onclick=function(){var h=readHeb('pidHDay','pidHMonth','pidHYear');
+  if(!h||h.error){$('pidOut').textContent=h?h.error:'יש למלא תאריך לידה עברי.';return;}
+  pidyon(hebrewToJD(h.year,h.month,h.day));};
 /* shloshim + yahrzeit */
-$('shlBtn').onclick=function(){var jd=parseGreg('shlGreg');if(jd==null)return;
-  var death=jdToHebrew(jd),shl=jd+29;
-  var html='תאריך הפטירה: '+fmtBoth(jd)+'<br>השלושים: '+fmtBoth(shl);
-  var nowY=th.year;
-  for(var y=death.year+1;y<=nowY+1;y++){
+function shloshim(death){
+  var jd=hebrewToJD(death.year,death.month,death.day),shl=jd+29;
+  var html='תאריך הפטירה:<br>'+fmtBoth(jd)+'<br><br>השלושים, יום השלושים מהפטירה:<br>'+fmtBoth(shl);
+  var shown=0;
+  for(var y=death.year+1;y<=th.year+3&&shown<2;y++){
     var ann=anniversary(death,y),ajd=hebrewToJD(ann.h.year,ann.h.month,ann.h.day);
-    if(ajd>=todayJD){html+='<br>היארצייט הקרוב: '+fmtBoth(ajd);if(ann.note)html+='<br>'+ann.note;break;}
+    if(ajd>=todayJD){
+      var years=y-death.year;
+      html+='<br><br>'+(shown===0?'היארצייט הקרוב':'היארצייט הבא אחריו')+', יום השנה ה־'+years+' לפטירה:<br>'+fmtBoth(ajd);
+      if(ann.note)html+='<br>'+ann.note;
+      shown++;
+    }
   }
-  $('shlOut').innerHTML=html;};
+  $('shlOut').innerHTML=html;
+}
+$('shlBtn').onclick=function(){var jd=parseGreg('shlGreg');if(jd!=null)shloshim(jdToHebrew(jd));};
+$('shlHebBtn').onclick=function(){var h=readHeb('shlHDay','shlHMonth','shlHYear');
+  if(!h||h.error){$('shlOut').textContent=h?h.error:'יש למלא תאריך פטירה עברי.';return;}
+  shloshim(h);};
+/* azkara: mishnah and tehillim 119 by name letters + neshama */
+function nameLetters(v){
+  var fin={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+  return (v||'').split('').map(function(c){return fin[c]||c;}).filter(function(c){return c>='א'&&c<='ת';});
+}
+function escHtml(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var mishnahData=null,tehillimData=null;
+function loadJsonAsset(path){return fetch(path).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+$('mishnahBtn').onclick=function(){
+  var letters=nameLetters($('mishnahName').value);
+  if(!letters.length){$('mishnahOut').textContent='יש לכתוב את שם הנפטר בעברית.';return;}
+  var seq=letters.concat(['נ','ש','מ','ה']);
+  $('mishnahOut').textContent='טוען משניות…';
+  (mishnahData?Promise.resolve(mishnahData):loadJsonAsset('assets/mishnah-by-letter.json').then(function(d){mishnahData=d;return d;}))
+  .then(function(data){
+    var used={},html='<b>לימוד משנה לעילוי נשמת '+escHtml($('mishnahName').value.trim())+'</b>';
+    seq.forEach(function(L,i){
+      var list=data[L]||[],idx=used[L]||0;used[L]=idx+1;
+      html+='<div class="azkara-letter">אות '+L+(i>=letters.length?' (נשמה)':'')+'</div>';
+      if(!list.length){html+='<div>לא נמצאה משנה המתחילה באות זו.</div>';return;}
+      [list[idx%list.length],list[(idx+1)%list.length]].forEach(function(m){
+        html+='<div class="azkara-verse">'+escHtml(m[3])+'</div>'+
+          '<div class="azkara-src">משנה '+escHtml(m[0])+' פרק '+heNum(m[1])+' משנה '+heNum(m[2])+
+          ' · <a href="https://www.sefaria.org/'+m[4]+'" target="_blank" rel="noopener">בספריא</a></div>';
+      });
+    });
+    $('mishnahOut').innerHTML=html;
+  }).catch(function(){$('mishnahOut').textContent='לא הצלחנו לטעון את המשניות. נסו שוב אחרי עדכון גרסה.';});
+};
+$('tehillimBtn').onclick=function(){
+  var letters=nameLetters($('tehillimName').value);
+  if(!letters.length){$('tehillimOut').textContent='יש לכתוב את שם הנפטר בעברית.';return;}
+  var seq=letters.concat(['נ','ש','מ','ה']);
+  $('tehillimOut').textContent='טוען פסוקים…';
+  (tehillimData?Promise.resolve(tehillimData):loadJsonAsset('assets/tehillim119.json').then(function(d){tehillimData=d;return d;}))
+  .then(function(data){
+    var html='<b>תהילים קי״ט לעילוי נשמת '+escHtml($('tehillimName').value.trim())+'</b>';
+    seq.forEach(function(L,i){
+      var verses=data[L]||[];
+      html+='<details class="azkara"'+(i===0?' open':'')+'><summary>אות '+L+(i>=letters.length?' (נשמה)':'')+'</summary>';
+      verses.forEach(function(v){
+        html+='<div class="azkara-verse">'+escHtml(v[1])+' <span class="azkara-src">(תהילים קי״ט, '+heNum(v[0])+')</span></div>';
+      });
+      html+='</details>';
+    });
+    $('tehillimOut').innerHTML=html;
+  }).catch(function(){$('tehillimOut').textContent='לא הצלחנו לטעון את הפסוקים. נסו שוב אחרי עדכון גרסה.';});
+};
 /* age + omer */
 $('ageBtn').onclick=function(){var jd=parseGreg('ageGreg');if(jd==null)return;
   var b=jdToHebrew(jd),years=th.year-b.year;
@@ -2125,16 +2225,17 @@ $('gemBtn').onclick=function(){
     $('gemOut').innerHTML=html;
   }).catch(function(){$('gemOut').innerHTML=html;});
 };
-/* update version button */
-var ub=$('updateBtn');
-if(ub)ub.onclick=function(){
-  ub.textContent='מעדכן…';
-  var done=function(){location.replace(location.pathname+'?v='+Date.now());};
-  var jobs=[];
-  if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));
-  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
-  Promise.all(jobs).then(done).catch(done);
-};
+/* update version buttons */
+document.querySelectorAll('.update-version').forEach(function(ub){
+  ub.onclick=function(){
+    ub.textContent='מעדכן…';
+    var done=function(){location.replace(location.pathname+'?v='+Date.now());};
+    var jobs=[];
+    if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
+    Promise.all(jobs).then(done).catch(done);
+  };
+});
 })();
 </script>
 </body>
