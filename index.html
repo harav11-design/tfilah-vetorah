@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0d2240">
-<link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/icon-192.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="תפילה ותורה">
@@ -164,7 +164,7 @@ body{background:linear-gradient(180deg,#e9e2cf 0,var(--bg) 340px)}
 header.top{
   background:
     linear-gradient(180deg,rgba(7,20,43,.88) 0%,rgba(10,30,61,.82) 55%,rgba(7,20,43,.92) 100%),
-    url(assets/kotel.svg) center 38%/cover no-repeat;
+    url(assets/kotel.jpg) center 38%/cover no-repeat;
   padding:30px 18px 24px;border-bottom:5px solid var(--gold2);
   box-shadow:0 10px 34px rgba(7,20,43,.35)}
 header.top::after{inset:10px;border:2px solid rgba(212,175,55,.75);border-radius:6px;
@@ -267,7 +267,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 @media(hover:hover){.bigbtn:hover{filter:brightness(1.07)}nav.chips a:hover{filter:brightness(1.15)}}
 header.top{background:
   linear-gradient(180deg,rgba(5,16,36,.90) 0%,rgba(10,30,61,.80) 52%,rgba(20,14,54,.90) 100%),
-  url(assets/kotel.svg) center 34%/cover no-repeat;
+  url(assets/kotel.jpg) center 34%/cover no-repeat;
   padding:28px 18px 26px;border-radius:0 0 28px 28px}
 header.top h1{background:linear-gradient(180deg,#fff3c4,#f3d97b 55%,#c99a1e);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -409,7 +409,7 @@ section{margin-top:30px}
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידור תפילה</a><a href="#limud">לימוד יומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#taamim">טעמים ובקשות</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -563,7 +563,7 @@ section{margin-top:30px}
   <div class="video-grid" style="grid-template-columns:1fr">
     <div class="video-card">
       <h3>הלכה יומית מאת הרב</h3>
-      <p class="video-sub">סרטוני הלכה יומית של הרב יוסף אלנקווה שליט״א ביוטיוב</p>
+      <p class="video-sub">35 סרטוני הלכה יומית של הרב יוסף אלנקווה שליט״א, לפי הסדר מהמוקדם</p>
       <p class="nowplaying" id="halachaNow"></p>
       <div class="player" id="halachaPlayer"></div>
       <div class="archive" id="halachaArchive"></div>
@@ -571,6 +571,30 @@ section{margin-top:30px}
   </div>
 </section>
 
+
+<section id="taamim">
+  <h2>קריאת הפרשה בטעמים ושירת הבקשות</h2>
+  <div class="card calc-card">
+    <h3>קריאת פרשת השבוע בטעמים לפי העדות</h3>
+    <p class="note" style="font-size:19px">לחצו על הקישור להאזנה ולקריאה לפי הנוסח.</p>
+    <a class="bigbtn" style="display:block;text-align:center;margin:8px 0" href="https://www.nli.org.il/he/discover/music/jewish-music/piyut/articles/figures/haim-look-life" target="_blank" rel="noopener">מרוקאי, רבי חיים לוק, הספרייה הלאומית</a>
+    <a class="bigbtn alt" style="display:block;text-align:center;margin:8px 0" href="http://jewish-music.huji.ac.il/he/content/%D7%97%D7%99%D7%99%D7%9D-%D7%9C%D7%95%D7%A7" target="_blank" rel="noopener">רבי חיים לוק, מרכז המוזיקה היהודית</a>
+    <a class="bigbtn" style="display:block;text-align:center;margin:8px 0" href="https://www.kolhalashon.com/he/regularSite/playShiurSearchResults/345612/WebSite_GetShiurimUnderNode/%7B%22EnglishDisplay%22:true,%22PrefferedLanguage%22:1,%22SearchOrder%22:7,%22FiltersArray%22:%5B%5D,%22GeneralID%22:34107,%22activefilterType%22:%22nodeSearch%22%7D/%20" target="_blank" rel="noopener">אשכנזי, קול הלשון, קריאת פרשת השבוע בטעמים</a>
+    <a class="bigbtn alt" style="display:block;text-align:center;margin:8px 0" href="https://www.bneyzion.co.il/מאגר-השיעורים-והמאמרים/תורה/דברים/חומש-דברים-קריאה-בטעמים-אשכנזי/פרשת-ואתחנן-קריאה-בטעמים-אשכנזי/" target="_blank" rel="noopener">אשכנזי, בני ציון, קריאה בטעמים</a>
+    <a class="bigbtn" style="display:block;text-align:center;margin:8px 0" href="https://darga.co.il/product/%d7%aa%d7%a7%d7%9c%d7%99%d7%98%d7%95%d7%a8-%d7%a4%d7%a8%d7%a9%d7%aa-%d7%95%d7%99%d7%97%d7%99-%d7%a1%d7%a4%d7%a8%d7%93%d7%99-%d7%99%d7%a8%d7%95%d7%a9%d7%9c%d7%9e%d7%99/" target="_blank" rel="noopener">ספרדי ירושלמי, הרב אליהו אוזן</a>
+    <a class="bigbtn alt" style="display:block;text-align:center;margin:8px 0" href="https://torame.co.il/" target="_blank" rel="noopener">שלושה נוסחים: אשכנזי, ירושלמי ומרוקאי</a>
+  </div>
+  <div class="card calc-card">
+    <h3>שירת הבקשות המרוקאית, מבראשית עד שבת זכור</h3>
+    <p class="note" style="font-size:19px">לכל שבת הנובה שלה, לפי סדר שיר ידידות. המוואל, האסתח׳באר, נפתח בנובה של אותה שבת.</p>
+    <div class="calc-scroll"><table class="calc-table"><tr><th>פרשת השבוע</th><th>הנובה</th></tr><tr><td>בראשית</td><td>רמל אלמאיא</td></tr><tr><td>נח</td><td>אצבהאן</td></tr><tr><td>לך לך</td><td>רמל אלמאיא</td></tr><tr><td>וירא</td><td>חגאז משרקי</td></tr><tr><td>חיי שרה</td><td>רצד</td></tr><tr><td>תולדות</td><td>אצבהאן</td></tr><tr><td>ויצא</td><td>רמל אלמאיא</td></tr><tr><td>וישלח</td><td>חגאז כביר</td></tr><tr><td>וישב</td><td>מאיא</td></tr><tr><td>מקץ</td><td>חגאז כביר</td></tr><tr><td>ויגש</td><td>חגאז כביר</td></tr><tr><td>ויחי</td><td>רצד אדיל</td></tr><tr><td>שמות</td><td>אסתהלאל</td></tr><tr><td>וארא</td><td>עשאק</td></tr><tr><td>בא</td><td>חגאז כביר</td></tr><tr><td>בשלח</td><td>חגאז משרקי</td></tr><tr><td>יתרו</td><td>גריבת אלחסין</td></tr><tr><td>משפטים</td><td>חגאז כביר</td></tr><tr><td>תרומה</td><td>עראק עג׳ם</td></tr><tr><td>תצוה, שבת זכור</td><td>רצד</td></tr></table></div>
+    <p class="note">המקור לטבלה: אברהם אמזלג, הקצידה ב׳שיר ידידות׳, פעמים 19.</p>
+    <a class="bigbtn" style="display:block;text-align:center;margin:8px 0" href="https://jewish-music.huji.ac.il/he/node/22732" target="_blank" rel="noopener">שירת הבקשות, מרכז המוזיקה היהודית</a>
+    <a class="bigbtn alt" style="display:block;text-align:center;margin:8px 0" href="https://moreshet-morocco.com/tag/%d7%a9%d7%99%d7%a8%d7%aa-%d7%94%d7%91%d7%a7%d7%a9%d7%95%d7%aa-%d7%90%d7%a6%d7%9c-%d7%99%d7%94%d7%95%d7%93%d7%99-%d7%9e%d7%a8%d7%95%d7%a7%d7%95-%d7%93%d7%95%d7%93-%d7%90%d7%95%d7%97%d7%99%d7%95%d7%9f/" target="_blank" rel="noopener">שירת הבקשות, מורשת יהדות מרוקו</a>
+    <a class="bigbtn" style="display:block;text-align:center;margin:8px 0" href="https://www.nli.org.il/he/discover/music/jewish-music/piyut" target="_blank" rel="noopener">הזמנה לפיוט, שער שירת הבקשות</a>
+    <a class="bigbtn alt" style="display:block;text-align:center;margin:8px 0" href="https://files.ybz.org.il/periodicals/peamim/19/Article_19.8.pdf" target="_blank" rel="noopener">אברהם אמזלג, הקצידה בשיר ידידות</a>
+  </div>
+</section>
 <section id="shiurim">
   <h2>שיעורי הרב יוסף אלנקווה</h2>
   <p class="note" style="font-size:18px">שיעורי הרב יוסף אלנקווה שליט״א ביוטיוב ובקול הלשון.</p>
@@ -1320,9 +1344,45 @@ function openSummary(kind){
   }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את התקציר. בדקו את החיבור לרשת.</p>';$('rToc').style.display='none';}});
 }
 
-/* daily videos: add entries {date:'YYYY-MM-DD', title:'...', src:''} */
+/* daily videos: add entries {date:'YYYY-MM-DD', title:'...', src:'assets/...mp4'} */
 var DVAR_VIDEOS=[];
-var HALACHA_VIDEOS=[];
+var HALACHA_VIDEOS=[
+ {n:1,sec:95,src:'assets/halacha/halacha-1.mp4'},
+ {n:2,sec:122,src:'assets/halacha/halacha-2.mp4'},
+ {n:3,sec:122,src:'assets/halacha/halacha-3.mp4'},
+ {n:4,sec:231,src:'assets/halacha/halacha-4.mp4'},
+ {n:5,sec:90,src:'assets/halacha/halacha-5.mp4'},
+ {n:6,sec:176,src:'assets/halacha/halacha-6.mp4'},
+ {n:7,sec:62,src:'assets/halacha/halacha-7.mp4'},
+ {n:8,sec:215,src:'assets/halacha/halacha-8.mp4'},
+ {n:9,sec:98,src:'assets/halacha/halacha-9.mp4'},
+ {n:10,sec:155,src:'assets/halacha/halacha-10.mp4'},
+ {n:11,sec:100,src:'assets/halacha/halacha-11.mp4'},
+ {n:12,sec:189,src:'assets/halacha/halacha-12.mp4'},
+ {n:13,sec:141,src:'assets/halacha/halacha-13.mp4'},
+ {n:14,sec:142,src:'assets/halacha/halacha-14.mp4'},
+ {n:15,sec:77,src:'assets/halacha/halacha-15.mp4'},
+ {n:16,sec:96,src:'assets/halacha/halacha-16.mp4'},
+ {n:17,sec:128,src:'assets/halacha/halacha-17.mp4'},
+ {n:18,sec:53,src:'assets/halacha/halacha-18.mp4'},
+ {n:19,sec:136,src:'assets/halacha/halacha-19.mp4'},
+ {n:20,sec:115,src:'assets/halacha/halacha-20.mp4'},
+ {n:21,sec:91,src:'assets/halacha/halacha-21.mp4'},
+ {n:22,sec:121,src:'assets/halacha/halacha-22.mp4'},
+ {n:23,sec:119,src:'assets/halacha/halacha-23.mp4'},
+ {n:24,sec:108,src:'assets/halacha/halacha-24.mp4'},
+ {n:25,sec:104,src:'assets/halacha/halacha-25.mp4'},
+ {n:26,sec:169,src:'assets/halacha/halacha-26.mp4'},
+ {n:27,sec:48,src:'assets/halacha/halacha-27.mp4'},
+ {n:28,sec:147,src:'assets/halacha/halacha-28.mp4'},
+ {n:29,sec:131,src:'assets/halacha/halacha-29.mp4'},
+ {n:30,sec:156,src:'assets/halacha/halacha-30.mp4'},
+ {n:31,sec:123,src:'assets/halacha/halacha-31.mp4'},
+ {n:32,sec:221,src:'assets/halacha/halacha-32.mp4'},
+ {n:33,sec:176,src:'assets/halacha/halacha-33.mp4'},
+ {n:34,sec:94,src:'assets/halacha/halacha-34.mp4'},
+ {n:35,sec:126,src:'assets/halacha/halacha-35.mp4'}
+];
 function hebrewDateOf(iso){
   var p=iso.split('-'),h=jdToHebrew(gregToJD(+p[0],+p[1],+p[2]));
   return heNum(h.day)+' ב'+hMonthName(h.year,h.month)+' '+heYear(h.year);
@@ -1355,10 +1415,35 @@ function renderVideos(kind){
 function fmtDur(sec){var m=Math.floor(sec/60),r=sec%60;return m+':'+String(r).padStart(2,'0');}
 function renderHalacha(){
   var player=$('halachaPlayer'),arch=$('halachaArchive'),nowEl=$('halachaNow');
-  nowEl.textContent='';
-  player.innerHTML='<p>הלכה יומית מאת הרב יוסף אלנקווה שליט״א</p>'+
-    '<a class="bigbtn gold" style="margin-top:12px;width:auto;padding:12px 26px" href="https://www.youtube.com/channel/UCfAwe_LiamGmzE830YT_3gw" target="_blank" rel="noopener">לצפייה בהלכה היומית ביוטיוב</a>';
-  arch.innerHTML='';
+  var cur=HALACHA_VIDEOS.length-1;
+  player.classList.add('portrait');
+  function show(i,autoplay){
+    cur=Math.max(0,Math.min(HALACHA_VIDEOS.length-1,i));
+    var v=HALACHA_VIDEOS[cur];
+    player.style.padding='0';
+    player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.jpg" src="'+v.src+'"></video>';
+    nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · '+fmtDur(v.sec);
+    arch.querySelectorAll('button[data-n]').forEach(function(b){b.classList.toggle('on',+b.dataset.n===v.n);});
+    var prev=$('halPrev'),next=$('halNext');
+    if(prev)prev.disabled=cur<=0;
+    if(next)next.disabled=cur>=HALACHA_VIDEOS.length-1;
+    var vid=player.querySelector('video');
+    if(vid)vid.addEventListener('error',function(){
+      nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' - בדקו את החיבור לרשת ונסו שוב';
+    });
+    if(autoplay&&vid){var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});}
+  }
+  arch.innerHTML='<h4>ארכיון ההלכה היומית - לפי הסדר מהמוקדם</h4><div class="archive-grid">'+
+    HALACHA_VIDEOS.map(function(v){
+      return '<button data-n="'+v.n+'"><b>'+v.n+'</b><span class="dur">'+fmtDur(v.sec)+'</span></button>';
+    }).join('')+'</div>'+
+    '<div class="vidnav"><button class="bigbtn alt" id="halPrev">‹ הקודם</button><button class="bigbtn alt" id="halNext">הבא ›</button></div>';
+  arch.querySelectorAll('button[data-n]').forEach(function(b){
+    b.onclick=function(){show(+b.dataset.n-1,true);player.scrollIntoView({behavior:'smooth',block:'center'});};
+  });
+  $('halPrev').onclick=function(){show(cur-1,true);};
+  $('halNext').onclick=function(){show(cur+1,true);};
+  show(cur,false);
 }
 /* pitgam / shiur / zohar / rambam */
 var CYCLE_START=new Date(2026,11,29);
