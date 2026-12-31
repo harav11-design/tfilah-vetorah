@@ -1,0 +1,211 @@
+{
+ "source": "Sefaria API /shape",
+ "note": "נביאים וכתובים לפי סדר; תרי עשר כספרים נפרדים",
+ "totalChapters": 742,
+ "books": [
+  {
+   "name": "יהושע",
+   "ref": "Joshua",
+   "chapters": 24,
+   "section": "נביאים"
+  },
+  {
+   "name": "שופטים",
+   "ref": "Judges",
+   "chapters": 21,
+   "section": "נביאים"
+  },
+  {
+   "name": "שמואל א",
+   "ref": "I Samuel",
+   "chapters": 31,
+   "section": "נביאים"
+  },
+  {
+   "name": "שמואל ב",
+   "ref": "II Samuel",
+   "chapters": 24,
+   "section": "נביאים"
+  },
+  {
+   "name": "מלכים א",
+   "ref": "I Kings",
+   "chapters": 22,
+   "section": "נביאים"
+  },
+  {
+   "name": "מלכים ב",
+   "ref": "II Kings",
+   "chapters": 25,
+   "section": "נביאים"
+  },
+  {
+   "name": "ישעיהו",
+   "ref": "Isaiah",
+   "chapters": 66,
+   "section": "נביאים"
+  },
+  {
+   "name": "ירמיהו",
+   "ref": "Jeremiah",
+   "chapters": 52,
+   "section": "נביאים"
+  },
+  {
+   "name": "יחזקאל",
+   "ref": "Ezekiel",
+   "chapters": 48,
+   "section": "נביאים"
+  },
+  {
+   "name": "הושע",
+   "ref": "Hosea",
+   "chapters": 14,
+   "section": "נביאים"
+  },
+  {
+   "name": "יואל",
+   "ref": "Joel",
+   "chapters": 4,
+   "section": "נביאים"
+  },
+  {
+   "name": "עמוס",
+   "ref": "Amos",
+   "chapters": 9,
+   "section": "נביאים"
+  },
+  {
+   "name": "עובדיה",
+   "ref": "Obadiah",
+   "chapters": 1,
+   "section": "נביאים"
+  },
+  {
+   "name": "יונה",
+   "ref": "Jonah",
+   "chapters": 4,
+   "section": "נביאים"
+  },
+  {
+   "name": "מיכה",
+   "ref": "Micah",
+   "chapters": 7,
+   "section": "נביאים"
+  },
+  {
+   "name": "נחום",
+   "ref": "Nahum",
+   "chapters": 3,
+   "section": "נביאים"
+  },
+  {
+   "name": "חבקוק",
+   "ref": "Habakkuk",
+   "chapters": 3,
+   "section": "נביאים"
+  },
+  {
+   "name": "צפניה",
+   "ref": "Zephaniah",
+   "chapters": 3,
+   "section": "נביאים"
+  },
+  {
+   "name": "חגי",
+   "ref": "Haggai",
+   "chapters": 2,
+   "section": "נביאים"
+  },
+  {
+   "name": "זכריה",
+   "ref": "Zechariah",
+   "chapters": 14,
+   "section": "נביאים"
+  },
+  {
+   "name": "מלאכי",
+   "ref": "Malachi",
+   "chapters": 3,
+   "section": "נביאים"
+  },
+  {
+   "name": "תהילים",
+   "ref": "Psalms",
+   "chapters": 150,
+   "section": "כתובים"
+  },
+  {
+   "name": "משלי",
+   "ref": "Proverbs",
+   "chapters": 31,
+   "section": "כתובים"
+  },
+  {
+   "name": "איוב",
+   "ref": "Job",
+   "chapters": 42,
+   "section": "כתובים"
+  },
+  {
+   "name": "שיר השירים",
+   "ref": "Song of Songs",
+   "chapters": 8,
+   "section": "כתובים"
+  },
+  {
+   "name": "רות",
+   "ref": "Ruth",
+   "chapters": 4,
+   "section": "כתובים"
+  },
+  {
+   "name": "איכה",
+   "ref": "Lamentations",
+   "chapters": 5,
+   "section": "כתובים"
+  },
+  {
+   "name": "קהלת",
+   "ref": "Ecclesiastes",
+   "chapters": 12,
+   "section": "כתובים"
+  },
+  {
+   "name": "אסתר",
+   "ref": "Esther",
+   "chapters": 10,
+   "section": "כתובים"
+  },
+  {
+   "name": "דניאל",
+   "ref": "Daniel",
+   "chapters": 12,
+   "section": "כתובים"
+  },
+  {
+   "name": "עזרא",
+   "ref": "Ezra",
+   "chapters": 10,
+   "section": "כתובים"
+  },
+  {
+   "name": "נחמיה",
+   "ref": "Nehemiah",
+   "chapters": 13,
+   "section": "כתובים"
+  },
+  {
+   "name": "דברי הימים א",
+   "ref": "I Chronicles",
+   "chapters": 29,
+   "section": "כתובים"
+  },
+  {
+   "name": "דברי הימים ב",
+   "ref": "II Chronicles",
+   "chapters": 36,
+   "section": "כתובים"
+  }
+ ]
+}
