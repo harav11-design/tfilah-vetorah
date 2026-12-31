@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>הברטנורא ופורת יוסף - תפילות תהילים תורה יומי</title>
+<title>משניות עם הברטנורא ופורת יוסף - תפילות תהילים תורה יומי</title>
 <style>
 :root{--blue:#0b2a5b;--gold:#c9a227;--purple:#5b2a86;--bg:#f7f3e8;--card:#fffdf6}
 *{box-sizing:border-box}
@@ -33,7 +33,7 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:var(--purple)}
 </head>
 <body>
 <header>
-<h1>הברטנורא ופורת יוסף</h1>
+<h1>משניות עם הברטנורא ופורת יוסף</h1>
 <p>משישה סדרי המשנה, מתחילת מסכת ברכות עד סוף מסכת עוקצים</p>
 </header>
 <main>
@@ -48,7 +48,7 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:var(--purple)}
 <a class="kehati" href="https://play.google.com/store/apps/details?id=com.nocker.kehati" target="_blank" rel="noopener">פירוש קהתי באפליקציית קהתי הרשמית</a>
 </div>
 <div id="bart"><h2>פירוש רבי עובדיה מברטנורא</h2><div id="bartText">טוען פירוש…</div></div>
-<div id="porat"><h2>פירוש פורת יוסף</h2><p class="note">לשון הברטנורא רגילה כמות שהיא, והתוספות מודגשות. דוגמה למסכת ברכות פרק א׳.</p><div id="poratText">טוען פירוש…</div></div>
+<div id="porat"><h2>פירוש פורת יוסף</h2><p class="note">לשון הברטנורא רגילה כמות שהיא, והתוספות מודגשות.</p><div id="poratText">טוען פירוש…</div></div>
 <div class="row">
 <button class="main" id="nextM">המשנה הבאה</button>
 <button id="prevM">המשנה הקודמת</button>
@@ -81,7 +81,7 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:var(--purple)}
 </div>
 </main>
 <script>
-var DATA=null,BART=null,bartGroup=-1,bartOpen=false,PORAT=null,poratOpen=false,ti=0,ci=0,mi=0,total=0;
+var DATA=null,BART=null,bartGroup=-1,bartOpen=false,PORAT=null,poratGroup=-1,poratOpen=false,ti=0,ci=0,mi=0,total=0;
 var HE=['','א','ב','ג','ד','ה','ו','ז','ח','ט','י','י״א','י״ב','י״ג','י״ד','ט״ו','ט״ז','י״ז','י״ח','י״ט','כ','כ״א','כ״ב','כ״ג','כ״ד','כ״ה','כ״ו','כ״ז','כ״ח','כ״ט','ל'];
 function he(n){return HE[n]||String(n);}
 function $(id){return document.getElementById(id);}
@@ -116,10 +116,11 @@ function showBart(){
 }
 function showPorat(){
  var el=$('poratText');
- if(ti!==0||ci!==0){el.textContent='פירוש פורת יוסף לדוגמה למסכת ברכות פרק א׳, ושאר הפרקים בהכנה.';return;}
- if(!PORAT){el.textContent='טוען פירוש…';
-  fetch('assets/porat-yosef.json').then(function(r){return r.json();}).then(function(d){PORAT=d;showPorat();}).catch(function(){el.textContent='הפירוש לא נטען, נסו שוב';});return;}
- var txt=PORAT.tractates[0].chapters[0][mi];
+ var g=ti<11?0:ti<23?1:ti<30?2:ti<40?3:ti<51?4:5;
+ if(poratGroup!==g){poratGroup=g;PORAT=null;el.textContent='טוען פירוש…';
+  fetch('assets/porat-'+g+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){PORAT=d;showPorat();}).catch(function(){el.textContent='פירוש פורת יוסף למסכת זו בהכנה, והוא מתווסף מסכת אחר מסכת כסדר.';});return;}
+ if(!PORAT){el.textContent='טוען פירוש…';return;}
+ var off=ti<11?0:ti<23?11:ti<30?23:ti<40?30:ti<51?40:51;var pt=PORAT.tractates[ti-off],txt=pt&&pt.chapters[ci]&&pt.chapters[ci][mi];
  el.innerHTML=txt||'אין פירוש למשנה זו.';
 }
 function nextMishnah(){var t=DATA.tractates[ti];
