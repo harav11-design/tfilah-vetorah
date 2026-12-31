@@ -410,6 +410,11 @@ header.top h1 .title-line{font-size:clamp(30px,8vw,44px);line-height:1.2;font-we
 html{scroll-behavior:auto}
 section{display:none!important}
 section.active{display:block!important}
+/* structural guarantee: when a section is the URL target, only it can show,
+   even if a stale .active class or inline style was left on another section */
+body:has(section:target) section:not(:target){display:none!important}
+body:has(section:target) section:target{display:block!important}
+section[hidden]{display:none!important}
 nav.chips a.current{outline:3px solid #fff;outline-offset:-3px;filter:brightness(1.15)}
 </style>
 <style>
@@ -2819,10 +2824,11 @@ showDay(h.day,extra);
     var target=document.getElementById(id);
     if(!target||target.tagName!=='SECTION'){id='today';target=document.getElementById(id);}
     /* only the opened box is on screen: every other section hidden completely */
-    document.querySelectorAll('section[id]').forEach(function(sec){
+    document.querySelectorAll('section').forEach(function(sec){
       var on=(sec===target);
       sec.classList.toggle('active',on);
-      sec.style.display=on?'block':'none';
+      sec.hidden=!on;
+      sec.style.removeProperty('display');
       sec.setAttribute('aria-hidden',on?'false':'true');
     });
     var reader=document.getElementById('reader');
@@ -2850,10 +2856,28 @@ showDay(h.day,extra);
       var sec=target.closest('section[id]');
       if(sec)id=sec.id;else return;
     }
-    if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+    if(location.hash!=='#'+id)location.hash=id;
     show(id,true);
   });
   window.addEventListener('hashchange',function(){show(location.hash.slice(1)||'today',true);});
+  /* any section added later starts hidden unless it is the chosen one */
+  if(window.MutationObserver){
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        m.addedNodes.forEach(function(n){
+          if(n.nodeType!==1)return;
+          var secs=n.tagName==='SECTION'?[n]:n.querySelectorAll?n.querySelectorAll('section'):[];
+          secs.forEach(function(sec){
+            if(!sec.classList.contains('active')){
+              sec.hidden=true;
+              sec.style.removeProperty('display');
+              sec.setAttribute('aria-hidden','true');
+            }
+          });
+        });
+      });
+    }).observe(document.body,{childList:true,subtree:true});
+  }
   show(location.hash.slice(1)||'today',false);
 })();
 </script>

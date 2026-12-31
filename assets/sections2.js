@@ -3,6 +3,7 @@
 'use strict';
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function cleanName(s){return String(s||'').replace(/\u05d9\u05d4\u05d5\u05d4/g,'ה׳').replace(/\u05d0\u05dc\u05d4\u05d9\u05dd/g,'א-לקים').replace(/\u05d0\u05dc\u05d5\u05d4\u05d9\u05dd/g,'א-לקים').replace(/\u05d0\u05d3\u05e0\u05d9/g,'א-דני');}
+function jdDow(jd){return (jd+1)%7;}
 var todayJD=gregToJD(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate());
 var H=jdToHebrew(todayJD), dow=jdDow(todayJD); // 0=Sunday? jdDow: (jd+1)%7
 var DOW=['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','שבת קודש'];
