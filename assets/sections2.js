@@ -108,7 +108,7 @@ function showBrachot(q){
 }
 document.getElementById('brSearch').addEventListener('input',function(){showBrachot(this.value.trim());});
 showBrachot('');
-section('mishnah2','משנה יומית וכל המשנה','<div id="mishDaily" style="'+big+'">טוען…</div><h3>כל המשנה, 63 מסכתות</h3><div id="mishTable" style="display:flex;flex-wrap:wrap;gap:6px"></div><div id="mishBody" style="'+big+';margin-top:12px"></div><p class="note">המשנה ממקור ספריא.</p>');
+section('mishnah2','משנה יומית עולמית וכל המשנה','<div id="mishDaily" style="'+big+'">טוען…</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="bigbtn alt" id="mishDayPrev">היום הקודם</button><button type="button" class="bigbtn" id="mishDayToday">היום</button><button type="button" class="bigbtn alt" id="mishDayNext">היום הבא</button></div><h3>בחירת משנה</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="mishSelT" aria-label="בחירת מסכת" style="font-size:20px;padding:9px;flex:1"></select><select id="mishSelC" aria-label="בחירת פרק" style="font-size:20px;padding:9px"></select><select id="mishSelM" aria-label="בחירת משנה" style="font-size:20px;padding:9px"></select></div><div id="mishChosen" style="'+big+';margin-top:12px"></div><h3>כל המשנה, 63 מסכתות</h3><div id="mishTable" style="display:flex;flex-wrap:wrap;gap:6px"></div><div id="mishBody" style="'+big+';margin-top:12px"></div><p class="note">המשנה ממקור ספריא. סדר המשנה היומית העולמית: שתי משניות ביום, המחזור הנוכחי התחיל כ״א בטבת תשפ״ב.</p>');
 section('haftara','הפטרה בטעמים לקריאה','<label style="font-size:20px">פרשה <select id="haftSel" style="font-size:1.15em;padding:8px"></select></label><div id="haftBody" style="font-size:26px;line-height:1.9;margin-top:10px">טוען…</div><p class="note">המקרא בנוסח ברויאר, מקרא על פי המסורה, ממקור ספריא.</p>');
 section('machzorim','מחזורים ומועדים','<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="bigbtn alt" data-mach="selichot">סליחות</button><button type="button" class="bigbtn alt" data-mach="hagada">הגדה של פסח</button><button type="button" class="bigbtn alt" data-mach="kinot">קינות לתשעה באב</button><button type="button" class="bigbtn alt" data-mach="zemirot">זמירות שבת</button></div><div id="machBody" style="'+big+';margin-top:12px">בחרו למעלה.</div>');
 section('chaluka','חלוקת תהילים','<p style="'+big+'">מחלקים את ספר תהילים בין חברים לרפואה ולעילוי נשמה. לחיצה על פרק מסמנת שנלקח, לחיצה נוספת שנקרא, ולחיצה נוספת מבטלת.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="chalName" placeholder="לרפואת / לעילוי נשמת" style="font-size:20px;padding:9px;flex:1"><button type="button" class="bigbtn" id="chalShare" style="flex:0 0 auto">שיתוף החלוקה</button></div><p id="chalCount" style="'+big+'"></p><div id="chalGrid" style="display:flex;flex-wrap:wrap;gap:6px"></div>');
@@ -156,9 +156,31 @@ var dayIndex=Math.floor(todayJD)%100000;
 fetchJSON('assets/mishnah-all.json').then(function(d){
   var flat=[];
   d.tractates.forEach(function(t){t.chapters.forEach(function(ch,ci){ch.forEach(function(mn,mi){flat.push([t.name,ci+1,mi+1,mn]);});});});
-  var i1=(dayIndex*2)%flat.length,i2=(i1+1)%flat.length;
-  document.getElementById('mishDaily').innerHTML='<h3 style="margin:4px 0">שתי משניות היום</h3>'+[flat[i1],flat[i2]].map(function(x){
-    return '<p style="margin:8px 0"><b>'+esc(x[0])+' '+heNum(x[1])+' '+heNum(x[2])+':</b> '+esc(cleanName(x[3]))+'</p>';}).join('');
+  var cycleStart=Date.UTC(2021,11,25),dayOffset=0;
+  function showDaily(){
+    var now=new Date(),todayUTC=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+    var days=Math.round((todayUTC-cycleStart)/86400000)+dayOffset;
+    var cyc=((days%2096)+2096)%2096,i1=cyc*2,i2=i1+1;
+    var dt=new Date(todayUTC+dayOffset*86400000);
+    var heb='';try{heb=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(dt);}catch(e){}
+    var greg=dt.toLocaleDateString('he-IL');
+    document.getElementById('mishDaily').innerHTML='<h3 style="margin:4px 0">משנה יומית עולמית, שתי משניות ביום</h3><p style="margin:4px 0"><b>'+(dayOffset===0?'היום':dayOffset>0?'בעוד '+dayOffset+' ימים':'לפני '+(-dayOffset)+' ימים')+', '+esc(heb)+' ('+esc(greg)+')</b></p>'+[flat[i1],flat[i2]].map(function(x){
+      return '<p style="margin:8px 0"><b>מסכת '+esc(x[0])+' פרק '+heNum(x[1])+' משנה '+heNum(x[2])+':</b> '+esc(cleanName(x[3]))+'</p>';}).join('');
+  }
+  showDaily();
+  document.getElementById('mishDayPrev').onclick=function(){dayOffset--;showDaily();};
+  document.getElementById('mishDayNext').onclick=function(){dayOffset++;showDaily();};
+  document.getElementById('mishDayToday').onclick=function(){dayOffset=0;showDaily();};
+  var selT=document.getElementById('mishSelT'),selC=document.getElementById('mishSelC'),selM=document.getElementById('mishSelM');
+  d.tractates.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent='סדר '+t.seder+' · מסכת '+t.name;selT.appendChild(o);});
+  function fillM(){var t=d.tractates[+selT.value],ch=t.chapters[+selC.value];selM.innerHTML='';ch.forEach(function(mn,i){var o=document.createElement('option');o.value=i;o.textContent='משנה '+heNum(i+1);selM.appendChild(o);});}
+  function fillC(){var t=d.tractates[+selT.value];selC.innerHTML='';t.chapters.forEach(function(ch,i){var o=document.createElement('option');o.value=i;o.textContent='פרק '+heNum(i+1);selC.appendChild(o);});fillM();}
+  function showChosen(){var t=d.tractates[+selT.value],ci=+selC.value,mi=+selM.value;
+    document.getElementById('mishChosen').innerHTML='<p style="margin:8px 0"><b>סדר '+esc(t.seder)+' · מסכת '+esc(t.name)+' · פרק '+heNum(ci+1)+' · משנה '+heNum(mi+1)+':</b> '+esc(cleanName(t.chapters[ci][mi]))+'</p>';}
+  selT.onchange=function(){fillC();showChosen();};
+  selC.onchange=function(){fillM();showChosen();};
+  selM.onchange=showChosen;
+  fillC();showChosen();
   var table=document.getElementById('mishTable'),body=document.getElementById('mishBody');
   d.tractates.forEach(function(t){
     var b=document.createElement('button');b.type='button';b.className='bigbtn alt';b.style.flex='0 0 auto';b.textContent=t.name;

@@ -49,6 +49,16 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:var(--purple)}
 <div class="row">
 <select id="selT" aria-label="בחירת מסכת"></select>
 <select id="selC" aria-label="בחירת פרק"></select>
+<select id="selM" aria-label="בחירת משנה"></select>
+</div>
+<div class="card" style="margin-top:16px">
+<div id="daily" style="font-size:24px;line-height:1.8">טוען משנה יומית…</div>
+<div class="row">
+<button id="dayPrev">היום הקודם</button>
+<button class="main" id="dayToday">היום</button>
+<button id="dayNext">היום הבא</button>
+</div>
+<p class="note">סדר המשנה היומית העולמית: שתי משניות ביום, המחזור הנוכחי התחיל כ״א בטבת תשפ״ב. לחיצה על משנה של היום פותחת אותה למעלה.</p>
 </div>
 <div class="row">
 <button id="fontUp">הגדלת אותיות</button>
@@ -64,7 +74,8 @@ function he(n){return HE[n]||String(n);}
 function $(id){return document.getElementById(id);}
 function flatIndex(){var n=0;for(var a=0;a<ti;a++)for(var b=0;b<DATA.tractates[a].chapters.length;b++)n+=DATA.tractates[a].chapters[b].length;
 for(var b2=0;b2<ci;b2++)n+=DATA.tractates[ti].chapters[b2].length;return n+mi;}
-function fillChapters(){var s=$('selC');s.innerHTML='';DATA.tractates[ti].chapters.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent='פרק '+he(i+1);s.appendChild(o);});}
+function fillChapters(){var s=$('selC');s.innerHTML='';DATA.tractates[ti].chapters.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent='פרק '+he(i+1);s.appendChild(o);});
+ var sm=$('selM');sm.innerHTML='';DATA.tractates[ti].chapters[ci].forEach(function(m,i){var o=document.createElement('option');o.value=i;o.textContent='משנה '+he(i+1);sm.appendChild(o);});sm.value=mi;}
 function show(){
  var t=DATA.tractates[ti];
  $('place').textContent='סדר '+t.seder+' · מסכת '+t.name+' · פרק '+he(ci+1)+' · משנה '+he(mi+1);
@@ -103,12 +114,34 @@ fetch('assets/mishnah-all.json').then(function(r){return r.json();}).then(functi
  try{var p=JSON.parse(localStorage.getItem('mishnahPos')||'[0,0,0]');ti=p[0];ci=p[1];mi=p[2];}catch(e){}
  if(!DATA.tractates[ti]||!DATA.tractates[ti].chapters[ci]||!DATA.tractates[ti].chapters[ci][mi]){ti=0;ci=0;mi=0;}
  show();
+ var flat=[];d.tractates.forEach(function(t,ti2){t.chapters.forEach(function(ch,ci2){ch.forEach(function(mn,mi2){flat.push([ti2,ci2,mi2,t.name,mn]);});});});
+ var cycleStart=Date.UTC(2021,11,25),dayOffset=0;
+ function showDaily(){
+  var now=new Date(),todayUTC=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var days=Math.round((todayUTC-cycleStart)/86400000)+dayOffset;
+  var cyc=((days%2096)+2096)%2096,i1=cyc*2;
+  var dt=new Date(todayUTC+dayOffset*86400000),heb='';
+  try{heb=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(dt);}catch(e){}
+  var html='<b>משנה יומית עולמית, '+(dayOffset===0?'היום':dayOffset>0?'בעוד '+dayOffset+' ימים':'לפני '+(-dayOffset)+' ימים')+', '+heb+' ('+dt.toLocaleDateString('he-IL')+')</b>';
+  [flat[i1],flat[i1+1]].forEach(function(x){
+   html+='<p><button data-t="'+x[0]+'" data-c="'+x[1]+'" data-m="'+x[2]+'" style="font-size:22px">מסכת '+x[3]+' פרק '+he(x[1]+1)+' משנה '+he(x[2]+1)+'</button><br>'+x[4]+'</p>';
+  });
+  $('daily').innerHTML=html;
+  Array.prototype.forEach.call($('daily').querySelectorAll('button'),function(b){
+   b.onclick=function(){ti=+b.getAttribute('data-t');ci=+b.getAttribute('data-c');mi=+b.getAttribute('data-m');show();};
+  });
+ }
+ showDaily();
+ $('dayPrev').onclick=function(){dayOffset--;showDaily();};
+ $('dayNext').onclick=function(){dayOffset++;showDaily();};
+ $('dayToday').onclick=function(){dayOffset=0;showDaily();};
 }).catch(function(){$('place').textContent='הטקסט לא נטען, נסו שוב';});
 $('nextM').onclick=nextMishnah;$('prevM').onclick=prevMishnah;
 $('nextC').onclick=nextChapter;$('prevC').onclick=prevChapter;
 $('nextT').onclick=nextTractate;$('prevT').onclick=prevTractate;
 $('selT').onchange=function(){ti=+this.value;ci=0;mi=0;show();};
 $('selC').onchange=function(){ci=+this.value;mi=0;show();};
+$('selM').onchange=function(){mi=+this.value;show();};
 var fs=32;
 $('fontUp').onclick=function(){fs=Math.min(56,fs+4);$('text').style.fontSize=fs+'px';};
 $('fontDown').onclick=function(){fs=Math.max(20,fs-4);$('text').style.fontSize=fs+'px';};
