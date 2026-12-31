@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0d2240">
+<meta name="theme-color" content="#e65100">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
@@ -437,6 +437,33 @@ header.top h1 .title-line{font-size:clamp(30px,8vw,44px);line-height:1.2;font-we
 #mikdash input.mk-search{width:100%;font-size:20px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px;font-family:inherit}
 #mikdash h3.mk-h{font-size:24px;margin:22px 0 10px;color:var(--navy)}
 @media (prefers-color-scheme: dark){#mikdash h3.mk-h{color:var(--gold2)}}
+</style>
+
+<style>
+/* ===== orange gate + centered sections ===== */
+.updatebar{background:linear-gradient(180deg,#bf360c,#e65100);border-bottom-color:#ffb74d}
+.updatebar button{background:linear-gradient(180deg,#fff3e0,#ffcc80);color:#4e2600;border-color:#fff8e1}
+.updatebar span{color:#fff3e0}
+header.top{background:
+  linear-gradient(180deg,rgba(191,54,12,.88) 0%,rgba(230,81,0,.82) 52%,rgba(245,124,0,.90) 100%),
+  url(assets/kotel.svg) center 34%/cover no-repeat;
+  border-bottom:5px solid #ffb74d}
+header.top::after{border-color:rgba(255,224,178,.85)}
+header.top .rights{color:#ffe0b2}
+header.top h1.main-title{color:#fff8e1}
+header.top h1 .title-tfilot{color:#ffffff;text-shadow:0 0 26px rgba(255,183,77,.95),0 3px 12px rgba(120,40,0,.85)}
+header.top h1 .title-line{color:#fff3e0;text-shadow:0 2px 10px rgba(120,40,0,.8)}
+header.top .beit{color:#ffffff}
+header.top .dedication,header.top .headed{color:#fff8e1}
+header.top .sichot-line{color:#ffe0b2}
+header.top .purple{color:#ffffff;border-top-color:rgba(255,224,178,.7);border-bottom-color:rgba(255,224,178,.7)}
+header.top .memorial{color:#fff8e1;border-color:rgba(255,224,178,.65)}
+header.top .ornament{color:#ffcc80}
+nav.chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;gap:10px;padding:16px 4px;max-width:760px;margin:0 auto}
+nav.chips a{flex:0 1 auto;text-align:center;background:linear-gradient(180deg,#fb8c00,#e65100);color:#ffffff;border:2px solid #ffb74d;border-radius:999px;padding:12px 22px;font-size:20px;font-weight:900;line-height:1.25;box-shadow:0 5px 16px rgba(230,81,0,.35),inset 0 1px 0 rgba(255,255,255,.45);text-shadow:0 1px 3px rgba(120,40,0,.55)}
+nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#ffffff}
+@media(hover:hover){nav.chips a:hover{filter:brightness(1.08)}}
+@media (max-width:520px){nav.chips{gap:9px;padding:14px 2px}nav.chips a{font-size:19px;padding:11px 18px}}
 </style>
 </head>
 <body>
