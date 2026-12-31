@@ -503,7 +503,7 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידורי תפילה</a><a href="#limud">לימוד יומי</a><a href="#daf">תקצירי הדף היומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">משנה יומית בקול הרב</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#sifrei">ספרי קודש</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">משנה יומית בקול הרב</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -789,80 +789,6 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
   </script>
 </section>
 
-
-<section id="nahmiash">
-  <h2>לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</h2>
-  <div class="card calc-card">
-    <p style="font-size:21px;margin-top:0">בכל יום קטע מפרשת אותה שבת מספרי רבי שאול נחמיאש זיע״א, ובשבתות ובחגים מהחומר המתאים.</p>
-    <h3 id="nahTitle" style="margin-top:10px"></h3>
-    <div id="nahBody" style="font-size:24px;line-height:1.85;text-align:right"></div>
-    <p class="note" id="nahSource"></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="bigbtn alt" id="nahPrev" style="flex:1;padding:12px">היום הקודם</button>
-      <button class="bigbtn alt" id="nahToday" style="flex:1;padding:12px">היום</button>
-      <button class="bigbtn alt" id="nahNext" style="flex:1;padding:12px">היום הבא</button>
-    </div>
-    <h3 style="margin-top:20px">ספרי רבי שאול ורבי שלמה נחמיאש</h3>
-    <div id="nahBooks" style="font-size:21px;line-height:1.7"></div>
-  </div>
-  <script>
-  (function(){
-  var offset=0,DATA=null,HEB=null;
-  var DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-  function render(){
-    if(!DATA)return;
-    var d=new Date();d.setDate(d.getDate()+offset);
-    var dow=d.getDay(),key=iso(d),title='',chunk=null,source='';
-    var ev=(HEB&&HEB.events[key])||[];
-    var evNames=ev.map(function(e){return e[1];}).join(' ');
-    var hol=null;
-    if(/חנוכה/.test(evNames))hol='chanukah';
-    else if(/פסח|חול המועד פסח/.test(evNames))hol='pesach';
-    else if(/שבועות/.test(evNames))hol='shavuot';
-    else if(/ראש השנה|יום הכיפורים|יום כיפור/.test(evNames))hol='roshhashana';
-    else if(/שבת הגדול/.test(evNames))hol='shabbat-hagadol';
-    if(hol&&DATA.holidays[hol]){
-      var h=DATA.holidays[hol];
-      chunk=h.days[Math.min(dow,h.days.length-1)];
-      title=h.title+' - יום '+DAYS[dow];
-      source=h.book+', עמוד '+h.page;
-    }else{
-      var par=null;
-      if(HEB){for(var i=0;i<HEB.parashot.length;i++){if(HEB.parashot[i][0]>=key){par=HEB.parashot[i][1];break;}}}
-      var names=par?par.split(/[-–]/).map(function(s){return s.trim();}):[];
-      var found=null;
-      for(var j=0;j<names.length;j++){if(DATA.parshiot[names[j]]){found=names[j];break;}}
-      if(found){
-        var p=DATA.parshiot[found];
-        chunk=p.days[dow];
-        title='פרשת '+found+' - יום '+DAYS[dow];
-        source=p.book+', עמוד '+p.page;
-      }else{
-        var keys=Object.keys(DATA.holidays);
-        var hh=DATA.holidays[keys[Math.abs(Math.floor(d.getTime()/86400000))%keys.length]];
-        chunk=hh.days[dow%hh.days.length];
-        title=(par?'פרשת '+par+' - ':'')+'יום '+DAYS[dow];
-        source=hh.book+', '+hh.title+', עמוד '+hh.page+' (כרך פרשה זו טרם הועלה)';
-      }
-    }
-    document.getElementById('nahTitle').textContent=title;
-    document.getElementById('nahBody').innerHTML=esc(chunk||'').split('\n\n').map(function(p){return '<p style="margin:0 0 14px">'+p+'</p>';}).join('');
-    document.getElementById('nahSource').textContent='מקור: '+source;
-    document.getElementById('nahBooks').innerHTML=DATA.books.map(function(b){
-      return '<p style="margin:0 0 8px"><b>'+esc(b.name)+'</b> - '+esc(b.desc)+', '+b.pages+' עמודים</p>';}).join('');
-  }
-  document.getElementById('nahPrev').onclick=function(){offset--;render();};
-  document.getElementById('nahNext').onclick=function(){offset++;render();};
-  document.getElementById('nahToday').onclick=function(){offset=0;render();};
-  Promise.all([
-    fetch('assets/nahmiash.json').then(function(r){return r.json();}),
-    fetch('assets/hebcal.json').then(function(r){return r.json();}).catch(function(){return null;})
-  ]).then(function(v){DATA=v[0];HEB=v[1];render();});
-  })();
-  </script>
-</section>
 
 <section id="parsha">
   <h2>פרשת השבוע</h2>
@@ -1295,31 +1221,6 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
   </div>
 </section>
 <!-- mikdash-end -->
-
-<section id="sifrei">
-  <h2>ספרי קודש</h2>
-  <div class="card">
-    <p style="font-size:21px;margin-top:0">ספרי הרב בשלמותם לקריאה. כל ספר שיועלה יהיה כאן. אפשר לחפש בתוך הספרים מילה או משפט.</p>
-    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
-      <input type="text" id="bookSearch" placeholder="חיפוש מילה או משפט בספרים" style="flex:1;min-width:220px">
-      <button type="button" class="bigbtn" id="bookSearchBtn" style="flex:0 0 auto">חיפוש</button>
-    </div>
-    <div id="bookResults" style="margin-top:12px"></div>
-  </div>
-  <div class="card">
-    <div id="bookList" style="display:flex;flex-direction:column;gap:10px"></div>
-    <p style="margin:16px 0 0"><a class="bigbtn gold" style="display:block;text-align:center;text-decoration:none;padding:14px" href="https://www.sefaria.org/texts" target="_blank" rel="noopener">כל הספרים בספריא</a></p>
-  </div>
-  <div class="card" id="bookReaderCard" hidden>
-    <h3 id="bookTitle" style="margin-top:0"></h3>
-    <div class="row" style="display:flex;gap:10px;margin-bottom:12px">
-      <button type="button" class="bigbtn alt" id="bookBigger">הגדלה +</button>
-      <button type="button" class="bigbtn alt" id="bookSmaller">הקטנה -</button>
-    </div>
-    <div id="bookText" style="font-size:22px;line-height:1.9"></div>
-    <button type="button" class="bigbtn" id="bookMore" style="width:100%;margin-top:14px">המשך קריאה</button>
-  </div>
-</section>
 
 <section id="about">
   <h2>על האפליקציה</h2>
@@ -1900,41 +1801,41 @@ function openSummary(kind){
 /* daily videos: add entries {date:'YYYY-MM-DD', title:'...', src:'assets/...mp4'} */
 var DVAR_VIDEOS=[];
 var HALACHA_VIDEOS=[
- {n:1,sec:95,src:'assets/halacha/halacha-1.mp4'},
- {n:2,sec:122,src:'assets/halacha/halacha-2.mp4'},
- {n:3,sec:122,src:'assets/halacha/halacha-3.mp4'},
- {n:4,sec:231,src:'assets/halacha/halacha-4.mp4'},
- {n:5,sec:90,src:'assets/halacha/halacha-5.mp4'},
- {n:6,sec:176,src:'assets/halacha/halacha-6.mp4'},
- {n:7,sec:62,src:'assets/halacha/halacha-7.mp4'},
- {n:8,sec:215,src:'assets/halacha/halacha-8.mp4'},
- {n:9,sec:98,src:'assets/halacha/halacha-9.mp4'},
- {n:10,sec:155,src:'assets/halacha/halacha-10.mp4'},
- {n:11,sec:100,src:'assets/halacha/halacha-11.mp4'},
- {n:12,sec:189,src:'assets/halacha/halacha-12.mp4'},
- {n:13,sec:141,src:'assets/halacha/halacha-13.mp4'},
- {n:14,sec:142,src:'assets/halacha/halacha-14.mp4'},
- {n:15,sec:77,src:'assets/halacha/halacha-15.mp4'},
- {n:16,sec:96,src:'assets/halacha/halacha-16.mp4'},
- {n:17,sec:128,src:'assets/halacha/halacha-17.mp4'},
- {n:18,sec:53,src:'assets/halacha/halacha-18.mp4'},
- {n:19,sec:136,src:'assets/halacha/halacha-19.mp4'},
- {n:20,sec:115,src:'assets/halacha/halacha-20.mp4'},
- {n:21,sec:91,src:'assets/halacha/halacha-21.mp4'},
- {n:22,sec:121,src:'assets/halacha/halacha-22.mp4'},
- {n:23,sec:119,src:'assets/halacha/halacha-23.mp4'},
- {n:24,sec:108,src:'assets/halacha/halacha-24.mp4'},
- {n:25,sec:104,src:'assets/halacha/halacha-25.mp4'},
- {n:26,sec:169,src:'assets/halacha/halacha-26.mp4'},
- {n:27,sec:48,src:'assets/halacha/halacha-27.mp4'},
- {n:28,sec:147,src:'assets/halacha/halacha-28.mp4'},
- {n:29,sec:131,src:'assets/halacha/halacha-29.mp4'},
- {n:30,sec:156,src:'assets/halacha/halacha-30.mp4'},
- {n:31,sec:123,src:'assets/halacha/halacha-31.mp4'},
- {n:32,sec:221,src:'assets/halacha/halacha-32.mp4'},
- {n:33,sec:176,src:'assets/halacha/halacha-33.mp4'},
- {n:34,sec:94,src:'assets/halacha/halacha-34.mp4'},
- {n:35,sec:126,src:'assets/halacha/halacha-35.mp4'}
+ {n:1,sec:100,title:"הכרת הטוב לחללי צה״ל — צפירה, תהילים ומשנה לעילוי נשמתם",date:"ד׳ באייר",src:'https://drive.google.com/uc?export=download&id=1zDnbp5xuZ5yVOrQ3waBGoYXllFsdRbDM'},
+ {n:2,sec:141,title:"יום העצמאות ה־78 — עץ חיים היא למחזיקים בה",date:"ה׳ באייר תשפ״ו",src:'https://drive.google.com/uc?export=download&id=1pTC0qtiJmDhMzUZyMor9PNoo75lEOlGB'},
+ {n:3,sec:53,title:"ואהבת לרעך כמוך — פרשת קדושים",date:"שבת קדושים",src:'https://drive.google.com/uc?export=download&id=1Ldk5xDntYtY2vYNx0hGDQ6w4biEby094'},
+ {n:4,sec:96,title:"בציעת הפת ותכף לנטילת ידיים סעודה — בן איש חי, פרשת אמור",date:"פרשת אמור",src:'https://drive.google.com/uc?export=download&id=1Z8XMna3nM4G1OQrpoV0PHS9PcjJgJIwq'},
+ {n:5,sec:128,title:"ל״ג בעומר — רבי שמעון בר יוחאי ולימוד הזוהר הקדוש",date:"י״ח באייר",src:'https://drive.google.com/uc?export=download&id=11Duxz4SdRnIIE1d8nCY1v22pugBxIjGJ'},
+ {n:6,sec:189,title:"לקראת חג השבועות — מגילת רות ונתינת צדקה",date:"לקראת ו׳ בסיון",src:'https://drive.google.com/uc?export=download&id=197BzQt8oWwHckFZ7WCtY4kEUFVIfgC6H'},
+ {n:7,sec:119,title:"שירת הסליחות — פיוט רבי משה אבן עזרא",date:"אלול",src:'https://drive.google.com/uc?export=download&id=1H9gAeh2M-l7Ye_GtyLJjsz_5E2Dr6DKx'},
+ {n:8,sec:104,title:"שומר ישראל — בסליחות",date:"אלול",src:'https://drive.google.com/uc?export=download&id=1BBHY6CEWAi5hwXRM1g-1BhEYF7urMlI9'},
+ {n:9,sec:169,title:"ליל י״ג באלול — הילולת הבן איש חי",date:"י״ג באלול",src:'https://drive.google.com/uc?export=download&id=1wxOzYJLIsQeFksxA95rP0inoTa3aTczx'},
+ {n:10,sec:108,title:"הונאה במשקלות גם לנכרי — בן איש חי",date:"פרשת כי תצא",src:'https://drive.google.com/uc?export=download&id=10PMVWTRDqaFImOLAogyE_KzgoBuNIztp'},
+ {n:11,sec:48,title:"ביומו תתן שכרו — בן איש חי",date:"פרשת כי תצא",src:'https://drive.google.com/uc?export=download&id=1rZSSaFyDiUdHtfaJomOcqxpdlH3O3dop'},
+ {n:12,sec:221,title:"הילולת מרן הראשון לציון הרב עובדיה יוסף",date:"ג׳ בתשרי",src:'https://drive.google.com/uc?export=download&id=13YMUSnfNjtO5e53gewJod_2RUyCWkDAa'},
+ {n:13,sec:126,title:"יום שמחת כהן — היום שאחרי יום הכיפורים",date:"י״א בתשרי",src:'https://drive.google.com/uc?export=download&id=1RgHAETcULUanUdygcHBWGcUDFPBgO5HS'},
+ {n:14,sec:94,title:"ברכת לישב בסוכה וערב סוכות — בן איש חי",date:"י״ד בתשרי",src:'https://drive.google.com/uc?export=download&id=1QLwWmmqHQA0JfV3maQmEXkRlXRyeZDer'},
+ {n:15,sec:123,title:"צריך להיזהר מאוד בהדלקת נר חנוכה ושמן ארצישראלי מובחר",date:"ז׳ בכסלו תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1-dr39kuMKmd4joH79njdN8JEzlf3GlPi'},
+ {n:16,sec:156,title:"חיילים ונטילת ידיים במלחמה — מעשה ברב מרדכי אליהו במלחמת יום הכיפורים",date:"י׳ בכסלו תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1cjShTWW3g-_wZcqHHs-97F1oC7nVPP7o'},
+ {n:17,sec:147,title:"ח׳ נרות וחיילים ומי שאין לו אלא נר אחד",date:"י״ג בכסלו תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1GW06SvzhJqixtRCuMRBDKn8UezMWshyv'},
+ {n:18,sec:215,title:"תקיעות ערב שבת — סיפור על הרב מרדכי אליהו",date:"י״ז בכסלו תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1XSe_cpHyNJRWYALHjpd9obbYyHlCvprW'},
+ {n:19,sec:176,title:"מחאה על פגיעה בהלומי קרב — חיזוק לגיבורי ישראל",date:"כ״א בכסלו תשפ״ז",src:'https://drive.google.com/uc?export=download&id=19gFBsf1N8imVQojWdy_VDs32g_AfA4JO'},
+ {n:20,sec:90,title:"כ״ד בכסלו — הכנת הנרות ועל הניסים",date:"כ״ד בכסלו תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1Ka22qP2T_n-8ebjE_LIaKQleZjcbrPBj'},
+ {n:21,sec:62,title:"סדר הדלקת נר חנוכה ונר שבת בערב שבת חנוכה",date:"ערב שבת חנוכה תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1pq7r0W26xW6gWiWLYXuLFi1cPSQdqu73'},
+ {n:22,sec:231,title:"סגולת זאת חנוכה — תפילת הרב יהודה פתיה",date:"ליל זאת חנוכה תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1YfSr5hlWeI15BlnvGBHvNPlGFPUzwVuD'},
+ {n:23,sec:122,title:"כי איך אעלה אל אבי והנער איננו איתי — חינוך הילדים",date:"ד׳ בטבת תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1Y7rhk9wznSc2MOGTAjpdXNE4-zc-Infy'},
+ {n:24,sec:155,title:"כוונות באמירת ויהי נועם — בן איש חי, פרשת ויגש",date:"ו׳ בטבת תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1FeSgM6XyrlNYZGsUuvb2Byu5UXB9qf_0'},
+ {n:25,sec:122,title:"צום עשרה בטבת",date:"ח׳ בטבת תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1o0FU2HXyGzgjk6zxWhV02uQg0Q9ouOuQ'},
+ {n:26,sec:95,title:"קריאת שמע — בן איש חי",date:"י״ח בטבת תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1Acide8s16BfbX4_ppMellt92wHBjeZNb'},
+ {n:27,sec:98,title:"ליל כ׳ בטבת — יום פטירת הרמב״ם, שולחן ערוך סימן א׳",date:"ליל כ׳ בטבת תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1ZTzgvD8TDTtAF6SbM-4tzvX3ujetQ9IO'},
+ {n:28,sec:142,title:"ואהבת את ה׳ אלוקיך וואהבת לרעך כמוך — תנא דבי אליהו",date:"",src:'https://drive.google.com/uc?export=download&id=1MLbt9Xc60m4RhSSGkENSgVR27oQ7VsJY'},
+ {n:29,sec:77,title:"בר מצווה — ברוך שפטרני מעונשו של זה",date:"",src:'https://drive.google.com/uc?export=download&id=1L1gvsKEcbzH8TWvrN3A6qOwp6ZhRbdvn'},
+ {n:30,sec:136,title:"שיר של יום — שירת הלויים",date:"",src:'https://drive.google.com/uc?export=download&id=1y5MchCa3PfObXL3ycnVDeuaVNF2wqpRX'},
+ {n:31,sec:115,title:"באפס עצים תכבה אש — זהירות בדיבור",date:"",src:'https://drive.google.com/uc?export=download&id=1YPkm7GXFp9_FQkzxQOe__x7rNdvVJ5ZY'},
+ {n:32,sec:91,title:"תפילה בציבור — עת רצון",date:"",src:'https://drive.google.com/uc?export=download&id=13aslDIERXpWrJJdq02SQlnObZmjEncED'},
+ {n:33,sec:121,title:"אני לדודי ודודי לי — דברי חכם רבי שאול נחמיאס",date:"",src:'https://drive.google.com/uc?export=download&id=1TJQsp-fc_TA5_pEykRn-bWLP3LL5T0Rd'},
+ {n:34,sec:131,title:"כיבוד אב ואם — שולחן ערוך יורה דעה סימן ר״מ",date:"",src:'https://drive.google.com/uc?export=download&id=1WEB2YIJnx9MqAmdSVNXvdjWfiuxw5UEH'},
+ {n:35,sec:176,title:"מצווה אחת מיוחדת — אבינתן אור וכיבוד אב ואם",date:"",src:'https://drive.google.com/uc?export=download&id=1roGqaNsTbv_1JEHPnd1zjHbNIN0Ns8ge'}
 ];
 function hebrewDateOf(iso){
   var p=iso.split('-'),h=jdToHebrew(gregToJD(+p[0],+p[1],+p[2]));
@@ -1968,27 +1869,27 @@ function renderVideos(kind){
 function fmtDur(sec){var m=Math.floor(sec/60),r=sec%60;return m+':'+String(r).padStart(2,'0');}
 function renderHalacha(){
   var player=$('halachaPlayer'),arch=$('halachaArchive'),nowEl=$('halachaNow');
-  var cur=HALACHA_VIDEOS.length-1;
+  var cur=0;
   player.classList.add('portrait');
   function show(i,autoplay){
     cur=Math.max(0,Math.min(HALACHA_VIDEOS.length-1,i));
     var v=HALACHA_VIDEOS[cur];
     player.style.padding='0';
     player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.svg" src="'+v.src+'"></video>';
-    nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · '+fmtDur(v.sec);
+    nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · '+v.title+(v.date?' · '+v.date:'')+' · '+fmtDur(v.sec);
     arch.querySelectorAll('button[data-n]').forEach(function(b){b.classList.toggle('on',+b.dataset.n===v.n);});
     var prev=$('halPrev'),next=$('halNext');
     if(prev)prev.disabled=cur<=0;
     if(next)next.disabled=cur>=HALACHA_VIDEOS.length-1;
     var vid=player.querySelector('video');
     if(vid)vid.addEventListener('error',function(){
-      nowEl.innerHTML='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · <a href="https://www.youtube.com/channel/UCfAwe_LiamGmzE830YT_3gw" target="_blank" rel="noopener">לצפייה בשיעורי הרב ביוטיוב</a>';
+      nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · '+v.title;
     });
     if(autoplay&&vid){var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});}
   }
   arch.innerHTML='<h4>ארכיון ההלכה היומית - לפי הסדר מהמוקדם</h4><div class="archive-grid">'+
     HALACHA_VIDEOS.map(function(v){
-      return '<button data-n="'+v.n+'"><b>'+v.n+'</b><span class="dur">'+fmtDur(v.sec)+'</span></button>';
+      return '<button data-n="'+v.n+'" style="text-align:right"><b>'+v.n+'. '+esc(v.title)+'</b>'+(v.date?'<span class="dur">'+esc(v.date)+' · '+fmtDur(v.sec)+'</span>':'<span class="dur">'+fmtDur(v.sec)+'</span>')+'</button>';
     }).join('')+'</div>'+
     '<div class="vidnav"><button class="bigbtn alt" id="halPrev">‹ הקודם</button><button class="bigbtn alt" id="halNext">הבא ›</button></div>';
   arch.querySelectorAll('button[data-n]').forEach(function(b){
@@ -3012,77 +2913,6 @@ var monthDays=hMonthDays(h.year,h.month);
 var extra=(h.day===29&&monthDays===29);
 document.getElementById('tehDailyInfo').textContent='היום '+heNum(h.day)+' ב'+hMonthName(h.year,h.month)+' '+heYear(h.year)+', תהילים ליום '+heNum(h.day)+' בחודש: '+rangeLabel(DAILY[h.day-1])+(extra?', ובחודש חסר אומרים היום גם את פרקי יום ל׳.':'.');
 showDay(h.day,extra);
-})();
-</script>
-<script>
-(function(){
-var BOOKS=[
- {t:'שינון שער הכוונות',f:'assets/book-shaar-hakavanot.json'},
- {t:'שינון אוצרות חיים',f:'assets/book-otzrot-chaim.json'},
- {t:'אוצר החכמה',f:'assets/book-otzar-hachochma.json'},
- {t:'פתגמי הרב צבי יהודה הכהן קוק',f:'assets/book-pitgamim.json'},
- {t:'התנך היומי',link:'https://muse.ai/s/htnk-hyvmy-rd7fvh33qxmh/pbbkUMgWaBohFH6bwTx3hWIaHpmMi2AV635f-0QWfZo'},
- {t:'תקצירי ש״ס בבלי - ספר א, ברכות וסדר מועד',f:'assets/book-shas-bavli-1.json'},
- {t:'תקצירי ש״ס בבלי - ספר ב, סדר נשים',f:'assets/book-shas-bavli-2.json'},
- {t:'תקצירי ש״ס בבלי - ספר ג, סדר נזיקין',f:'assets/book-shas-bavli-3.json'},
- {t:'תקצירי ש״ס בבלי - ספר ד, סדר קדשים',f:'assets/book-shas-bavli-4.json'},
- {t:'תקצירי ש״ס בבלי - ספר ה, סדר טהרות',f:'assets/book-shas-bavli-5.json'},
- {t:'תקצירי תלמוד ירושלמי - חלק א',f:'assets/book-shas-yer-1.json'},
- {t:'תקצירי תלמוד ירושלמי - חלק ב',f:'assets/book-shas-yer-2.json'},
- {t:'תקצירי תלמוד ירושלמי - חלק ג',f:'assets/book-shas-yer-3.json'},
- {t:'תקצירי תלמוד ירושלמי - חלק ד',f:'assets/book-shas-yer-4.json'}
-];
-var cache={},cur=null,shown=0,font=22;
-function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-function load(b){if(cache[b.f])return Promise.resolve(cache[b.f]);
- return fetch(b.f).then(function(r){return r.json();}).then(function(d){cache[b.f]=d;return d;});}
-var list=document.getElementById('bookList');
-BOOKS.forEach(function(b,i){
- if(b.link){var a=document.createElement('a');a.className='bigbtn';a.style.cssText='display:block;text-align:center;text-decoration:none;padding:14px';a.href=b.link;a.target='_blank';a.rel='noopener';a.textContent=b.t;list.appendChild(a);return;}
- var btn=document.createElement('button');btn.type='button';btn.className='bigbtn';btn.textContent=b.t;
- btn.onclick=function(){openBook(i,0);};list.appendChild(btn);
-});
-function renderMore(){
- var d=cache[cur.f],box=document.getElementById('bookText'),end=Math.min(shown+200,d.paras.length),h='';
- for(var i=shown;i<end;i++)h+='<p id="bp'+i+'" style="margin:0 0 10px">'+esc(d.paras[i])+'</p>';
- box.insertAdjacentHTML('beforeend',h);shown=end;
- document.getElementById('bookMore').hidden=shown>=d.paras.length;
-}
-function openBook(i,para){
- cur=BOOKS[i];document.getElementById('bookTitle').textContent=cur.t;
- document.getElementById('bookReaderCard').hidden=false;
- document.getElementById('bookText').innerHTML='<p>טוען את הספר…</p>';shown=0;
- load(cur).then(function(){document.getElementById('bookText').innerHTML='';
-  while(shown<=para&&shown<cache[cur.f].paras.length)renderMore();
-  var el=document.getElementById('bp'+para);
-  if(el){el.style.background='#ffe9c9';el.scrollIntoView();}
-  else document.getElementById('bookReaderCard').scrollIntoView();
- }).catch(function(){document.getElementById('bookText').innerHTML='<p>הספר לא נטען, נסו שוב</p>';});
-}
-document.getElementById('bookMore').onclick=renderMore;
-document.getElementById('bookBigger').onclick=function(){font+=2;document.getElementById('bookText').style.fontSize=font+'px';};
-document.getElementById('bookSmaller').onclick=function(){font=Math.max(16,font-2);document.getElementById('bookText').style.fontSize=font+'px';};
-function norm(x){return x.replace(/[\u0591-\u05C7]/g,'').replace(/[״"]/g,'').replace(/׳/g,"'");}
-function search(){
- var q=norm(document.getElementById('bookSearch').value.trim());
- var box=document.getElementById('bookResults');
- if(q.length<2){box.innerHTML='<p>כתבו מילה או משפט לחיפוש</p>';return;}
- box.innerHTML='<p>מחפש בכל הספרים…</p>';
- var jobs=BOOKS.map(function(b,i){return b.f?load(b).then(function(d){return{i:i,d:d};}).catch(function(){return null;}):Promise.resolve(null);});
- Promise.all(jobs).then(function(all){
-  var out=[],total=0;
-  all.forEach(function(r){if(!r)return;
-   for(var j=0;j<r.d.paras.length&&out.length<100;j++){
-    if(norm(r.d.paras[j]).indexOf(q)>-1){total++;
-     out.push('<p style="margin:0 0 10px"><button type="button" class="bigbtn alt" data-b="'+r.i+'" data-p="'+j+'" style="width:100%;text-align:right">'+esc(BOOKS[r.i].t)+'</button><br>'+esc(r.d.paras[j].slice(0,240))+'</p>');}
-   }});
-  box.innerHTML=out.length?('<p><b>נמצאו '+total+' תוצאות</b></p>'+out.join('')):'<p>לא נמצא בספרים</p>';
-  box.querySelectorAll('button[data-b]').forEach(function(btn){
-   btn.onclick=function(){openBook(+btn.getAttribute('data-b'),+btn.getAttribute('data-p'));};});
- });
-}
-document.getElementById('bookSearchBtn').onclick=search;
-document.getElementById('bookSearch').addEventListener('keydown',function(e){if(e.key==='Enter')search();});
 })();
 </script>
 <script src="assets/sections2.js"></script>
