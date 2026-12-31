@@ -157,7 +157,9 @@ function updateAudio(){
  var b=$('audioBtn'),pl=$('audioPlayer'),note=$('audioNote'),k=audioKey();
  pl.pause();b.textContent='לשמיעת המשנה';
  if(!AUDIOIDX[k]){b.disabled=true;note.textContent='הלשמיעת המשנה למשנה זו תתווסף כסדר.';pl.removeAttribute('src');pl.load();return;}
- b.disabled=false;note.textContent='השמע נטען…';
+ b.disabled=false;
+ if(AUDIOIDX[k]!==1){pl.src='https://drive.google.com/uc?export=download&id='+AUDIOIDX[k];note.textContent='לחצו לשמיעת המשנה, או לחצו בנגן.';return;}
+ note.textContent='השמע נטען…';
  if(audioCache[k]){pl.src=audioCache[k];note.textContent='לחצו לשמיעת המשנה, או לחצו בנגן.';return;}
  fetch('assets/mishnah-audio/'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
   var bin=atob(d.b64),bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
@@ -176,6 +178,7 @@ function prevChapter(){if(ci>0){ci--;mi=0;}else if(ti>0){ti--;ci=DATA.tractates[
 function nextTractate(){if(ti<62){ti++;ci=0;mi=0;}show();}
 function prevTractate(){if(ti>0){ti--;ci=0;mi=0;}show();}
 fetch('assets/mishnah-audio/index.json').then(function(r){return r.ok?r.json():[];}).then(function(list){list.forEach(function(k){AUDIOIDX[k]=1;});if(DATA)updateAudio();}).catch(function(){});
+['zeraim','moed','nashim','nezikin','kodashim','tahorot'].forEach(function(s){fetch('assets/mishnah-audio-'+s+'.json').then(function(r){return r.ok?r.json():{};}).then(function(m){Object.keys(m).forEach(function(k){AUDIOIDX[k]=m[k];});if(DATA)updateAudio();}).catch(function(){});});
 fetch('assets/mishnah-index.json').then(function(r){return r.json();}).then(function(d){
  DATA=d;total=0;d.tractates.forEach(function(t){t.chapters.forEach(function(c){total+=c;});});
  var s=$('selT');d.tractates.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent='סדר '+t.seder+' · '+t.name;s.appendChild(o);});
