@@ -401,6 +401,7 @@ section{margin-top:30px}
   <p class="memorial"><svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1 C10.5 5 12 7.5 12 10.5 A4 4 0 1 1 4 10.5 C4 7.5 5.5 5 8 1Z" fill="#f3d97b"/><rect x="6.8" y="15" width="2.4" height="6" rx="1" fill="#d4af37"/></svg><span>נר לנשמת הורינו רבי חיים וסוזאן אנקאווא, רבי יצחק ושולמית לוזון, מנוחתם עדן</span></p>
   <div class="royal-actions">
     <button type="button" class="royal-btn share" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>שיתוף האפליקציה<small>שליחת הקישור לזיכוי הרבים</small></button>
+    <button type="button" class="royal-btn" id="updateBtn">עדכון גרסה<small>גרסה 1, כ׳ בטבת התשפ״ז</small></button>
     <button type="button" class="royal-btn download" id="installBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>הורדת האפליקציה<small>הוספה למסך הבית</small></button>
   </div>
 </header>
@@ -682,6 +683,20 @@ section{margin-top:30px}
   </div>
 
   <div class="card calc-card">
+    <h3>פסוקי שם מהתנ״ך</h3>
+    <div class="calc-row"><label for="nameInput">שם</label><input type="text" id="nameInput" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="nameBtn" style="flex:1">חיפוש פסוקים</button></div>
+    <div class="calc-out" id="nameOut"></div>
+    <p class="note">פסוקים מהתנ״ך, נוסח ברויאר, המתחילים באות הראשונה של השם ומסתיימים באות האחרונה שלו, כמנהג לאומרם בסוף תפילת העמידה. למשל יוסף: תהלים קל״ח ח׳, ה׳ יגמור בעדי, ה׳ חסדך לעולם, מעשה ידיך אל תרף.</p>
+  </div>
+
+  <div class="card calc-card">
+    <h3>גימטריה</h3>
+    <div class="calc-row"><label for="gemInput">מילה או שם</label><input type="text" id="gemInput" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="gemBtn" style="flex:1">חישוב</button></div>
+    <div class="calc-out" id="gemOut"></div>
+    <p class="note">גימטריה רגילה, גימטריה קטנה וגימטריית מילוי, מילוי שם האות. במילוי יש חילופי כתיב מקובלים, והחישוב כאן לפי הכתיב המקובל בלוחות הגימטריה.</p>
+  </div>
+
+  <div class="card calc-card">
     <h3>שיעורים ומידות</h3>
     <div class="calc-scroll"><table class="calc-table">
       <thead><tr><th>שיעור</th><th>הגדרה</th><th>רבי חיים נאה</th><th>החזון איש</th></tr></thead>
@@ -692,6 +707,7 @@ section{margin-top:30px}
         <tr><td>כביצה</td><td>יחידת היסוד</td><td>57.6 סמ״ק</td><td>100 סמ״ק</td></tr>
         <tr><td>רביעית</td><td>רביעית הלוג, ביצה וחצי</td><td>86.4 סמ״ק</td><td>150 סמ״ק</td></tr>
         <tr><td>לוג</td><td>שש ביצים</td><td>345.6 סמ״ק</td><td>600 סמ״ק</td></tr>
+        <tr><td>הין</td><td>שנים עשר לוגים, מידת נוזלים</td><td>4.15 ליטר</td><td>7.2 ליטר</td></tr>
         <tr><td>קב</td><td>ארבעה לוגים</td><td>1.38 ליטר</td><td>2.4 ליטר</td></tr>
         <tr><td>סאה</td><td>ששה קבין</td><td>8.3 ליטר</td><td>14.4 ליטר</td></tr>
         <tr><td>איפה, בת</td><td>שלש סאין</td><td>24.9 ליטר</td><td>43.2 ליטר</td></tr>
@@ -702,7 +718,7 @@ section{margin-top:30px}
         <tr><td>זרת</td><td>שלשה טפחים, חצי אמה</td><td>24 ס״מ</td><td>28.8 ס״מ</td></tr>
         <tr><td>אמה</td><td>ששה טפחים</td><td>48 ס״מ</td><td>57.6 ס״מ</td></tr>
         <tr><td>קנה</td><td>שש אמות</td><td>2.88 מטר</td><td>3.46 מטר</td></tr>
-        <tr><td>מיל</td><td>אלפיים אמה</td><td>960 מטר</td><td>1152 מטר</td></tr>
+        <tr><td>מיל</td><td>אלפיים אמה</td><td>960 מטר, 0.96 ק״מ</td><td>1152 מטר, 1.152 ק״מ</td></tr>
         <tr><td>פרסה</td><td>ארבעה מילין</td><td>3.84 ק״מ</td><td>4.61 ק״מ</td></tr>
       </tbody>
     </table></div>
@@ -743,7 +759,8 @@ section{margin-top:30px}
 
 <footer>
   © כל הזכויות שמורות לרב יוסף אלנקווה שליט״א<br>
-  תפילה ותורה יומי - מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א
+  תפילה ותורה יומי - מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א<br>
+  גרסה 1, כ׳ בטבת התשפ״ז
 </footer>
 </div>
 
@@ -1976,6 +1993,65 @@ $('atbashBtn').onclick=renderAtbash;renderAtbash();
   }
   $('chamaBody').innerHTML=rows.join('');
 })();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+var GEM={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,'ק':100,'ר':200,'ש':300,'ת':400};
+var FINAL={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+var MILUI={'א':111,'ב':412,'ג':83,'ד':434,'ה':6,'ו':22,'ז':67,'ח':418,'ט':419,'י':20,'כ':100,'ך':100,'ל':74,'מ':80,'ם':80,'נ':106,'ן':106,'ס':120,'ע':130,'פ':81,'ף':81,'צ':104,'ץ':104,'ק':186,'ר':510,'ש':360,'ת':416};
+function lettersOf(s){return (s||'').split('').filter(function(c){return GEM[c];});}
+var indexPromise=null;
+function loadIndex(){
+  if(!indexPromise)indexPromise=fetch('assets/verses-index.json').then(function(r){return r.json();});
+  return indexPromise;
+}
+function refHeb(ref){
+  var m=ref.match(/^(.*) (\d+):(\d+)$/);
+  if(!m)return ref;
+  return m[1]+' '+heNum(+m[2])+' '+heNum(+m[3]);
+}
+function verseHtml(v){
+  return '<p style="margin:0 0 10px">'+v[1]+'<br><span class="note">('+refHeb(v[0])+')</span></p>';
+}
+$('nameBtn').onclick=function(){
+  var name=$('nameInput').value.trim(),L=lettersOf(name);
+  if(L.length<2){$('nameOut').textContent='יש לכתוב שם של שתי אותיות לפחות.';return;}
+  var first=L[0],last=FINAL[L[L.length-1]]||L[L.length-1];
+  $('nameOut').textContent='מחפש בתנ״ך…';
+  loadIndex().then(function(idx){
+    var list=(idx.pairs[first+last]||[]).slice(0,12);
+    if(!list.length){$('nameOut').textContent='לא נמצא פסוק המתחיל באות '+first+' ומסתיים באות '+L[L.length-1]+'.';return;}
+    $('nameOut').innerHTML='<b>פסוקים לשם '+name+'</b>, מתחילים באות '+first+' ומסתיימים באות '+L[L.length-1]+':<br><br>'+list.map(verseHtml).join('');
+  }).catch(function(){$('nameOut').textContent='החיפוש דורש חיבור לרשת בפעם הראשונה.';});
+};
+$('gemBtn').onclick=function(){
+  var word=$('gemInput').value.trim(),L=lettersOf(word);
+  if(!L.length){$('gemOut').textContent='יש לכתוב מילה בעברית.';return;}
+  var reg=L.reduce(function(s,c){return s+GEM[c];},0);
+  var small=L.reduce(function(s,c){var v=GEM[c];while(v>=10)v=Math.floor(v/10);return s+v;},0);
+  var milui=L.reduce(function(s,c){return s+MILUI[c];},0);
+  var html='<b>'+word+'</b><br>גימטריה רגילה: <b>'+reg+'</b><br>גימטריה קטנה: <b>'+small+'</b><br>גימטריית מילוי: <b>'+milui+'</b>';
+  $('gemOut').innerHTML=html+'<br>מחפש פסוק באותו מספר…';
+  loadIndex().then(function(idx){
+    var list=idx.gematria[String(reg)]||[];
+    if(list.length)html+='<br><br><b>פסוק מהתנ״ך בגימטריה '+reg+':</b><br>'+list.map(verseHtml).join('');
+    else html+='<br><br>לא נמצא פסוק שלם בתנ״ך שסכום אותיותיו '+reg+'.';
+    $('gemOut').innerHTML=html;
+  }).catch(function(){$('gemOut').innerHTML=html;});
+};
+/* update version button */
+var ub=$('updateBtn');
+if(ub)ub.onclick=function(){
+  ub.textContent='מעדכן…';
+  var done=function(){location.replace(location.pathname+'?v='+Date.now());};
+  var jobs=[];
+  if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
+  Promise.all(jobs).then(done).catch(done);
+};
 })();
 </script>
 </body>
