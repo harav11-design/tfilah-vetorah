@@ -503,7 +503,7 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידורי תפילה</a><a href="#limud">לימוד יומי</a><a href="#daf">תקצירי הדף היומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">משנה יומית בקול הרב</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">משנה יומית בקול הרב</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -789,6 +789,80 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
   </script>
 </section>
 
+
+<section id="nahmiash">
+  <h2>לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</h2>
+  <div class="card calc-card">
+    <p style="font-size:21px;margin-top:0">בכל יום קטע מפרשת אותה שבת מספרי רבי שאול נחמיאש זיע״א, ובשבתות ובחגים מהחומר המתאים.</p>
+    <h3 id="nahTitle" style="margin-top:10px"></h3>
+    <div id="nahBody" style="font-size:24px;line-height:1.85;text-align:right"></div>
+    <p class="note" id="nahSource"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="bigbtn alt" id="nahPrev" style="flex:1;padding:12px">היום הקודם</button>
+      <button class="bigbtn alt" id="nahToday" style="flex:1;padding:12px">היום</button>
+      <button class="bigbtn alt" id="nahNext" style="flex:1;padding:12px">היום הבא</button>
+    </div>
+    <h3 style="margin-top:20px">ספרי רבי שאול ורבי שלמה נחמיאש</h3>
+    <div id="nahBooks" style="font-size:21px;line-height:1.7"></div>
+  </div>
+  <script>
+  (function(){
+  var offset=0,DATA=null,HEB=null;
+  var DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function render(){
+    if(!DATA)return;
+    var d=new Date();d.setDate(d.getDate()+offset);
+    var dow=d.getDay(),key=iso(d),title='',chunk=null,source='';
+    var ev=(HEB&&HEB.events[key])||[];
+    var evNames=ev.map(function(e){return e[1];}).join(' ');
+    var hol=null;
+    if(/חנוכה/.test(evNames))hol='chanukah';
+    else if(/פסח|חול המועד פסח/.test(evNames))hol='pesach';
+    else if(/שבועות/.test(evNames))hol='shavuot';
+    else if(/ראש השנה|יום הכיפורים|יום כיפור/.test(evNames))hol='roshhashana';
+    else if(/שבת הגדול/.test(evNames))hol='shabbat-hagadol';
+    if(hol&&DATA.holidays[hol]){
+      var h=DATA.holidays[hol];
+      chunk=h.days[Math.min(dow,h.days.length-1)];
+      title=h.title+' - יום '+DAYS[dow];
+      source=h.book+', עמוד '+h.page;
+    }else{
+      var par=null;
+      if(HEB){for(var i=0;i<HEB.parashot.length;i++){if(HEB.parashot[i][0]>=key){par=HEB.parashot[i][1];break;}}}
+      var names=par?par.split(/[-–]/).map(function(s){return s.trim();}):[];
+      var found=null;
+      for(var j=0;j<names.length;j++){if(DATA.parshiot[names[j]]){found=names[j];break;}}
+      if(found){
+        var p=DATA.parshiot[found];
+        chunk=p.days[dow];
+        title='פרשת '+found+' - יום '+DAYS[dow];
+        source=p.book+', עמוד '+p.page;
+      }else{
+        var keys=Object.keys(DATA.holidays);
+        var hh=DATA.holidays[keys[Math.abs(Math.floor(d.getTime()/86400000))%keys.length]];
+        chunk=hh.days[dow%hh.days.length];
+        title=(par?'פרשת '+par+' - ':'')+'יום '+DAYS[dow];
+        source=hh.book+', '+hh.title+', עמוד '+hh.page+' (כרך פרשה זו טרם הועלה)';
+      }
+    }
+    document.getElementById('nahTitle').textContent=title;
+    document.getElementById('nahBody').innerHTML=esc(chunk||'').split('\n\n').map(function(p){return '<p style="margin:0 0 14px">'+p+'</p>';}).join('');
+    document.getElementById('nahSource').textContent='מקור: '+source;
+    document.getElementById('nahBooks').innerHTML=DATA.books.map(function(b){
+      return '<p style="margin:0 0 8px"><b>'+esc(b.name)+'</b> - '+esc(b.desc)+', '+b.pages+' עמודים</p>';}).join('');
+  }
+  document.getElementById('nahPrev').onclick=function(){offset--;render();};
+  document.getElementById('nahNext').onclick=function(){offset++;render();};
+  document.getElementById('nahToday').onclick=function(){offset=0;render();};
+  Promise.all([
+    fetch('assets/nahmiash.json').then(function(r){return r.json();}),
+    fetch('assets/hebcal.json').then(function(r){return r.json();}).catch(function(){return null;})
+  ]).then(function(v){DATA=v[0];HEB=v[1];render();});
+  })();
+  </script>
+</section>
 
 <section id="parsha">
   <h2>פרשת השבוע</h2>
