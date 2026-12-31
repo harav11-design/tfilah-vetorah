@@ -392,9 +392,9 @@ details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(-
 </style>
 <style>
 /* mikdash section */
-#mikdash .mk-mapwrap{background:linear-gradient(180deg,#fdf6dd,#f7ead0);border:2px solid var(--gold2);border-radius:16px;padding:10px;overflow:hidden}
+#mikdash .mk-mapwrap{background:linear-gradient(180deg,#fdf6dd,#f7ead0);border:2px solid var(--gold2);border-radius:16px;padding:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (prefers-color-scheme: dark){#mikdash .mk-mapwrap{background:linear-gradient(180deg,#1a2440,#131e33)}}
-#mikdash svg.mk-map{width:100%;height:auto;display:block}
+#mikdash svg.mk-map{width:100%;min-width:680px;height:auto;display:block}
 #mikdash .mk-place{cursor:pointer}
 #mikdash .mk-place:hover rect,#mikdash .mk-place:hover circle{stroke:#b8860b;stroke-width:3}
 #mikdash .mk-place.sel rect,#mikdash .mk-place.sel circle{stroke:#c0392b;stroke-width:3.5}
@@ -848,7 +848,7 @@ details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(-
 <section id="mikdash">
   <h2>בית המקדש</h2>
   <div class="card">
-    <p style="font-size:21px;margin-top:0">מפת בית המקדש השלישי שייבנה במהרה בימינו, כדגם בית המקדש היהודי. לוחצים על מקום במפה ורואים הסבר קצר.</p>
+    <p style="font-size:21px;margin-top:0">מפת בית המקדש השלישי שייבנה במהרה בימינו, כדגם בית המקדש היהודי. לוחצים על מקום במפה ורואים הסבר קצר. בטלפון אפשר לגרור את המפה הצידה כדי לקרוא את השמות בגדול.</p>
     <div class="mk-mapwrap">
     <svg class="mk-map" id="mkMap" viewBox="0 0 840 540" role="img" aria-label="מפת בית המקדש">
       <rect x="15" y="15" width="810" height="510" rx="14" fill="#f3e2b3" stroke="#b8860b" stroke-width="3"/>
@@ -2460,13 +2460,14 @@ var scene=$('mkScene'),cap=$('mkCaption'),timer=null,idx=0;
 function show(i){
   idx=i;var s=steps[i];
   scene.style.transform='scale('+s[1]+') translate('+s[2]+'%,'+s[3]+'%)';
-  cap.textContent=s[0];
+  cap.textContent=s[0]+' · שלב '+(i+1)+' מתוך '+steps.length;
 }
 function stop(){if(timer){clearInterval(timer);timer=null;$('mkPlay').textContent='הפעל כניסה לבית המקדש';}}
 $('mkPlay').onclick=function(){
   if(timer){stop();return;}
   if(idx>=steps.length-1)show(0);
   $('mkPlay').textContent='עצור';
+  show(idx+1);
   timer=setInterval(function(){
     if(idx>=steps.length-1){stop();return;}
     show(idx+1);
