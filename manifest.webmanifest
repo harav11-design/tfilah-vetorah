@@ -2,38 +2,12 @@
   "name": "תפילות ותורת אמת - מבית המדרש כתר שאול",
   "short_name": "תפילות ותורת אמת",
   "description": "תפילות ותורת אמת מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א, ושיעורי הרב צבי יהודה לפרשת השבוע",
-  "lang": "he",
-  "dir": "rtl",
-  "start_url": ".",
-  "scope": ".",
-  "display": "standalone",
-  "background_color": "#e65100",
-  "theme_color": "#e65100",
+  "lang": "he", "dir": "rtl", "start_url": ".", "scope": ".", "display": "standalone",
+  "background_color": "#fdf3df", "theme_color": "#fdf3df",
   "icons": [
-    {
-      "src": "https://drive.google.com/thumbnail?id=1_JcLH8R2sEU_0GX3oq_SIEAticr7eBWv&sz=w192",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "https://drive.google.com/thumbnail?id=1yWLz5eIQmweAUz_4n3dgXfd9tQJK0QYV&sz=w512",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "https://drive.google.com/thumbnail?id=1yWLz5eIQmweAUz_4n3dgXfd9tQJK0QYV&sz=w512",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "assets/icon-kotel-torat-emet.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    {"src": "assets/icon-kotel-light.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "https://drive.google.com/thumbnail?id=1_JcLH8R2sEU_0GX3oq_SIEAticr7eBWv&sz=w192", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "https://drive.google.com/thumbnail?id=1yWLz5eIQmweAUz_4n3dgXfd9tQJK0QYV&sz=w512", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ],
   "id": "tfilah-vetorat-emet-kotel"
 }

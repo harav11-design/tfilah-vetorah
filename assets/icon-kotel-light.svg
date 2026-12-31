@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f7e8cf"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".35" stop-color="#d4af37"/><stop offset=".55" stop-color="#f6e27a"/><stop offset=".75" stop-color="#b8860b"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs>
+<rect width="512" height="512" rx="96" fill="url(#bg)"/>
+<rect x="18" y="18" width="476" height="476" rx="82" fill="none" stroke="url(#gold)" stroke-width="10"/>
+<rect x="38" y="38" width="436" height="436" rx="68" fill="none" stroke="#c9973f" stroke-width="2.5"/>
+<g fill="#f3e2c2" stroke="#a97c50" stroke-width="4">
+<rect x="86" y="92" width="340" height="150" rx="8"/>
+<path d="M86 130h340M86 168h340M86 206h340M150 92v38M250 92v38M350 92v38M120 130v38M220 130v38M320 130v38M400 130v38M170 168v38M280 168v38M380 168v38M140 206v36M240 206v36M340 206v36" fill="none"/>
+</g>
+<g fill="#7a9a4d"><path d="M120 118q10-18 22-4q-12 12-22 4M330 150q12-16 22-2q-14 10-22 2M210 190q10-14 20-2q-12 10-20 2"/></g>
+<line x1="76" y1="272" x2="436" y2="272" stroke="url(#gold)" stroke-width="5"/>
+<text x="256" y="345" text-anchor="middle" font-family="Frank Ruhl Libre,serif" font-size="62" font-weight="900" fill="#6b3f1d">תפילות</text>
+<text x="256" y="425" text-anchor="middle" font-family="Frank Ruhl Libre,serif" font-size="58" font-weight="900" fill="#8a4b16">ותורת אמת</text>
+</svg>

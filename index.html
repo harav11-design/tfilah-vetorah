@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e65100">
+<meta name="theme-color" content="#fdf3df">
 <link rel="icon" type="image/png" sizes="192x192" href="https://drive.google.com/thumbnail?id=1_JcLH8R2sEU_0GX3oq_SIEAticr7eBWv&sz=w192">
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/thumbnail?id=1_JcLH8R2sEU_0GX3oq_SIEAticr7eBWv&sz=w192">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="תפילות ותורת אמת">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=14">
+<link rel="manifest" href="manifest.webmanifest?v=15">
 <style>
 .add-home-btn{grid-column:1/-1;background:linear-gradient(180deg,#ff9800,#e65100 60%,#bf360c)!important;color:#fff!important;border:3px solid #ffd54f!important;font-size:27px!important;font-weight:900!important;min-height:92px!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(230,81,0,.55),inset 0 2px 0 rgba(255,255,255,.5)!important;text-shadow:0 2px 4px rgba(120,40,0,.6)}
 .add-home-btn small{font-size:17px!important;font-weight:700}
@@ -552,13 +552,31 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 @media(hover:hover){nav.chips a:hover{filter:brightness(1.08)}}
 @media (max-width:520px){nav.chips{gap:9px;padding:14px 2px}nav.chips a{font-size:19px;padding:11px 18px}}
 </style>
+<style id="design-light-gold">
+:root{--cream:#fffaf0;--cream2:#fdf3df;--gold:#b8860b;--gold2:#d4af37;--brown:#6b3f1d;--orange:#c96a1e}
+html,body{background:linear-gradient(180deg,#fffaf0,#fdf3df 55%,#f9ead0)!important;color:#4a2f18!important}
+body::before{opacity:.25!important}
+header,.hero,.topbar,.site-header{background:linear-gradient(180deg,#fffdf7,#fdf0d8)!important;color:#6b3f1d!important;border-bottom:3px solid transparent!important;border-image:linear-gradient(90deg,#8a6420,#f6e27a,#b8860b,#f6e27a,#8a6420) 1!important;box-shadow:0 4px 18px rgba(160,110,40,.14)!important}
+h1,h2,h3,.title,.site-title{color:#6b3f1d!important;text-shadow:none!important}
+h1{color:#8a4b16!important}
+a{color:#9a5a14}
+section,.card,.box,.panel,.tile,.module,.category,.menu-card,.section-card{background:linear-gradient(180deg,#fffdf8,#fff6e6)!important;color:#4a2f18!important;border:1.5px solid #d9b96a!important;box-shadow:0 3px 14px rgba(160,110,40,.13),inset 0 0 0 1px #fff!important;border-radius:18px!important}
+button,.btn,.menu-btn,.nav-btn,.category-btn,.tile-btn{background:linear-gradient(180deg,#fffaf0,#fbeed3)!important;color:#6b3f1d!important;border:1.5px solid #c9973f!important;box-shadow:0 2px 10px rgba(160,110,40,.15)!important;text-shadow:none!important}
+button:hover,.btn:hover{background:linear-gradient(180deg,#fff3d9,#f7dfae)!important}
+.add-home-btn{background:linear-gradient(180deg,#e08a3c,#c96a1e)!important;color:#fffaf0!important;border:2px solid #d4af37!important;box-shadow:0 5px 16px rgba(180,110,40,.28)!important;text-shadow:none!important}
+.share-btn,.update-btn{background:linear-gradient(180deg,#fffaf0,#f3dfb8)!important;color:#6b3f1d!important;border:1.5px solid #b8860b!important}
+input,select,textarea{background:#fffdf8!important;color:#4a2f18!important;border:1.5px solid #d9b96a!important}
+footer,.footer{background:#fdf0d8!important;color:#6b3f1d!important;border-top:3px solid #d4af37!important}
+.prayer-icon{border-radius:22px!important;border:2px solid #d4af37!important;box-shadow:0 4px 16px rgba(160,110,40,.22)!important;background:#fffaf0}
+hr{border:none!important;height:2px!important;background:linear-gradient(90deg,transparent,#d4af37,transparent)!important}
+</style>
 </head>
 <body>
 <div class="updatebar"><button type="button" class="update-version">עדכון גרסה</button><span>גרסה 1, כ׳ בטבת התשפ״ז</span></div>
 <header class="top">
   <p class="bezrat-hashem">בְּעֶזְרַת הַשֵּׁם, בְּשֵׁם הַשֵּׁם נַעֲשֶׂה וְנַצְלִיחַ</p>
   <p class="rights">© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א</p>
-  <img class="prayer-icon" src="assets/icon-kotel-torat-emet.svg" alt="תפילות ותורת אמת - הכותל המערבי" width="92" height="92">
+  <img class="prayer-icon" src="assets/icon-kotel-light.svg" alt="תפילות ותורת אמת - הכותל המערבי" width="92" height="92">
   <h1 class="main-title"><span class="title-tfilot">תפילות ותורת אמת</span><span class="title-line">תהילים</span><span class="title-line">תורה יומי</span><span class="title-line">מחשבון יהודי</span><span class="title-line">בית המקדש השלישי</span></h1>
   <div class="ornament" aria-hidden="true"><span>◆</span></div>
   <p class="beit">מבית המדרש כתר שאול</p>
