@@ -40,6 +40,10 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:var(--purple)}
 <div id="progress"></div>
 <div id="text"></div>
 <div class="row">
+<button class="main" id="audioBtn">השמעה בקול הרב</button>
+</div>
+<audio id="audioPlayer" controls preload="none" style="width:100%;display:none"></audio>
+<div class="row">
 <button class="main" id="commentBtn">הברטנורא ופורת יוסף</button>
 </div>
 <div id="comment"><h2>הברטנורא ופורת יוסף</h2><p class="note">לשון הברטנורא רגילה כמות שהיא, והמילים של הרב מודגשות.</p><div id="commentText">טוען פירוש…</div></div>
@@ -75,7 +79,9 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:var(--purple)}
 </div>
 </main>
 <script>
-var DATA=null,PORAT=null,poratGroup=-1,commentOpen=false,ti=0,ci=0,mi=0,total=0;
+var DATA=null,PORAT=null,poratGroup=-1,commentOpen=false,ti=0,ci=0,mi=0,total=0,AUDIO={};
+['zeraim','moed','nashim','nezikin','kodashim','tahorot'].forEach(function(n){fetch('assets/mishnah-audio-'+n+'.json').then(function(r){return r.ok?r.json():{};}).then(function(d){Object.assign(AUDIO,d);updateAudio();}).catch(function(){});});
+function updateAudio(){var id=AUDIO[ti+'-'+ci+'-'+mi],b=$('audioBtn'),pl=$('audioPlayer');if(!b)return;pl.pause();if(id){b.disabled=false;b.textContent='השמעה בקול הרב';pl.src='https://drive.google.com/uc?export=open&id='+id;pl.style.display='block';}else{b.disabled=true;b.textContent='ההשמעה בקול הרב תתווסף כסדר';pl.removeAttribute('src');pl.style.display='none';}}
 var HE=['','א','ב','ג','ד','ה','ו','ז','ח','ט','י','י״א','י״ב','י״ג','י״ד','ט״ו','ט״ז','י״ז','י״ח','י״ט','כ','כ״א','כ״ב','כ״ג','כ״ד','כ״ה','כ״ו','כ״ז','כ״ח','כ״ט','ל'];
 function he(n){return HE[n]||String(n);}
 function $(id){return document.getElementById(id);}
@@ -89,6 +95,7 @@ function show(){
  $('progress').textContent='משנה '+(flatIndex()+1)+' מתוך '+total+' בשישה סדרי המשנה';
  $('text').textContent=t.chapters[ci][mi];
  if(commentOpen)showComment();
+ updateAudio();
  $('selT').value=ti;fillChapters();$('selC').value=ci;
  $('prevM').disabled=(ti===0&&ci===0&&mi===0);
  $('nextM').disabled=(ti===DATA.tractates.length-1&&ci===t.chapters.length-1&&mi===t.chapters[ci].length-1);
@@ -153,6 +160,8 @@ fetch('assets/mishnah-all.json').then(function(r){return r.json();}).then(functi
  $('dayNext').onclick=function(){dayOffset++;showDaily();};
  $('dayToday').onclick=function(){dayOffset=0;showDaily();};
 }).catch(function(){$('place').textContent='הטקסט לא נטען, נסו שוב';});
+$('audioBtn').onclick=function(){var pl=$('audioPlayer');if(pl.paused){pl.play();this.textContent='עצירת ההשמעה';}else{pl.pause();this.textContent='השמעה בקול הרב';}};
+$('audioPlayer').onended=function(){$('audioBtn').textContent='השמעה בקול הרב';};
 $('commentBtn').onclick=function(){
  commentOpen=!commentOpen;$('comment').style.display=commentOpen?'block':'none';
  this.textContent=commentOpen?'הסתר הברטנורא ופורת יוסף':'הברטנורא ופורת יוסף';
