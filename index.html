@@ -58,7 +58,7 @@ window.addToHomeSteps=function(){
   }else{
     steps='<ol><li>ודאו שהאתר פתוח בדפדפן כרום. אם פתחתם מתוך וואטסאפ, לחצו על שלוש הנקודות למעלה ובחרו «פתיחה בדפדפן».</li><li>בכרום לחצו על שלוש הנקודות ⋮ למעלה בצד.</li><li>בחרו «התקנת האפליקציה» או «הוספה למסך הבית».</li><li>לחצו «התקנה» או «הוספה» לאישור.</li></ol>';
   }
-  steps+='<p style="font-size:20px;line-height:1.7">אז יופיע במסך הבית הסמל הכתום עם בית המקדש וכתוב עליו «תפילות ותורת אמת», ובלחיצה אחת תיפתח האפליקציה.</p>';
+  steps+='<p style="font-size:20px;line-height:1.7">אז יופיע במסך הבית הסמל הכתום עם הכותל המערבי וכתוב עליו «תפילות ותורת אמת», ובלחיצה אחת תיפתח האפליקציה.</p>';
   showStepsModal('הוסף למסך הבית',steps);
 };
 window.shareApp=function(){
@@ -76,7 +76,7 @@ window.shareApp=function(){
       navigator.clipboard.writeText(window.SHARE_MSG).then(function(){alert('ההזמנה והקישור הועתקו. אפשר להדביק ולשלוח.');});
     }
   }
-  if(navigator.share){
+  if(navigator.share&&(!navigator.canShare||navigator.canShare({title:data.title,text:window.SHARE_MSG}))){
     try{
       var pr=navigator.share({title:data.title,text:window.SHARE_MSG});
       if(pr&&pr.catch)pr.catch(function(err){if(!err||err.name!=='AbortError')fallback();});
@@ -86,7 +86,7 @@ window.shareApp=function(){
   fallback();
 };
 </script>
-<meta name="description" content="תפילה ותורה יומי מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א, ושיעורי הרב צבי יהודה הכהן קוק זצ״ל לפרשת השבוע: סידורי תפילה בארבעה נוסחים, חוק לישראל, שיחות הרב צבי יהודה מחולקות לשישה ימים, הזוהר הקדוש יומי, הלכה יומית מהרמב״ם, פתגם יומי, השיעור השבועי, תקצירי הדף היומי, לוח עברי וזמני היום.">
+<meta name="description" content="תפילות ותורת אמת מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א, ושיעורי הרב צבי יהודה הכהן קוק זצ״ל לפרשת השבוע: סידורי תפילה בארבעה נוסחים, חוק לישראל, שיחות הרב צבי יהודה מחולקות לשישה ימים, הזוהר הקדוש יומי, הלכה יומית מהרמב״ם, פתגם יומי, השיעור השבועי, תקצירי הדף היומי, לוח עברי וזמני היום.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -1410,7 +1410,7 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 
 <footer>
   © כל הזכויות שמורות לרב יוסף אלנקווה שליט״א<br>
-  תפילה ותורה יומי - מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א<br>
+  תפילות ותורת אמת - מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א<br>
   גרסה 1, כ׳ בטבת התשפ״ז
 </footer>
 </div>
@@ -1440,7 +1440,7 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 <div class="modal" id="shareModal">
   <div class="box">
     <h3>שיתוף האפליקציה לזיכוי הרבים</h3>
-    <p style="text-align:center;margin:0">תפילה ותורה יומי מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>
+    <p style="text-align:center;margin:0">תפילות ותורת אמת מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>
     <div class="share-options">
       <a class="share-wa" id="shareWhatsApp" href="https://wa.me/?text=%D7%AA%D7%A4%D7%99%D7%9C%D7%95%D7%AA%20%D7%95%D7%AA%D7%95%D7%A8%D7%AA%20%D7%90%D7%9E%D7%AA%2C%20%D7%9E%D7%91%D7%99%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%A9%20%D7%9B%D7%AA%D7%A8%20%D7%A9%D7%90%D7%95%D7%9C%2C%20%D7%A2%D7%9C%20%D7%A9%D7%9D%20%D7%A8%D7%91%D7%99%20%D7%A9%D7%90%D7%95%D7%9C%20%D7%A0%D7%97%D7%9E%D7%99%D7%90%D7%A9%20%D7%96%D7%99%D7%A2%D7%B4%D7%90%2C%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%AA%20%D7%94%D7%A8%D7%94%D7%B4%D7%92%20%D7%99%D7%95%D7%A1%D7%A3%20%D7%90%D7%9C%D7%A0%D7%A7%D7%95%D7%95%D7%94%20%D7%A9%D7%9C%D7%99%D7%98%D7%B4%D7%90.%0A%D7%A1%D7%99%D7%93%D7%95%D7%A8%D7%99%20%D7%AA%D7%A4%D7%99%D7%9C%D7%94%2C%20%D7%AA%D7%94%D7%99%D7%9C%D7%99%D7%9D%2C%20%D7%A4%D7%A8%D7%A9%D7%AA%20%D7%94%D7%A9%D7%91%D7%95%D7%A2%20%D7%A2%D7%9D%20%D7%94%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D%2C%20%D7%94%D7%91%D7%A8%D7%98%D7%A0%D7%95%D7%A8%D7%90%20%D7%95%D7%A4%D7%95%D7%A8%D7%AA%20%D7%99%D7%95%D7%A1%D7%A3%2C%20%D7%9E%D7%A9%D7%A0%D7%94%20%D7%99%D7%95%D7%9E%D7%99%D7%AA%20%D7%91%D7%A7%D7%95%D7%9C%20%D7%94%D7%A8%D7%91%2C%20%D7%AA%D7%A7%D7%A6%D7%99%D7%A8%D7%99%20%D7%94%D7%93%D7%A3%20%D7%94%D7%99%D7%95%D7%9E%D7%99%2C%20%D7%94%D7%96%D7%95%D7%94%D7%A8%20%D7%94%D7%A7%D7%93%D7%95%D7%A9%2C%20%D7%9E%D7%90%D7%92%D7%A8%D7%99%20%D7%A1%D7%A4%D7%A8%D7%99%20%D7%A7%D7%95%D7%93%D7%A9%20%D7%95%D7%A2%D7%95%D7%93.%0A%D7%9E%D7%A6%D7%95%D7%94%20%D7%9C%D7%94%D7%A4%D7%99%D7%A5%20%D7%9C%D7%A9%D7%99%D7%9E%D7%95%D7%A9%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%9C%D7%96%D7%99%D7%9B%D7%95%D7%99%20%D7%94%D7%A8%D7%91%D7%99%D7%9D.%0Ahttps%3A//harav11-design.github.io/tfilah-vetorah/" target="_blank" rel="noopener">שיתוף בוואטסאפ</a>
       <button type="button" class="share-copy" id="shareCopy">העתקת ההזמנה והקישור</button>
@@ -2392,7 +2392,7 @@ window.addEventListener('appinstalled',function(){
 /* about */
 function renderAbout(){
   $('aboutBox').innerHTML=
-   '<p style="margin:0 0 6px">תפילה ותורה יומי מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>'+
+   '<p style="margin:0 0 6px">תפילות ותורת אמת מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>'+
    '<p style="margin:0 0 6px">סידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, הזוהר הקדוש יומי ורמב״ם יומי.</p>'+
    '<p style="margin:0 0 6px">תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי, שיחות הרב צבי יהודה לפרשת השבוע ומחשבון יהודי.</p>'+
    '<p style="margin:0 0 6px">© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א.</p>'+
