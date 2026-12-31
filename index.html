@@ -389,6 +389,19 @@ section{margin-top:30px}
 details.azkara{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:var(--card)}
 details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(--navy)}
 @media (prefers-color-scheme: dark){details.azkara summary{color:var(--gold2)}}
+.teh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:12px 0}
+.teh-grid button{font-size:23px;font-weight:900;padding:12px 2px;min-height:56px;border-radius:14px;border:1.5px solid rgba(212,175,55,.65);background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;cursor:pointer}
+.teh-grid button.on{background:linear-gradient(180deg,#e8c65c,#c99a1e);color:#231a02}
+.teh-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:12px 0}
+.teh-days button{font-size:20px;font-weight:900;padding:10px 2px;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--navy);cursor:pointer}
+.teh-days button.on{background:linear-gradient(180deg,#e8c65c,#c99a1e);color:#231a02}
+@media (prefers-color-scheme: dark){.teh-days button{color:var(--gold2)}}
+.teh-text{font-size:30px;line-height:2;text-align:right}
+.teh-text .vn{font-size:.55em;color:var(--muted);font-weight:bold}
+.teh-head{font-size:28px;font-weight:900;color:var(--navy);margin:18px 0 6px}
+@media (prefers-color-scheme: dark){.teh-head{color:var(--gold2)}}
+.teh-tools{display:flex;gap:10px;align-items:center;margin:10px 0}
+.teh-tools button{font-size:22px;font-weight:900;padding:10px 22px;min-height:52px;border-radius:14px;border:1.5px solid rgba(212,175,55,.65);background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;cursor:pointer}
 </style>
 <style>
 /* mikdash section */
@@ -452,7 +465,7 @@ details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(-
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידור תפילה</a><a href="#limud">לימוד יומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#taamim">טעמים ובקשות</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="#taamim">טעמים ובקשות</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -615,6 +628,23 @@ details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(-
 </section>
 
 
+
+<section id="tehillim">
+  <h2>תהילים</h2>
+  <div class="card calc-card">
+    <h3>תהילים יומי</h3>
+    <p class="note" id="tehDailyInfo" style="font-size:19px"></p>
+    <div class="teh-days" id="tehDays"></div>
+    <div class="teh-tools"><button type="button" id="tehBigger">הגדלה +</button><button type="button" id="tehSmaller">הקטנה −</button></div>
+    <div id="tehDailyOut"><p class="note">טוען תהילים…</p></div>
+  </div>
+  <div class="card calc-card">
+    <h3>בחירת פרק</h3>
+    <p class="note" style="font-size:19px">לוחצים על פרק, למשל ס׳, והפרק נפתח באותיות גדולות.</p>
+    <div class="teh-grid" id="tehGrid"></div>
+    <div id="tehChapterOut"></div>
+  </div>
+</section>
 <section id="taamim">
   <h2>קריאת הפרשה בטעמים ושירת הבקשות</h2>
   <div class="card calc-card">
@@ -2593,6 +2623,75 @@ renderK('');
 $('mkSearch').addEventListener('input',function(){renderK(this.value);});
 })();
 /* mikdash-end */
+</script>
+
+<script>
+/* tehillim reading: daily by day of month + chapter table */
+(function(){
+var DAILY=[[1,9],[10,17],[18,22],[23,28],[29,34],[35,38],[39,43],[44,48],[49,54],[55,59],[60,65],[66,68],[69,71],[72,76],[77,78],[79,82],[83,87],[88,89],[90,96],[97,103],[104,105],[106,107],[108,112],[113,118],[119,119,1,96],[119,119,97,176],[120,134],[135,139],[140,144],[145,150]];
+var data=null,fontSize=30,curDay=null,curChapter=null;
+function load(){return data?Promise.resolve(data):fetch('assets/tehillim.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){data=d;return d;});}
+function chapterHtml(ch,fromV,toV){
+  var vs=data[ch-1],html='<div class="teh-head">תהילים פרק '+heNum(ch)+'</div><div class="teh-text" style="font-size:'+fontSize+'px">';
+  for(var i=(fromV||1)-1;i<Math.min(toV||vs.length,vs.length);i++){
+    html+='<span class="vn">'+heNum(i+1)+'</span> '+esc(vs[i])+' ';
+  }
+  return html+'</div>';
+}
+function rangeHtml(r){
+  if(r.length===4)return chapterHtml(r[0],r[2],r[3]);
+  var html='';
+  for(var ch=r[0];ch<=r[1];ch++)html+=chapterHtml(ch);
+  return html;
+}
+function rangeLabel(r){
+  if(r.length===4)return 'פרק '+heNum(r[0])+', פסוקים '+heNum(r[2])+' עד '+heNum(r[3]);
+  return r[0]===r[1]?('פרק '+heNum(r[0])):('פרקים '+heNum(r[0])+' עד '+heNum(r[1]));
+}
+function showDay(day,extra){
+  curDay=day;
+  document.querySelectorAll('#tehDays button').forEach(function(b){b.classList.toggle('on',+b.dataset.day===day);});
+  var out=document.getElementById('tehDailyOut');
+  out.innerHTML='<p class="note">טוען תהילים…</p>';
+  load().then(function(){
+    var html='<div class="teh-head">תהילים ליום '+heNum(day)+' בחודש, '+rangeLabel(DAILY[day-1])+'</div>'+rangeHtml(DAILY[day-1]);
+    if(extra)html+='<div class="teh-head">וגם פרקי יום ל׳, '+rangeLabel(DAILY[29])+'</div>'+rangeHtml(DAILY[29]);
+    out.innerHTML=html;
+  }).catch(function(){out.innerHTML='<p class="note">לא הצלחנו לטעון את התהילים. נסו שוב אחרי עדכון גרסה.</p>';});
+}
+function showChapter(ch){
+  curChapter=ch;
+  document.querySelectorAll('#tehGrid button').forEach(function(b){b.classList.toggle('on',+b.dataset.ch===ch);});
+  var out=document.getElementById('tehChapterOut');
+  out.innerHTML='<p class="note">טוען פרק '+heNum(ch)+'…</p>';
+  load().then(function(){out.innerHTML=chapterHtml(ch);})
+  .catch(function(){out.innerHTML='<p class="note">לא הצלחנו לטעון את הפרק. נסו שוב אחרי עדכון גרסה.</p>';});
+}
+var daysBox=document.getElementById('tehDays'),grid=document.getElementById('tehGrid');
+for(var d=1;d<=30;d++){
+  var b=document.createElement('button');b.type='button';b.textContent=heNum(d);b.dataset.day=d;
+  b.title='תהילים ליום '+heNum(d)+' בחודש';
+  (function(day){b.onclick=function(){showDay(day,false);};})(d);
+  daysBox.appendChild(b);
+}
+for(var c=1;c<=150;c++){
+  var g=document.createElement('button');g.type='button';g.textContent=heNum(c);g.dataset.ch=c;
+  g.title='תהילים פרק '+heNum(c);
+  (function(ch){g.onclick=function(){showChapter(ch);document.getElementById('tehChapterOut').scrollIntoView({behavior:'smooth',block:'start'});};})(c);
+  grid.appendChild(g);
+}
+function setFont(px){
+  fontSize=Math.max(20,Math.min(48,px));
+  document.querySelectorAll('.teh-text').forEach(function(el){el.style.fontSize=fontSize+'px';});
+}
+document.getElementById('tehBigger').onclick=function(){setFont(fontSize+3);};
+document.getElementById('tehSmaller').onclick=function(){setFont(fontSize-3);};
+var now=new Date(),h=jdToHebrew(gregToJD(now.getFullYear(),now.getMonth()+1,now.getDate()));
+var monthDays=hMonthDays(h.year,h.month);
+var extra=(h.day===29&&monthDays===29);
+document.getElementById('tehDailyInfo').textContent='היום '+heNum(h.day)+' ב'+hMonthName(h.year,h.month)+' '+heYear(h.year)+', תהילים ליום '+heNum(h.day)+' בחודש: '+rangeLabel(DAILY[h.day-1])+(extra?', ובחודש חסר אומרים היום גם את פרקי יום ל׳.':'.');
+showDay(h.day,extra);
+})();
 </script>
 </body>
 </html>
