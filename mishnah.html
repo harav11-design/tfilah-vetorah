@@ -18,6 +18,9 @@ main{max-width:820px;margin:0 auto;padding:16px}
 #text{font-size:32px;line-height:1.9;margin:18px 0;text-align:right}
 #bart{font-size:24px;line-height:1.85;margin:14px 0;text-align:right;background:#f3ecd9;border-radius:14px;padding:16px;display:none}
 #bart h2{font-size:26px;color:var(--purple);margin:0 0 8px}
+#porat{font-size:24px;line-height:1.85;margin:14px 0;text-align:right;background:#eef3ff;border:2px solid var(--blue);border-radius:14px;padding:16px;display:none}
+#porat h2{font-size:26px;color:var(--blue);margin:0 0 8px}
+.porat{color:#7a1f1f;font-weight:bold;background:#fff3cd;border-radius:6px;padding:0 4px}
 a.kehati{display:inline-block;font-size:21px;padding:12px 18px;border-radius:14px;border:2px solid var(--purple);background:var(--purple);color:#fff;text-decoration:none;font-weight:bold}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
 button,select{font-family:inherit;font-size:20px;padding:12px 18px;border-radius:14px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
@@ -41,9 +44,11 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:var(--purple)}
 <div id="text"></div>
 <div class="row">
 <button class="main" id="bartBtn">פירוש רבי עובדיה מברטנורא</button>
+<button class="main" id="poratBtn">פירוש פורת יוסף</button>
 <a class="kehati" href="https://play.google.com/store/apps/details?id=com.nocker.kehati" target="_blank" rel="noopener">פירוש קהתי באפליקציית קהתי הרשמית</a>
 </div>
 <div id="bart"><h2>פירוש רבי עובדיה מברטנורא</h2><div id="bartText">טוען פירוש…</div></div>
+<div id="porat"><h2>פירוש פורת יוסף</h2><p class="note">לשון הברטנורא כמות שהיא, והתוספות בסוגריים בצבע הן פורת יוסף. דוגמה למסכת ברכות פרק א׳.</p><div id="poratText">טוען פירוש…</div></div>
 <div class="row">
 <button class="main" id="nextM">המשנה הבאה</button>
 <button id="prevM">המשנה הקודמת</button>
@@ -76,7 +81,7 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:var(--purple)}
 </div>
 </main>
 <script>
-var DATA=null,BART=null,bartGroup=-1,bartOpen=false,ti=0,ci=0,mi=0,total=0;
+var DATA=null,BART=null,bartGroup=-1,bartOpen=false,PORAT=null,poratOpen=false,ti=0,ci=0,mi=0,total=0;
 var HE=['','א','ב','ג','ד','ה','ו','ז','ח','ט','י','י״א','י״ב','י״ג','י״ד','ט״ו','ט״ז','י״ז','י״ח','י״ט','כ','כ״א','כ״ב','כ״ג','כ״ד','כ״ה','כ״ו','כ״ז','כ״ח','כ״ט','ל'];
 function he(n){return HE[n]||String(n);}
 function $(id){return document.getElementById(id);}
@@ -90,6 +95,7 @@ function show(){
  $('progress').textContent='משנה '+(flatIndex()+1)+' מתוך '+total+' בשישה סדרי המשנה';
  $('text').textContent=t.chapters[ci][mi];
  if(bartOpen)loadBart();
+ if(poratOpen)showPorat();
  $('selT').value=ti;fillChapters();$('selC').value=ci;
  $('prevM').disabled=(ti===0&&ci===0&&mi===0);
  $('nextM').disabled=(ti===DATA.tractates.length-1&&ci===t.chapters.length-1&&mi===t.chapters[ci].length-1);
@@ -107,6 +113,14 @@ function showBart(){
  if(!BART){el.textContent='טוען פירוש…';return;}
  var off=ti<11?0:ti<23?11:ti<30?23:ti<40?30:ti<51?40:51;var bt=BART.tractates[ti-off],txt=bt&&bt.chapters[ci]&&bt.chapters[ci][mi];
  el.innerHTML=txt?txt:'אין פירוש ברטנורא למשנה זו במקור, כגון פרק קניין תורה באבות.';
+}
+function showPorat(){
+ var el=$('poratText');
+ if(ti!==0||ci!==0){el.textContent='פירוש פורת יוסף לדוגמה למסכת ברכות פרק א׳, ושאר הפרקים בהכנה.';return;}
+ if(!PORAT){el.textContent='טוען פירוש…';
+  fetch('assets/porat-yosef.json').then(function(r){return r.json();}).then(function(d){PORAT=d;showPorat();}).catch(function(){el.textContent='הפירוש לא נטען, נסו שוב';});return;}
+ var txt=PORAT.tractates[0].chapters[0][mi];
+ el.innerHTML=txt||'אין פירוש למשנה זו.';
 }
 function nextMishnah(){var t=DATA.tractates[ti];
  if(mi<t.chapters[ci].length-1)mi++;
@@ -161,6 +175,12 @@ $('bartBtn').onclick=function(){
  bartOpen=!bartOpen;$('bart').style.display=bartOpen?'block':'none';
  this.textContent=bartOpen?'הסתר פירוש ברטנורא':'פירוש רבי עובדיה מברטנורא';
  if(bartOpen)loadBart();
+ if(poratOpen)showPorat();
+};
+$('poratBtn').onclick=function(){
+ poratOpen=!poratOpen;$('porat').style.display=poratOpen?'block':'none';
+ this.textContent=poratOpen?'הסתר פירוש פורת יוסף':'פירוש פורת יוסף';
+ if(poratOpen)showPorat();
 };
 $('nextM').onclick=nextMishnah;$('prevM').onclick=prevMishnah;
 $('nextC').onclick=nextChapter;$('prevC').onclick=prevChapter;
@@ -169,8 +189,8 @@ $('selT').onchange=function(){ti=+this.value;ci=0;mi=0;show();};
 $('selC').onchange=function(){ci=+this.value;mi=0;show();};
 $('selM').onchange=function(){mi=+this.value;show();};
 var fs=32;
-$('fontUp').onclick=function(){fs=Math.min(56,fs+4);$('text').style.fontSize=fs+'px';$('bartText').style.fontSize=Math.max(18,fs-8)+'px';};
-$('fontDown').onclick=function(){fs=Math.max(20,fs-4);$('text').style.fontSize=fs+'px';$('bartText').style.fontSize=Math.max(18,fs-8)+'px';};
+$('fontUp').onclick=function(){fs=Math.min(56,fs+4);$('text').style.fontSize=fs+'px';$('bartText').style.fontSize=Math.max(18,fs-8)+'px';$('poratText').style.fontSize=Math.max(18,fs-8)+'px';};
+$('fontDown').onclick=function(){fs=Math.max(20,fs-4);$('text').style.fontSize=fs+'px';$('bartText').style.fontSize=Math.max(18,fs-8)+'px';$('poratText').style.fontSize=Math.max(18,fs-8)+'px';};
 </script>
 </body>
 </html>
