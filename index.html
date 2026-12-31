@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0d2240">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="תפילה ותורה">
@@ -164,7 +164,7 @@ body{background:linear-gradient(180deg,#e9e2cf 0,var(--bg) 340px)}
 header.top{
   background:
     linear-gradient(180deg,rgba(7,20,43,.88) 0%,rgba(10,30,61,.82) 55%,rgba(7,20,43,.92) 100%),
-    url(assets/kotel.svg) center 38%/cover no-repeat;
+    url(assets/kotel.jpg) center 38%/cover no-repeat;
   padding:30px 18px 24px;border-bottom:5px solid var(--gold2);
   box-shadow:0 10px 34px rgba(7,20,43,.35)}
 header.top::after{inset:10px;border:2px solid rgba(212,175,55,.75);border-radius:6px;
@@ -267,7 +267,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 @media(hover:hover){.bigbtn:hover{filter:brightness(1.07)}nav.chips a:hover{filter:brightness(1.15)}}
 header.top{background:
   linear-gradient(180deg,rgba(5,16,36,.90) 0%,rgba(10,30,61,.80) 52%,rgba(20,14,54,.90) 100%),
-  url(assets/kotel.svg) center 34%/cover no-repeat;
+  url(assets/kotel.jpg) center 34%/cover no-repeat;
   padding:28px 18px 26px;border-radius:0 0 28px 28px}
 header.top h1{background:linear-gradient(180deg,#fff3c4,#f3d97b 55%,#c99a1e);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -379,20 +379,41 @@ section{margin-top:30px}
   .weekdays button{font-size:14.5px;min-height:50px}
   .sichot-body{padding:14px 14px 16px}
 }
-.updatebar{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,#0d2240,#132c52);padding:10px 14px;display:flex;align-items:center;gap:12px;justify-content:center;border-bottom:3px solid var(--gold2);box-shadow:0 4px 16px rgba(7,20,43,.35)}
-.updatebar button{background:linear-gradient(180deg,#e8c65c,#c99a1e);color:#231a02;border:2px solid #fff3cf;border-radius:14px;font-size:23px;font-weight:900;padding:12px 30px;min-height:56px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.updatebar span{color:#f3d97b;font-size:17px;font-weight:bold}
-.azkara-letter{font-size:24px;font-weight:900;color:var(--navy);margin:16px 0 6px}
-@media (prefers-color-scheme: dark){.azkara-letter{color:var(--gold2)}}
-.azkara-verse{font-size:21px;line-height:1.85;margin:4px 0}
-.azkara-src{font-size:16px;color:var(--muted)}
-details.azkara{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:var(--card)}
-details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(--navy)}
-@media (prefers-color-scheme: dark){details.azkara summary{color:var(--gold2)}}
+</style>
+<style>
+/* mikdash section */
+#mikdash .mk-mapwrap{background:linear-gradient(180deg,#fdf6dd,#f7ead0);border:2px solid var(--gold2);border-radius:16px;padding:10px;overflow:hidden}
+@media (prefers-color-scheme: dark){#mikdash .mk-mapwrap{background:linear-gradient(180deg,#1a2440,#131e33)}}
+#mikdash svg.mk-map{width:100%;height:auto;display:block}
+#mikdash .mk-place{cursor:pointer}
+#mikdash .mk-place:hover rect,#mikdash .mk-place:hover circle{stroke:#b8860b;stroke-width:3}
+#mikdash .mk-place.sel rect,#mikdash .mk-place.sel circle{stroke:#c0392b;stroke-width:3.5}
+#mikdash .mk-lbl{font-family:inherit;font-weight:700;fill:#3a2c10;text-anchor:middle;pointer-events:none}
+@media (prefers-color-scheme: dark){#mikdash .mk-lbl{fill:#f3e5bb}}
+#mikdash .mk-info{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:20px;min-height:84px}
+#mikdash .mk-info b{color:var(--navy);font-size:23px}
+@media (prefers-color-scheme: dark){#mikdash .mk-info b{color:var(--gold2)}}
+#mikdash .mk-stage{position:relative;border:2px solid var(--gold2);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#bfe0f5 0%,#f7ead0 62%,#e8d5a8 100%);height:340px}
+#mikdash .mk-scene{position:absolute;inset:0;transition:transform 2.6s ease-in-out;transform-origin:50% 55%}
+#mikdash .mk-caption{position:absolute;right:0;left:0;bottom:0;background:rgba(13,34,64,.88);color:#fff;text-align:center;font-size:24px;font-weight:800;padding:10px 8px}
+#mikdash .mk-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#mikdash .mk-btn{flex:1 1 200px;background:var(--btn);color:var(--btnink);border:0;border-radius:14px;font-size:21px;font-weight:800;padding:14px 10px;min-height:56px}
+#mikdash .mk-btn.alt{background:var(--bluebg);color:var(--ink);border:1.5px solid var(--line)}
+#mikdash .mk-compass{display:flex;flex-direction:column;align-items:center;gap:8px}
+#mikdash .mk-dial{width:min(300px,80vw);height:auto}
+#mikdash .mk-bearing{font-size:23px;font-weight:800;text-align:center}
+#mikdash select.mk-city{font-size:20px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+#mikdash .mk-tablewrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px}
+#mikdash table.mk-table{border-collapse:collapse;width:100%;min-width:640px;font-size:18px;background:var(--card)}
+#mikdash table.mk-table th{background:var(--navy);color:#fff;padding:10px;text-align:right;font-size:19px}
+#mikdash table.mk-table td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;text-align:right}
+#mikdash table.mk-table tr:nth-child(even) td{background:var(--bluebg)}
+#mikdash input.mk-search{width:100%;font-size:20px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px;font-family:inherit}
+#mikdash h3.mk-h{font-size:24px;margin:22px 0 10px;color:var(--navy)}
+@media (prefers-color-scheme: dark){#mikdash h3.mk-h{color:var(--gold2)}}
 </style>
 </head>
 <body>
-<div class="updatebar"><button type="button" class="update-version">עדכון גרסה</button><span>גרסה 1, כ׳ בטבת התשפ״ז</span></div>
 <header class="top">
   <p class="rights">© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א</p>
   <svg class="prayer-icon" viewBox="0 0 100 100" role="img" aria-label="סמל תפילה - כתר מעל סידור פתוח">
@@ -412,7 +433,7 @@ details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(-
   <p class="memorial"><svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1 C10.5 5 12 7.5 12 10.5 A4 4 0 1 1 4 10.5 C4 7.5 5.5 5 8 1Z" fill="#f3d97b"/><rect x="6.8" y="15" width="2.4" height="6" rx="1" fill="#d4af37"/></svg><span>נר לנשמת הורינו רבי חיים וסוזאן אנקאווא, רבי יצחק ושולמית לוזון, מנוחתם עדן</span></p>
   <div class="royal-actions">
     <button type="button" class="royal-btn share" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>שיתוף האפליקציה<small>שליחת הקישור לזיכוי הרבים</small></button>
-    <button type="button" class="royal-btn update-version" id="updateBtn">עדכון גרסה<small>גרסה 1, כ׳ בטבת התשפ״ז</small></button>
+    <button type="button" class="royal-btn" id="updateBtn">עדכון גרסה<small>גרסה 1, כ׳ בטבת התשפ״ז</small></button>
     <button type="button" class="royal-btn download" id="installBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>הורדת האפליקציה<small>הוספה למסך הבית</small></button>
   </div>
 </header>
@@ -420,7 +441,7 @@ details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(-
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידור תפילה</a><a href="#limud">לימוד יומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#taamim">טעמים ובקשות</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#taamim">טעמים ובקשות</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -671,39 +692,15 @@ details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(-
   <div class="card calc-card">
     <h3>פדיון הבן</h3>
     <div class="calc-row"><label for="pidGreg">תאריך לידה לועזי</label><input type="date" id="pidGreg"><button class="bigbtn" id="pidBtn" style="flex:1">חישוב יום הפדיון</button></div>
-    <div class="calc-row"><label>או תאריך לידה עברי</label>
-      <input type="number" id="pidHDay" min="1" max="30" aria-label="יום לידה עברי">
-      <select id="pidHMonth" aria-label="חודש לידה עברי"></select>
-      <input type="number" id="pidHYear" aria-label="שנת לידה עברית">
-      <button class="bigbtn alt" id="pidHebBtn" style="flex:1">חישוב</button></div>
     <div class="calc-out" id="pidOut"></div>
     <p class="note">הפדיון ביום השלושים ואחד ללידה, כשהלידה היא היום הראשון. חל יום הפדיון בשבת או ביום טוב, הפדיון נדחה ליום שלאחריו.</p>
   </div>
 
   <div class="card calc-card">
-    <h3>שלושים ויארצייט, יום השנה</h3>
+    <h3>שלושים ויארצייט</h3>
     <div class="calc-row"><label for="shlGreg">תאריך פטירה לועזי</label><input type="date" id="shlGreg"><button class="bigbtn" id="shlBtn" style="flex:1">חישוב</button></div>
-    <div class="calc-row"><label>או תאריך פטירה עברי</label>
-      <input type="number" id="shlHDay" min="1" max="30" aria-label="יום פטירה עברי">
-      <select id="shlHMonth" aria-label="חודש פטירה עברי"></select>
-      <input type="number" id="shlHYear" aria-label="שנת פטירה עברית">
-      <button class="bigbtn alt" id="shlHebBtn" style="flex:1">חישוב</button></div>
     <div class="calc-out" id="shlOut"></div>
-    <p class="note">השלושים ביום השלושים מהפטירה, כשהפטירה היא היום הראשון. היארצייט, יום השנה, באותו תאריך עברי בכל שנה. נפטר באדר א׳, היארצייט באדר א׳ גם בשנה מעוברת. נפטר באדר בשנה פשוטה, בשנה מעוברת היארצייט באדר שני. נפטר בל׳ חשון או בל׳ כסלו ובשנה זו החודש חסר, היארצייט בראש חודש שלאחריו.</p>
-  </div>
-
-  <div class="card calc-card" id="azkara">
-    <h3>לימוד משנה לפי אותיות נשמה ואותיות השם</h3>
-    <div class="calc-row"><label for="mishnahName">שם הנפטר</label><input type="text" id="mishnahName" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="mishnahBtn" style="flex:1">הצגת משניות</button></div>
-    <div class="calc-out" id="mishnahOut"></div>
-    <p class="note">משניות המתחילות באותיות שם הנפטר ובאותיות נ־ש־מ־ה, מנהג ללמוד לעילוי נשמת הנפטר, שהרי משנה אותיות נשמה. הטקסט ממקור המשנה בספריא.</p>
-  </div>
-
-  <div class="card calc-card">
-    <h3>תהילים קי״ט לפי אותיות לאזכרה</h3>
-    <div class="calc-row"><label for="tehillimName">שם הנפטר</label><input type="text" id="tehillimName" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="tehillimBtn" style="flex:1">הצגת הפסוקים</button></div>
-    <div class="calc-out" id="tehillimOut"></div>
-    <p class="note">פסוקי תהילים קי״ט של אותיות שם הנפטר ואותיות נ־ש־מ־ה, מנוקדים מנוסח ברויאר, כמנהג לקרוא לאזכרה ולעילוי נשמה.</p>
+    <p class="note">השלושים ביום השלושים מהפטירה, כשהפטירה היא היום הראשון. היארצייט באותו תאריך עברי בכל שנה.</p>
   </div>
 
   <div class="card calc-card">
@@ -797,6 +794,138 @@ details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(-
     </div>
   </div>
 </section>
+
+<!-- mikdash-start -->
+<section id="mikdash">
+  <h2>בית המקדש</h2>
+  <div class="card">
+    <p style="font-size:21px;margin-top:0">מפת בית המקדש השלישי שייבנה במהרה בימינו, כדגם בית המקדש היהודי. לוחצים על מקום במפה ורואים הסבר קצר.</p>
+    <div class="mk-mapwrap">
+    <svg class="mk-map" id="mkMap" viewBox="0 0 840 540" role="img" aria-label="מפת בית המקדש">
+      <rect x="15" y="15" width="810" height="510" rx="14" fill="#f3e2b3" stroke="#b8860b" stroke-width="3"/>
+      <text class="mk-lbl" x="420" y="42" font-size="24">הר הבית</text>
+      <rect x="50" y="55" width="740" height="435" fill="none" stroke="#8a6d2f" stroke-width="2.5" stroke-dasharray="10 7"/>
+      <text class="mk-lbl" x="700" y="78" font-size="17">סורג</text>
+      <rect x="78" y="82" width="684" height="381" fill="#fbf0cd" stroke="#c9a44a" stroke-width="2"/>
+      <text class="mk-lbl" x="700" y="105" font-size="17">חיל</text>
+      <!-- Ezrat Nashim -->
+      <g class="mk-place" data-place="nashim"><rect x="565" y="115" width="175" height="315" fill="#f6d9e8" stroke="#a05a7a" stroke-width="2.5"/>
+      <text class="mk-lbl" x="652" y="285" font-size="23">עזרת נשים</text></g>
+      <g class="mk-place" data-place="lishkot"><rect x="575" y="125" width="52" height="42" fill="#e8dcc0" stroke="#8a6d2f" stroke-width="2"/>
+      <rect x="575" y="378" width="52" height="42" fill="#e8dcc0" stroke="#8a6d2f" stroke-width="2"/>
+      <rect x="678" y="125" width="52" height="42" fill="#e8dcc0" stroke="#8a6d2f" stroke-width="2"/>
+      <rect x="678" y="378" width="52" height="42" fill="#e8dcc0" stroke="#8a6d2f" stroke-width="2"/>
+      <text class="mk-lbl" x="652" y="150" font-size="16">לשכות</text></g>
+      <!-- gates east -->
+      <g class="mk-place" data-place="shaar"><rect x="740" y="245" width="30" height="55" fill="#d4af37" stroke="#8a6d2f" stroke-width="2.5"/>
+      <text class="mk-lbl" x="652" y="335" font-size="17">שער המזרח</text>
+      <rect x="400" y="55" width="55" height="27" fill="#d4af37" stroke="#8a6d2f" stroke-width="2"/>
+      <text class="mk-lbl" x="427" y="105" font-size="16">שערי צפון</text>
+      <rect x="400" y="463" width="55" height="27" fill="#d4af37" stroke="#8a6d2f" stroke-width="2"/>
+      <text class="mk-lbl" x="427" y="455" font-size="16">שערי דרום</text></g>
+      <!-- Nicanor -->
+      <g class="mk-place" data-place="nicanor"><rect x="532" y="235" width="33" height="75" fill="#b87333" stroke="#7a4a1f" stroke-width="2.5"/>
+      <text class="mk-lbl" x="548" y="225" font-size="16">שער נקנור</text></g>
+      <!-- Ezrat Yisrael -->
+      <g class="mk-place" data-place="yisrael"><rect x="462" y="150" width="70" height="245" fill="#d9e8f6" stroke="#4a6a9a" stroke-width="2.5"/>
+      <text class="mk-lbl" x="497" y="265" font-size="18">עזרת</text>
+      <text class="mk-lbl" x="497" y="292" font-size="18">ישראל</text></g>
+      <!-- Ezrat Kohanim -->
+      <g class="mk-place" data-place="kohanim"><rect x="300" y="130" width="162" height="285" fill="#e2f0d9" stroke="#5a7a3a" stroke-width="2.5"/>
+      <text class="mk-lbl" x="381" y="160" font-size="20">עזרת כהנים</text></g>
+      <!-- Mizbeach + keves -->
+      <g class="mk-place" data-place="keves"><polygon points="398,300 438,300 452,372 384,372" fill="#cbb98a" stroke="#8a6d2f" stroke-width="2"/>
+      <text class="mk-lbl" x="418" y="392" font-size="17">כבש</text></g>
+      <g class="mk-place" data-place="mizbeach"><rect x="378" y="222" width="72" height="72" fill="#e8e0cc" stroke="#6a5a30" stroke-width="3"/>
+      <rect x="396" y="240" width="36" height="36" fill="#d97b3f" stroke="#8a4a1f" stroke-width="2"/>
+      <text class="mk-lbl" x="414" y="212" font-size="19">מזבח</text></g>
+      <g class="mk-place" data-place="kiyor"><circle cx="338" cy="330" r="17" fill="#bcd6f0" stroke="#4a6a9a" stroke-width="2.5"/>
+      <text class="mk-lbl" x="338" y="365" font-size="16">כיור</text></g>
+      <!-- Ulam -->
+      <g class="mk-place" data-place="ulam"><rect x="252" y="165" width="48" height="215" fill="#f0dfae" stroke="#b8860b" stroke-width="2.5"/>
+      <text class="mk-lbl" x="276" y="265" font-size="19">אולם</text></g>
+      <!-- Heichal -->
+      <g class="mk-place" data-place="heichal"><rect x="150" y="180" width="102" height="185" fill="#f7e7bd" stroke="#b8860b" stroke-width="3"/>
+      <text class="mk-lbl" x="201" y="205" font-size="20">היכל</text></g>
+      <g class="mk-place" data-place="shulchan"><rect x="196" y="222" width="34" height="20" fill="#d4af37" stroke="#8a6d2f" stroke-width="2"/>
+      <text class="mk-lbl" x="213" y="262" font-size="15">שולחן</text></g>
+      <g class="mk-place" data-place="ketoret"><rect x="188" y="262" width="20" height="20" fill="#c98a2d" stroke="#8a5a10" stroke-width="2"/>
+      <text class="mk-lbl" x="198" y="300" font-size="14">מזבח הקטורת</text></g>
+      <g class="mk-place" data-place="menorah"><circle cx="213" cy="322" r="13" fill="#f3d97b" stroke="#b8860b" stroke-width="2.5"/>
+      <text class="mk-lbl" x="213" y="352" font-size="15">מנורה</text></g>
+      <!-- Kodesh Kodashim -->
+      <g class="mk-place" data-place="kodashim"><rect x="92" y="180" width="58" height="185" fill="#e8c96a" stroke="#8a6d2f" stroke-width="3.5"/>
+      <text class="mk-lbl" x="121" y="258" font-size="16">קודש</text>
+      <text class="mk-lbl" x="121" y="280" font-size="16">הקדשים</text></g>
+      <text class="mk-lbl" x="800" y="520" font-size="16">מזרח</text>
+      <text class="mk-lbl" x="42" y="520" font-size="16">מערב</text>
+      <text class="mk-lbl" x="420" y="520" font-size="16">דרום</text>
+    </svg>
+    </div>
+    <div class="mk-info" id="mkInfo"><b>בית המקדש</b><br>לוחצים על מקום במפה לקבלת הסבר. המקורות: מסכת מידות, רמב״ם הלכות בית הבחירה.</div>
+
+    <h3 class="mk-h">כניסה לבית המקדש</h3>
+    <div class="mk-stage" aria-label="אנימציית כניסה לבית המקדש">
+      <div class="mk-scene" id="mkScene">
+      <svg viewBox="0 0 840 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect x="0" y="250" width="840" height="90" fill="#e8d5a8"/>
+        <rect x="90" y="150" width="660" height="105" fill="#f3e2b3" stroke="#b8860b" stroke-width="3"/>
+        <rect x="250" y="80" width="340" height="175" fill="#fbf0cd" stroke="#b8860b" stroke-width="3"/>
+        <polygon points="230,82 420,28 610,82" fill="#d4af37" stroke="#8a6d2f" stroke-width="3"/>
+        <rect x="330" y="60" width="180" height="195" fill="#f7e7bd" stroke="#b8860b" stroke-width="3"/>
+        <rect x="385" y="120" width="70" height="135" fill="#7a4a1f"/>
+        <rect x="398" y="132" width="44" height="123" fill="#f3d97b"/>
+        <g stroke="#b8860b" stroke-width="7" fill="none"><path d="M300 255 V120"/><path d="M540 255 V120"/></g>
+        <g fill="#d4af37"><circle cx="300" cy="108" r="14"/><circle cx="540" cy="108" r="14"/></g>
+        <g stroke="#c98a2d" stroke-width="5" fill="none"><path d="M420 240 V185"/><path d="M420 205 C395 205 388 190 388 172"/><path d="M420 205 C445 205 452 190 452 172"/><path d="M420 195 C405 195 402 182 402 168"/><path d="M420 195 C435 195 438 182 438 168"/></g>
+        <g fill="#f39c2d"><circle cx="388" cy="166" r="6"/><circle cx="402" cy="162" r="6"/><circle cx="420" cy="158" r="6"/><circle cx="438" cy="162" r="6"/><circle cx="452" cy="166" r="6"/></g>
+        <rect x="150" y="205" width="90" height="50" fill="#e8e0cc" stroke="#6a5a30" stroke-width="3"/>
+        <rect x="178" y="188" width="34" height="20" fill="#d97b3f"/>
+        <polygon points="600,255 660,255 640,205 618,205" fill="#cbb98a" stroke="#8a6d2f" stroke-width="2"/>
+      </svg>
+      </div>
+      <div class="mk-caption" id="mkCaption">שער המזרח</div>
+    </div>
+    <div class="mk-row">
+      <button type="button" class="mk-btn" id="mkPlay">הפעל כניסה לבית המקדש</button>
+      <button type="button" class="mk-btn alt" id="mkRestart">מהתחלה</button>
+    </div>
+
+    <h3 class="mk-h">מצפן כיוון תפילה לירושלים</h3>
+    <div class="mk-compass">
+      <svg class="mk-dial" viewBox="0 0 300 300" role="img" aria-label="מצפן כיוון תפילה">
+        <circle cx="150" cy="150" r="140" fill="#fdf6dd" stroke="#b8860b" stroke-width="4"/>
+        <g font-size="24" font-weight="800" fill="#3a2c10" text-anchor="middle">
+          <text x="150" y="42">צפון</text><text x="150" y="272">דרום</text>
+          <text x="258" y="158">מזרח</text><text x="44" y="158">מערב</text>
+        </g>
+        <g id="mkNeedle" style="transition:transform 1s ease;transform-origin:150px 150px">
+          <polygon points="150,38 166,150 150,132 134,150" fill="#c0392b"/>
+          <polygon points="150,262 166,150 150,168 134,150" fill="#8a93a6"/>
+        </g>
+        <circle cx="150" cy="150" r="13" fill="#d4af37" stroke="#8a6d2f" stroke-width="3"/>
+      </svg>
+      <div class="mk-bearing" id="mkBearing">בוחרים עיר או לוחצים על המיקום שלי</div>
+      <select class="mk-city" id="mkCity" aria-label="בחירת עיר לכיוון תפילה"></select>
+      <div class="mk-row" style="width:100%">
+        <button type="button" class="mk-btn" id="mkGeo">המיקום שלי</button>
+        <button type="button" class="mk-btn alt" id="mkOrient">מצפן הטלפון</button>
+      </div>
+      <p class="note">החץ האדום מראה את כיוון ירושלים ובית המקדש ממקומך. במצפן הטלפון החץ מסתובב עם הטלפון.</p>
+    </div>
+
+    <h3 class="mk-h">חיובי קרבנות כשיבנה המקדש, לפי א׳ ב׳</h3>
+    <input class="mk-search" id="mkSearch" type="search" placeholder="חיפוש קרבן…" aria-label="חיפוש קרבן">
+    <div class="mk-tablewrap">
+    <table class="mk-table" id="mkTable">
+      <thead><tr><th>הקרבן</th><th>על מה בא</th><th>מי מביא</th><th>מתי</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <p class="note">מקורות: תורת כהנים ויקרא, במדבר כ״ח–כ״ט, רמב״ם הלכות מעשה הקרבנות והלכות תמידין ומוספין. שיבנה המקדש במהרה בימינו אמן.</p>
+  </div>
+</section>
+<!-- mikdash-end -->
 
 <section id="spread">
   <h2>הפצה לזיכוי הרבים</h2>
@@ -921,7 +1050,7 @@ function jdToHebrew(jd){
   return {year:year,month:month,day:day};
 }
 function gregToJD(y,m,d){ return Math.floor(Date.UTC(y,m-1,d)/86400000)+2440588; }
-var HMONTHS={1:'ניסן',2:'אייר',3:'סיון',4:'תמוז',5:'אב',6:'אלול',7:'תשרי',8:'חשון',9:'כסלו',10:'טבת',11:'שבט'};
+var HMONTHS={1:'ניסן',2:'אייר',3:'סיוון',4:'תמוז',5:'אב',6:'אלול',7:'תשרי',8:'חשוון',9:'כסלו',10:'טבת',11:'שבט'};
 function hMonthName(year,month){
   if(month===12) return hLeap(year)?'אדר א׳':'אדר';
   if(month===13) return 'אדר ב׳';
@@ -1454,7 +1583,7 @@ function renderHalacha(){
     cur=Math.max(0,Math.min(HALACHA_VIDEOS.length-1,i));
     var v=HALACHA_VIDEOS[cur];
     player.style.padding='0';
-    player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.svg" src="'+v.src+'"></video>';
+    player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.jpg" src="'+v.src+'"></video>';
     nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · '+fmtDur(v.sec);
     arch.querySelectorAll('button[data-n]').forEach(function(b){b.classList.toggle('on',+b.dataset.n===v.n);});
     var prev=$('halPrev'),next=$('halNext');
@@ -1882,7 +2011,7 @@ function jdToGreg(jd){var d=new Date((jd-2440588)*86400000);return {y:d.getUTCFu
 function fmtGreg(jd){var g=jdToGreg(jd);return 'יום '+WD[jdDow(jd)]+', '+g.d+' ב'+GM[g.m-1]+' '+g.y;}
 function heYearFull(y){var th=Math.floor(y/1000),rest=y%1000;return (th?heNum(th).replace('׳','׳'):'')+heNum(rest);}
 function fmtHeb(h){return heNum(h.day)+' ב'+hMonthName(h.year,h.month)+' '+heYearFull(h.year)+' לבריאת העולם';}
-function fmtBoth(jd){return '<b>תאריך עברי: '+fmtHeb(jdToHebrew(jd))+'</b><br>תאריך לועזי: '+fmtGreg(jd);}
+function fmtBoth(jd){return '<b>'+fmtHeb(jdToHebrew(jd))+'</b><br>'+fmtGreg(jd);}
 function parseGreg(id){var v=$(id).value;if(!v)return null;var p=v.split('-');return gregToJD(+p[0],+p[1],+p[2]);}
 var MONTH_OPTS=[[7,'תשרי'],[8,'חשון'],[9,'כסלו'],[10,'טבת'],[11,'שבט'],[12,'אדר / אדר א׳'],[13,'אדר ב׳'],[1,'ניסן'],[2,'אייר'],[3,'סיון'],[4,'תמוז'],[5,'אב'],[6,'אלול']];
 function fillMonths(id){$(id).innerHTML=MONTH_OPTS.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('');}
@@ -1897,14 +2026,14 @@ function readHeb(dId,mId,yId){
 function anniversary(b,targetYear){
   var month=b.month,day=b.day,note='';
   if(b.month===12){ /* born Adar I (leap) or Adar (plain): distinguish by birth year */
-    if(hLeap(b.year)){ month=12; if(hLeap(targetYear))note='התאריך באדר א׳, ולכן היום באדר א׳ גם בשנה מעוברת.'; }
-    else { month=hLeap(targetYear)?13:12; if(hLeap(targetYear))note='התאריך באדר בשנה פשוטה, ולכן בשנה מעוברת היום באדר שני.'; }
+    if(hLeap(b.year)){ month=12; if(hLeap(targetYear))note='נולד באדר א׳, ולכן היום באדר א׳ גם בשנה מעוברת.'; }
+    else { month=hLeap(targetYear)?13:12; if(hLeap(targetYear))note='נולד באדר בשנה פשוטה, ולכן בשנה מעוברת היום באדר שני.'; }
   }
-  if(b.month===13){ month=hLeap(targetYear)?13:12; if(!hLeap(targetYear))note='התאריך באדר ב׳, ובשנה פשוטה היום באדר.'; }
+  if(b.month===13){ month=hLeap(targetYear)?13:12; if(!hLeap(targetYear))note='נולד באדר ב׳, ובשנה פשוטה היום באדר.'; }
   if(day===30&&day>hMonthDays(targetYear,month)){
     var nm=month===13?1:(month===6?7:month+1);
     var ny=(month===6)?targetYear+1:targetYear;
-    note='התאריך בל׳ '+hMonthName(b.year,b.month)+', ובשנה זו החודש חסר, ולכן היום בראש חודש שלאחריו, א׳ '+hMonthName(ny,nm)+'.';
+    note='נולד בל׳ '+hMonthName(b.year,b.month)+', ובשנה זו החודש חסר, ולכן היום בראש חודש שלאחריו.';
     return {h:{year:ny,month:nm,day:1},note:note};
   }
   return {h:{year:targetYear,month:month,day:day},note:note};
@@ -1971,15 +2100,13 @@ function roshChodesh(y,m){
   return 'יום '+WD[jdDow(first)];
 }
 /* init defaults */
-['calcHMonth','bmHMonth','pidHMonth','shlHMonth'].forEach(fillMonths);
+['calcHMonth','bmHMonth'].forEach(fillMonths);
 var todayJD=gregToJD(todayIL.getFullYear(),todayIL.getMonth()+1,todayIL.getDate());
 var th=jdToHebrew(todayJD);
 function setGreg(id,jd){var g=jdToGreg(jd);$(id).value=g.y+'-'+String(g.m).padStart(2,'0')+'-'+String(g.d).padStart(2,'0');}
 ['calcGreg','bmGreg','pidGreg','shlGreg','ageGreg'].forEach(function(id){setGreg(id,todayJD);});
 $('calcHDay').value=th.day;$('calcHMonth').value=th.month;$('calcHYear').value=th.year;
 $('bmHDay').value=th.day;$('bmHMonth').value=th.month;$('bmHYear').value=th.year-13;
-$('pidHDay').value=th.day;$('pidHMonth').value=th.month;$('pidHYear').value=th.year;
-$('shlHDay').value=th.day;$('shlHMonth').value=th.month;$('shlHYear').value=th.year;
 $('yearInput').value=th.year;$('atbashYear').value=th.year;
 /* convert */
 function convertGreg(){var jd=parseGreg('calcGreg');if(jd==null)return;$('calcConvertOut').innerHTML=fmtBoth(jd);}
@@ -2006,86 +2133,23 @@ $('bmHebBtn').onclick=function(){var h=readHeb('bmHDay','bmHMonth','bmHYear');
   if(!h||h.error){$('bmOut').textContent=h?h.error:'יש למלא תאריך לידה עברי.';return;}barMitzvah(h);};
 /* pidyon */
 function isYomTov(h){return (h.month===1&&(h.day===15||h.day===21))||(h.month===3&&h.day===6)||(h.month===7&&(h.day===1||h.day===2||h.day===10||h.day===15||h.day===22));}
-function pidyon(jd){
+$('pidBtn').onclick=function(){var jd=parseGreg('pidGreg');if(jd==null)return;
   var pid=jd+30,orig=pid;
   while(jdDow(pid)===6||isYomTov(jdToHebrew(pid)))pid++;
-  var html='תאריך הלידה:<br>'+fmtBoth(jd)+'<br><br>יום השלושים ואחד:<br>'+fmtBoth(orig);
-  if(pid!==orig)html+='<br><br>חל בשבת או ביום טוב, ולכן הפדיון נדחה ל:<br>'+fmtBoth(pid);
-  else html+='<br><br>זהו יום הפדיון.';
-  $('pidOut').innerHTML=html;
-}
-$('pidBtn').onclick=function(){var jd=parseGreg('pidGreg');if(jd!=null)pidyon(jd);};
-$('pidHebBtn').onclick=function(){var h=readHeb('pidHDay','pidHMonth','pidHYear');
-  if(!h||h.error){$('pidOut').textContent=h?h.error:'יש למלא תאריך לידה עברי.';return;}
-  pidyon(hebrewToJD(h.year,h.month,h.day));};
+  var html='תאריך הלידה: '+fmtBoth(jd)+'<br>יום השלושים ואחד: '+fmtBoth(orig);
+  if(pid!==orig)html+='<br>חל בשבת או ביום טוב, ולכן הפדיון נדחה ל<b>'+fmtHeb(jdToHebrew(pid))+'</b>, '+fmtGreg(pid)+'.';
+  else html+='<br>זהו יום הפדיון.';
+  $('pidOut').innerHTML=html;};
 /* shloshim + yahrzeit */
-function shloshim(death){
-  var jd=hebrewToJD(death.year,death.month,death.day),shl=jd+29;
-  var html='תאריך הפטירה:<br>'+fmtBoth(jd)+'<br><br>השלושים, יום השלושים מהפטירה:<br>'+fmtBoth(shl);
-  var shown=0;
-  for(var y=death.year+1;y<=th.year+3&&shown<2;y++){
+$('shlBtn').onclick=function(){var jd=parseGreg('shlGreg');if(jd==null)return;
+  var death=jdToHebrew(jd),shl=jd+29;
+  var html='תאריך הפטירה: '+fmtBoth(jd)+'<br>השלושים: '+fmtBoth(shl);
+  var nowY=th.year;
+  for(var y=death.year+1;y<=nowY+1;y++){
     var ann=anniversary(death,y),ajd=hebrewToJD(ann.h.year,ann.h.month,ann.h.day);
-    if(ajd>=todayJD){
-      var years=y-death.year;
-      html+='<br><br>'+(shown===0?'היארצייט הקרוב':'היארצייט הבא אחריו')+', יום השנה ה־'+years+' לפטירה:<br>'+fmtBoth(ajd);
-      if(ann.note)html+='<br>'+ann.note;
-      shown++;
-    }
+    if(ajd>=todayJD){html+='<br>היארצייט הקרוב: '+fmtBoth(ajd);if(ann.note)html+='<br>'+ann.note;break;}
   }
-  $('shlOut').innerHTML=html;
-}
-$('shlBtn').onclick=function(){var jd=parseGreg('shlGreg');if(jd!=null)shloshim(jdToHebrew(jd));};
-$('shlHebBtn').onclick=function(){var h=readHeb('shlHDay','shlHMonth','shlHYear');
-  if(!h||h.error){$('shlOut').textContent=h?h.error:'יש למלא תאריך פטירה עברי.';return;}
-  shloshim(h);};
-/* azkara: mishnah and tehillim 119 by name letters + neshama */
-function nameLetters(v){
-  var fin={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
-  return (v||'').split('').map(function(c){return fin[c]||c;}).filter(function(c){return c>='א'&&c<='ת';});
-}
-function escHtml(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-var mishnahData=null,tehillimData=null;
-function loadJsonAsset(path){return fetch(path).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
-$('mishnahBtn').onclick=function(){
-  var letters=nameLetters($('mishnahName').value);
-  if(!letters.length){$('mishnahOut').textContent='יש לכתוב את שם הנפטר בעברית.';return;}
-  var seq=letters.concat(['נ','ש','מ','ה']);
-  $('mishnahOut').textContent='טוען משניות…';
-  (mishnahData?Promise.resolve(mishnahData):loadJsonAsset('assets/mishnah-by-letter.json').then(function(d){mishnahData=d;return d;}))
-  .then(function(data){
-    var used={},html='<b>לימוד משנה לעילוי נשמת '+escHtml($('mishnahName').value.trim())+'</b>';
-    seq.forEach(function(L,i){
-      var list=data[L]||[],idx=used[L]||0;used[L]=idx+1;
-      html+='<div class="azkara-letter">אות '+L+(i>=letters.length?' (נשמה)':'')+'</div>';
-      if(!list.length){html+='<div>לא נמצאה משנה המתחילה באות זו.</div>';return;}
-      [list[idx%list.length],list[(idx+1)%list.length]].forEach(function(m){
-        html+='<div class="azkara-verse">'+escHtml(m[3])+'</div>'+
-          '<div class="azkara-src">משנה '+escHtml(m[0])+' פרק '+heNum(m[1])+' משנה '+heNum(m[2])+
-          ' · <a href="https://www.sefaria.org/'+m[4]+'" target="_blank" rel="noopener">בספריא</a></div>';
-      });
-    });
-    $('mishnahOut').innerHTML=html;
-  }).catch(function(){$('mishnahOut').textContent='לא הצלחנו לטעון את המשניות. נסו שוב אחרי עדכון גרסה.';});
-};
-$('tehillimBtn').onclick=function(){
-  var letters=nameLetters($('tehillimName').value);
-  if(!letters.length){$('tehillimOut').textContent='יש לכתוב את שם הנפטר בעברית.';return;}
-  var seq=letters.concat(['נ','ש','מ','ה']);
-  $('tehillimOut').textContent='טוען פסוקים…';
-  (tehillimData?Promise.resolve(tehillimData):loadJsonAsset('assets/tehillim119.json').then(function(d){tehillimData=d;return d;}))
-  .then(function(data){
-    var html='<b>תהילים קי״ט לעילוי נשמת '+escHtml($('tehillimName').value.trim())+'</b>';
-    seq.forEach(function(L,i){
-      var verses=data[L]||[];
-      html+='<details class="azkara"'+(i===0?' open':'')+'><summary>אות '+L+(i>=letters.length?' (נשמה)':'')+'</summary>';
-      verses.forEach(function(v){
-        html+='<div class="azkara-verse">'+escHtml(v[1])+' <span class="azkara-src">(תהילים קי״ט, '+heNum(v[0])+')</span></div>';
-      });
-      html+='</details>';
-    });
-    $('tehillimOut').innerHTML=html;
-  }).catch(function(){$('tehillimOut').textContent='לא הצלחנו לטעון את הפסוקים. נסו שוב אחרי עדכון גרסה.';});
-};
+  $('shlOut').innerHTML=html;};
 /* age + omer */
 $('ageBtn').onclick=function(){var jd=parseGreg('ageGreg');if(jd==null)return;
   var b=jdToHebrew(jd),years=th.year-b.year;
@@ -2225,18 +2289,194 @@ $('gemBtn').onclick=function(){
     $('gemOut').innerHTML=html;
   }).catch(function(){$('gemOut').innerHTML=html;});
 };
-/* update version buttons */
-document.querySelectorAll('.update-version').forEach(function(ub){
-  ub.onclick=function(){
-    ub.textContent='מעדכן…';
-    var done=function(){location.replace(location.pathname+'?v='+Date.now());};
-    var jobs=[];
-    if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));
-    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
-    Promise.all(jobs).then(done).catch(done);
-  };
-});
+/* update version button */
+var ub=$('updateBtn');
+if(ub)ub.onclick=function(){
+  ub.textContent='מעדכן…';
+  var done=function(){location.replace(location.pathname+'?v='+Date.now());};
+  var jobs=[];
+  if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
+  Promise.all(jobs).then(done).catch(done);
+};
 })();
+</script>
+<script>
+/* mikdash-start */
+(function(){
+var $=function(id){return document.getElementById(id);};
+if(!$('mikdash'))return;
+var PLACES={
+har:['הר הבית','ההר שעליו עמד בית המקדש בירושלים. מקודש, ואין נכנסים אליו בטומאה. (מידות ב׳, רמב״ם בית הבחירה ז׳)'],
+nashim:['עזרת נשים','העזרה המזרחית, שבה עמדו נשים וגברים. בה היתה שמחת בית השואבה בחג הסוכות. (מידות ב׳ ה׳)'],
+yisrael:['עזרת ישראל','מקום עמידתם של ישראל בעת הקרבת הקרבנות, ממזרח לעזרת הכהנים. (מידות ב׳ ו׳)'],
+kohanim:['עזרת כהנים','מקום עבודת הכהנים סביב המזבח, ובו שחיטת הקרבנות וקבלת הדם. (מידות ב׳ ו׳)'],
+mizbeach:['המזבח','מזבח העולה, עליו הקריבו את הקרבנות וזרקו את הדם. בראשו מערכות האש והקרנות בארבע פינותיו. (מידות ג׳, רמב״ם בית הבחירה ב׳)'],
+keves:['הכבש','הרמפה שמדרום למזבח, שבה עלו הכהנים אל ראש המזבח. (מידות ג׳ ג׳)'],
+kiyor:['הכיור','כלי הנחושת שבין האולם למזבח, ממנו קידשו הכהנים ידיים ורגליים לפני העבודה. (שמות ל׳ י״ח, מידות ג׳ ו׳)'],
+ulam:['האולם','המבוא שלפני ההיכל, ובו שני העמודים יכין ובועז. (מלכים א׳ ז׳, מידות ד׳)'],
+heichal:['ההיכל','הקודש, ובו המנורה בדרום, השולחן בצפון ומזבח הקטורת באמצע. בו עבדו הכהנים בכל יום. (מידות ד׳, רמב״ם בית הבחירה ד׳)'],
+menorah:['המנורה','מנורת הזהב שבהדלקתה בכל ערב, בדרום ההיכל. (שמות כ״ה ל״א)'],
+shulchan:['השולחן','שולחן לחם הפנים, בצפון ההיכל, ועליו שתים עשרה חלות המתחלפות בכל שבת. (שמות כ״ה כ״ג, ויקרא כ״ד ה׳)'],
+ketoret:['מזבח הקטורת','מזבח הזהב שבאמצע ההיכל, עליו הקטירו קטורת בבוקר ובין הערביים. (שמות ל׳ א׳)'],
+kodashim:['קודש הקדשים','המקום המקודש ביותר, ובו ארון הברית. אין נכנס אליו אלא כהן גדול ביום הכיפורים. (ויקרא ט״ז, מידות ד׳)'],
+lishkot:['הלשכות','חדרים סביב העזרות לצורכי המקדש: לשכת הגזית, לשכת העץ, לשכת המצורעים ועוד. (מידות ב׳ ה׳, ה׳)'],
+shaar:['השערים','שערי הר הבית והעזרה. שער המזרח שער שושן, ובצפון ובדרום שערים נוספים. (מידות א׳, ב׳)'],
+nicanor:['שער נקנור','השער שבין עזרת נשים לעזרת ישראל, דלתותיו נחושת, ועליו נעשו ניסים. (מידות ב׳ ו׳)'],
+cheil:['החיל','השטח שבין הסורג לעזרה, מקודש יותר מהר הבית. (מידות ב׳ ג׳)'],
+soreg:['הסורג','מחיצה סביב העזרה, עשרה טפחים גובהה, המבדילה בין הר הבית לעזרה. (מידות ב׳ ג׳)']
+};
+var info=$('mkInfo');
+document.querySelectorAll('#mkMap .mk-place').forEach(function(g){
+  g.addEventListener('click',function(){
+    document.querySelectorAll('#mkMap .mk-place').forEach(function(x){x.classList.remove('sel');});
+    g.classList.add('sel');
+    var p=PLACES[g.getAttribute('data-place')];
+    if(p)info.innerHTML='<b>'+p[0]+'</b><br>'+p[1];
+  });
+});
+/* entrance animation */
+var steps=[
+ ['שער המזרח',1,0,0],['עזרת נשים',1.7,0,4],['שער נקנור',2.6,0,8],
+ ['עזרת ישראל',3.6,0,10],['עזרת כהנים והמזבח',4.8,-6,12],
+ ['האולם',6.2,0,14],['ההיכל והמנורה',8,0,16],['קודש הקדשים',10.5,0,18]
+];
+var scene=$('mkScene'),cap=$('mkCaption'),timer=null,idx=0;
+function show(i){
+  idx=i;var s=steps[i];
+  scene.style.transform='scale('+s[1]+') translate('+s[2]+'%,'+s[3]+'%)';
+  cap.textContent=s[0];
+}
+function stop(){if(timer){clearInterval(timer);timer=null;$('mkPlay').textContent='הפעל כניסה לבית המקדש';}}
+$('mkPlay').onclick=function(){
+  if(timer){stop();return;}
+  if(idx>=steps.length-1)show(0);
+  $('mkPlay').textContent='עצור';
+  timer=setInterval(function(){
+    if(idx>=steps.length-1){stop();return;}
+    show(idx+1);
+  },2800);
+};
+$('mkRestart').onclick=function(){stop();show(0);};
+show(0);
+/* compass */
+var TEMPLE=[31.7780,35.2354];
+var CITIES=[['ירושלים',31.7767,35.2345],['תל אביב',32.0853,34.7818],['בני ברק',32.0807,34.8338],
+['חיפה',32.7940,34.9896],['באר שבע',31.2520,34.7915],['צפת',32.9646,35.4960],
+['טבריה',32.7959,35.5310],['אילת',29.5577,34.9519],['אשדוד',31.8044,34.6553],
+['נתניה',32.3215,34.8532],['חברון',31.5326,35.0958],['שכם',32.2211,35.2544],
+['ניו יורק',40.7128,-74.0060],['לונדון',51.5074,-0.1278],['פריז',48.8566,2.3522],
+['קזבלנקה',33.5731,-7.5898],['מונטריאול',45.5019,-73.5674],['בואנוס איירס',-34.6037,-58.3816],
+['מלבורן',-37.8136,144.9631],['יוהנסבורג',-26.2041,28.0473]];
+function bearing(lat,lon){
+  var p1=lat*Math.PI/180,p2=TEMPLE[0]*Math.PI/180,dl=(TEMPLE[1]-lon)*Math.PI/180;
+  var y=Math.sin(dl)*Math.cos(p2);
+  var x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);
+  return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+function distKm(lat,lon){
+  var R=6371,p1=lat*Math.PI/180,p2=TEMPLE[0]*Math.PI/180;
+  var dp=(TEMPLE[0]-lat)*Math.PI/180,dl=(TEMPLE[1]-lon)*Math.PI/180;
+  var a=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+var DIRS=['צפון','צפון מזרח','מזרח','דרום מזרח','דרום','דרום מערב','מערב','צפון מערב'];
+var curBearing=null,heading=null;
+function renderNeedle(){
+  if(curBearing===null)return;
+  var rot=curBearing-(heading||0);
+  $('mkNeedle').style.transform='rotate('+rot+'deg)';
+}
+function setPlace(name,lat,lon){
+  curBearing=bearing(lat,lon);
+  var d=distKm(lat,lon);
+  var dir=DIRS[Math.round(curBearing/45)%8];
+  $('mkBearing').textContent='מ'+name+' מתפללים לכיוון '+dir+', '+Math.round(curBearing)+' מעלות, מרחק כ־'+Math.round(d)+' ק״מ לירושלים';
+  renderNeedle();
+}
+var sel=$('mkCity');
+sel.innerHTML='<option value="">בחירת עיר…</option>'+CITIES.map(function(c,i){return '<option value="'+i+'">'+c[0]+'</option>';}).join('');
+sel.onchange=function(){if(sel.value!==''){var c=CITIES[+sel.value];setPlace(c[0],c[1],c[2]);}};
+$('mkGeo').onclick=function(){
+  if(!navigator.geolocation){$('mkBearing').textContent='הדפדפן אינו תומך במיקום. בוחרים עיר מהרשימה.';return;}
+  $('mkBearing').textContent='מאתר מיקום…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    setPlace('מקומך',pos.coords.latitude,pos.coords.longitude);
+  },function(){
+    $('mkBearing').textContent='לא ניתן אישור מיקום. בוחרים עיר מהרשימה.';
+  },{timeout:10000});
+};
+$('mkOrient').onclick=function(){
+  function listen(){
+    window.addEventListener('deviceorientationabsolute',function(e){
+      if(e.alpha!==null){heading=(360-e.alpha)%360;renderNeedle();}
+    },true);
+    window.addEventListener('deviceorientation',function(e){
+      if(e.webkitCompassHeading!==undefined){heading=e.webkitCompassHeading;renderNeedle();}
+      else if(e.alpha!==null&&heading===null){heading=(360-e.alpha)%360;renderNeedle();}
+    },true);
+    $('mkBearing').textContent='מצפן הטלפון פעיל. החץ האדום מראה את כיוון ירושלים.';
+  }
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().then(function(r){
+      if(r==='granted')listen();else $('mkBearing').textContent='לא ניתן אישור למצפן הטלפון.';
+    }).catch(function(){});
+  }else listen();
+};
+setPlace('ירושלים',31.7767,35.2345);
+/* korbanot */
+var K=[
+['אשם גזלות','גזל וכיחש ונשבע לשקר','הגזלן','אחרי שהחזיר את הגזלה בתוספת חומש'],
+['אשם מעילות','מעל בהקדש ונהנה ממנו','המועל','אחרי ששילם קרן וחומש להקדש'],
+['אשם מצורע','טהרת המצורע','המצורע המיטהר','ביום השמיני לטהרתו'],
+['אשם נזיר','נטמא הנזיר במת','הנזיר','ביום טהרתו, ומתחיל נזירות מחדש'],
+['אשם שפחה חרופה','בא על שפחה חרופה','החוטא','אחרי מעשהו'],
+['אשם תלוי','ספק אם עבר עבירה שיש עליה חטאת','המסופק','כשנודע לו הספק'],
+['בכור בהמה','בכור זכר של בהמה טהורה','בעל הבהמה, ניתן לכהן','בשנתו הראשונה'],
+['חטאת יחיד','חטא בשוגג בעבירה שזדונה כרת','החוטא בשוגג','אחרי שנודע לו חטאו'],
+['חטאת יולדת','טהרת היולדת','היולדת','אחרי ימי טהרה, ארבעים או שמונים יום'],
+['חטאת מצורע','טהרת המצורע','המצורע המיטהר','ביום השמיני לטהרתו'],
+['חטאת נזיר','נטמא הנזיר במת','הנזיר','ביום טהרתו'],
+['חטאת נשיא','חטא נשיא בשוגג','הנשיא','אחרי שנודע לו חטאו'],
+['חטאת עבודה זרה','עבד עבודה זרה בשוגג','החוטא','אחרי שנודע לו חטאו'],
+['חטאת ציבור','טעו בית דין והורו שלא כהלכה ועשו הציבור','הציבור','אחרי שנודעה הטעות'],
+['כבש העומר','ראשית קציר השעורים','הציבור','ט״ז בניסן'],
+['לחם הפנים','שתים עשרה חלות על השולחן','הציבור','נאפה ומוחלף בכל שבת'],
+['מנחת חביתין','מנחת כהן גדול בכל יום','הכהן הגדול','מחציתה בבוקר ומחציתה בין הערביים'],
+['מנחת חוטא','חטא שאין ידו משגת לקרבן בהמה או עוף','החוטא העני','אחרי שנודע לו חטאו'],
+['מנחת חינוך','כהן המתחיל לעבוד','הכהן','ביום תחילת עבודתו'],
+['מנחת נדבה','נדבת הלב','המתנדב','בכל זמן שירצה'],
+['מנחת סוטה','אשה שנסתרה וקינא לה בעלה','הבעל מביא על אשתו','בעת בדיקתה במקדש'],
+['מעשר בהמה','אחד מעשרה מן הבהמות הנולדות','בעל הבהמות','בזמני המעשר בשנה'],
+['מוספי המועדים','קרבנות נוספים של שבתות ומועדים','הציבור','בשבת, ראש חודש ומועדים'],
+['עולת יולדת','טהרת היולדת','היולדת','עם חטאתה אחרי ימי טהרה'],
+['עולת מצורע','טהרת המצורע','המצורע המיטהר','ביום השמיני לטהרתו'],
+['עולת נזיר','השלמת ימי הנזירות','הנזיר','ביום מלאת ימי נזרו'],
+['עולת נדבה ונדר','נדבת הלב או נדר','המתנדב או הנודר','בכל זמן שירצה'],
+['עולת ראייה','מצות ראיית פנים במקדש','כל איש מישראל','בשלושת הרגלים'],
+['עולת תמיד','קרבן התמיד של כל יום','הציבור','בבוקר ובין הערביים בכל יום'],
+['פסח','קרבן הפסח','כל ישראל בחבורות','י״ד בניסן בין הערביים'],
+['פר העלם דבר','טעו בית דין בהוראה ועשו הציבור','הציבור','אחרי שנודעה הטעות'],
+['פר כהן משיח','חטא כהן גדול בשוגג בהוראה','הכהן הגדול','אחרי שנודע לו חטאו'],
+['קרבן עולה ויורד','שבועת העדות, שבועת ביטוי וטומאת מקדש וקדשיו','החוטא, לפי עושרו','אחרי שנודע לו חטאו'],
+['שלמי חגיגה ושמחה','שמחת הרגל','כל איש מישראל','בשלושת הרגלים'],
+['שלמי נדבה ונדר','נדבת הלב או נדר','המתנדב או הנודר','בכל זמן שירצה'],
+['שעיר המשתלח','כפרת ישראל ביום הכיפורים','הציבור, על ידי הכהן הגדול','יום הכיפורים'],
+['שעירי חטאת','כפרת טומאת מקדש וקדשיו','הציבור','ראשי חודשים ומועדים'],
+['שתי הלחם','ראשית קציר החיטים','הציבור','חג השבועות'],
+['תודה','הודאה על נס: יורדי הים, הולכי מדבר, חולה שנתרפא ואסיר שיצא','הניצול','אחרי הצלתו']
+];
+var tbody=document.querySelector('#mkTable tbody');
+function renderK(q){
+  q=(q||'').trim();
+  tbody.innerHTML=K.filter(function(r){return !q||r.join(' ').indexOf(q)>-1;})
+    .map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('')
+    ||'<tr><td colspan="4">לא נמצא קרבן בשם זה.</td></tr>';
+}
+renderK('');
+$('mkSearch').addEventListener('input',function(){renderK(this.value);});
+})();
+/* mikdash-end */
 </script>
 </body>
 </html>
