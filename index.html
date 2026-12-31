@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="תפילות ותורת אמת">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=18">
+<link rel="manifest" href="manifest.webmanifest?v=19">
 <style>
 .add-home-btn{grid-column:1/-1;background:linear-gradient(180deg,#ff9800,#e65100 60%,#bf360c)!important;color:#fff!important;border:3px solid #ffd54f!important;font-size:27px!important;font-weight:900!important;min-height:92px!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(230,81,0,.55),inset 0 2px 0 rgba(255,255,255,.5)!important;text-shadow:0 2px 4px rgba(120,40,0,.6)}
 .add-home-btn small{font-size:17px!important;font-weight:700}
@@ -2530,7 +2530,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){var swHadController=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swHadController||swReloaded)return;swReloaded=true;location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=18',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){var swHadController=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swHadController||swReloaded)return;swReloaded=true;location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=19',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});}</script>
 <script>
 (function(){
 'use strict';
@@ -2903,7 +2903,7 @@ document.querySelectorAll('.update-version').forEach(function(ub){
 (function(){
 var $=function(id){return document.getElementById(id);};
 if(!$('mikdash'))return;
-var PLACES={
+var MKPLACES={
 har:['הר הבית','ההר שעליו עמד בית המקדש בירושלים. מקודש, ואין נכנסים אליו בטומאה. (מידות ב׳, רמב״ם בית הבחירה ז׳)'],
 nashim:['עזרת נשים','העזרה המזרחית, שבה עמדו נשים וגברים. בה היתה שמחת בית השואבה בחג הסוכות. (מידות ב׳ ה׳)'],
 yisrael:['עזרת ישראל','מקום עמידתם של ישראל בעת הקרבת הקרבנות, ממזרח לעזרת הכהנים. (מידות ב׳ ו׳)'],
@@ -2928,7 +2928,7 @@ document.querySelectorAll('#mkMap .mk-place').forEach(function(g){
   g.addEventListener('click',function(){
     document.querySelectorAll('#mkMap .mk-place').forEach(function(x){x.classList.remove('sel');});
     g.classList.add('sel');
-    var p=PLACES[g.getAttribute('data-place')];
+    var p=MKPLACES[g.getAttribute('data-place')];
     if(p)info.innerHTML='<b>'+p[0]+'</b><br>'+p[1];
   });
 });
@@ -3289,6 +3289,52 @@ document.getElementById('bookSearch').addEventListener('keydown',function(e){if(
     }).observe(document.body,{childList:true,subtree:true});
   }
   show(location.hash.slice(1)||'today',false);
+})();
+</script>
+<style id="buttons-fix-v19">
+/* תיקון כפתורים: סרגל העדכון לא מכסה את התיבות, ניווט עובד גם בלי JavaScript */
+nav.chips{top:84px!important;z-index:55!important}
+section{scroll-margin-top:180px}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,106,30,.25)}
+.modal:not(.open),#reader:not(.open){display:none!important;pointer-events:none!important}
+header.top::after{pointer-events:none!important}
+section:target{display:block!important}
+body:not(:has(section:target)) section#today{display:block!important}
+section[hidden]:not(:target){display:none!important}
+#inappBanner{display:none;background:#fff3d9;color:#4a2c12;border:2.5px solid #b8860b;border-radius:16px;padding:14px 16px;margin:12px auto;max-width:760px;font-size:20px;line-height:1.65;text-align:center;font-weight:700}
+#inappBanner a{display:inline-block;background:linear-gradient(180deg,#c96a1e,#9a4a0c);color:#fff!important;border:2px solid #d4af37;border-radius:999px;padding:12px 26px;font-size:21px;font-weight:900;text-decoration:none;margin-top:8px}
+</style>
+<div id="inappBanner" role="note"></div>
+<script>
+(function(){
+  /* רשת ביטחון לניווט: גם אם סקריפט אחר נפל, לחיצה על תיבה פותחת רק אותה */
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    var target=id&&document.getElementById(id);
+    if(!target||target.tagName!=='SECTION')return;
+    document.querySelectorAll('section').forEach(function(sec){
+      var on=(sec===target);
+      sec.classList.toggle('active',on);
+      sec.hidden=!on;
+    });
+  },true);
+  /* נפתח בתוך וואטסאפ או אפליקציה אחרת: הוראות פשוטות וכפתור פתיחה בכרום */
+  var ua=navigator.userAgent||'';
+  var inApp=/WhatsApp|FBAN|FBAV|Instagram|Line\/|Telegram|wv\)/i.test(ua);
+  var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches;
+  if(inApp&&!standalone){
+    var b=document.getElementById('inappBanner');
+    if(b){
+      b.innerHTML='האתר נפתח בתוך אפליקציה. כדי להוסיף למסך הבית ולשמוע הכול כמו שצריך, פתחו אותו בכרום:<br>'+
+        '<a href="intent://harav11-design.github.io/tfilah-vetorah/#Intent;scheme=https;package=com.android.chrome;end">פתיחה בכרום</a>'+
+        '<br>אם הכפתור לא פתח, לחצו על שלוש הנקודות למעלה ובחרו «פתיחה בדפדפן».';
+      b.style.display='block';
+      var wrap=document.querySelector('.wrap');
+      if(wrap&&wrap.firstChild)wrap.insertBefore(b,wrap.firstChild);
+    }
+  }
 })();
 </script>
 </body>
