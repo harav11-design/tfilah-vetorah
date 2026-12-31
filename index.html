@@ -408,9 +408,8 @@ header.top h1 .title-line{font-size:clamp(30px,8vw,44px);line-height:1.2;font-we
 
 /* one box opens its section immediately, nothing else in the way */
 html{scroll-behavior:auto}
-section{display:none}
-section.active{display:block}
-#spread.active{display:block}
+section{display:none!important}
+section.active{display:block!important}
 nav.chips a.current{outline:3px solid #fff;outline-offset:-3px;filter:brightness(1.15)}
 </style>
 <style>
@@ -1119,7 +1118,9 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 </section>
 <!-- mikdash-end -->
 
-<section id="spread">
+<section id="about">
+  <h2>על האפליקציה</h2>
+  <div class="card" id="aboutBox"></div>
   <h2>הפצה לזיכוי הרבים</h2>
   <div class="card spread-card">
     <p>מצוה להפיץ את האפליקציה לשימוש חינמי לזיכוי הרבים.</p>
@@ -1128,11 +1129,6 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
       <button type="button" class="royal-btn download" id="installBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>הורדת האפליקציה<small>הוספה למסך הבית</small></button>
     </div>
   </div>
-</section>
-
-<section id="about">
-  <h2>על האפליקציה</h2>
-  <div class="card" id="aboutBox"></div>
 </section>
 
 <footer>
@@ -2819,34 +2815,42 @@ showDay(h.day,extra);
 
 <script>
 (function(){
-  var sections=[].slice.call(document.querySelectorAll('section[id]'));
   function show(id,scroll){
     var target=document.getElementById(id);
-    if(!target||target.tagName!=='SECTION') id='today';
-    sections.forEach(function(sec){
-      sec.classList.toggle('active', sec.id===id || (id==='about'&&sec.id==='spread'));
+    if(!target||target.tagName!=='SECTION'){id='today';target=document.getElementById(id);}
+    /* only the opened box is on screen: every other section hidden completely */
+    document.querySelectorAll('section[id]').forEach(function(sec){
+      var on=(sec===target);
+      sec.classList.toggle('active',on);
+      sec.style.display=on?'block':'none';
+      sec.setAttribute('aria-hidden',on?'false':'true');
     });
-    document.querySelectorAll('nav.chips a[href^="#"]').forEach(function(a){
-      a.classList.toggle('current', a.getAttribute('href')==='#'+id);
+    var reader=document.getElementById('reader');
+    if(reader)reader.style.display='none';
+    document.querySelectorAll('.modal').forEach(function(m){m.style.display='none';});
+    document.querySelectorAll('nav.chips a[href^="#"],nav.tabbar a[href^="#"]').forEach(function(a){
+      a.classList.toggle('current',a.getAttribute('href')==='#'+id);
     });
-    if(scroll){
-      var nav=document.querySelector('nav.chips');
-      var y=nav?nav.getBoundingClientRect().bottom+window.scrollY:0;
-      window.scrollTo(0,Math.max(0,y-8));
+    if(scroll&&target){
+      var bar=document.querySelector('.updatebar');
+      var off=bar?bar.getBoundingClientRect().height:0;
+      var y=target.getBoundingClientRect().top+window.scrollY-off-8;
+      window.scrollTo(0,Math.max(0,y));
     }
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
-    if(!a) return;
+    if(!a)return;
     var id=a.getAttribute('href').slice(1);
+    if(!id)return;
     var target=document.getElementById(id);
-    if(!target) return;
+    if(!target)return;
     e.preventDefault();
     if(target.tagName!=='SECTION'){
       var sec=target.closest('section[id]');
-      if(sec) id=sec.id;
+      if(sec)id=sec.id;else return;
     }
-    if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
+    if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
     show(id,true);
   });
   window.addEventListener('hashchange',function(){show(location.hash.slice(1)||'today',true);});
