@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="תפילות ותורת אמת">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=19">
+<link rel="manifest" href="manifest.webmanifest?v=20">
 <style>
 .add-home-btn{grid-column:1/-1;background:linear-gradient(180deg,#ff9800,#e65100 60%,#bf360c)!important;color:#fff!important;border:3px solid #ffd54f!important;font-size:27px!important;font-weight:900!important;min-height:92px!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(230,81,0,.55),inset 0 2px 0 rgba(255,255,255,.5)!important;text-shadow:0 2px 4px rgba(120,40,0,.6)}
 .add-home-btn small{font-size:17px!important;font-weight:700}
@@ -70,13 +70,14 @@ window.shareApp=function(){
       if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(window.SHARE_MSG);
       var box=document.getElementById('shareLinkText');
       if(box){box.value=window.SHARE_MSG;box.rows=8;}
-      m.style.removeProperty('display');
+      m.style.display='flex';
       m.classList.add('open');
     }else if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(window.SHARE_MSG).then(function(){alert('ההזמנה והקישור הועתקו. אפשר להדביק ולשלוח.');});
     }
   }
-  if(navigator.share&&(!navigator.canShare||navigator.canShare({title:data.title,text:window.SHARE_MSG}))){
+  var canShare=false;try{canShare=!!navigator.share&&(!navigator.canShare||navigator.canShare({title:data.title,text:window.SHARE_MSG}));}catch(e){canShare=false;}
+  if(canShare){
     try{
       var pr=navigator.share({title:data.title,text:window.SHARE_MSG});
       if(pr&&pr.catch)pr.catch(function(err){if(!err||err.name!=='AbortError')fallback();});
@@ -1851,12 +1852,12 @@ function openReader(title){
   $('rTitle').textContent=title;
   $('rBody').innerHTML='<div class="loading">טוען…</div>';
   $('rBody').style.setProperty('--rfs',state.fontSize+'px');
-  $('reader').classList.add('open');
+  $('reader').style.removeProperty('display');$('reader').classList.add('open');
   $('rBody').scrollTop=0;
   return state.readerSeq;
 }
 function readerStale(seq){return seq!==state.readerSeq;}
-function closeReader(){state.readerSeq=(state.readerSeq||0)+1;$('reader').classList.remove('open');}
+function closeReader(){state.readerSeq=(state.readerSeq||0)+1;$('reader').classList.remove('open');$('reader').style.removeProperty('display');}
 function stripNikud(t){return t.replace(/[\u0591-\u05c7]/g,'');}
 function renderBlocks(blocks,noBlue){
   var events=(state.hebcal&&state.hebcal.events[todayISO])||[];
@@ -2530,7 +2531,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){var swHadController=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swHadController||swReloaded)return;swReloaded=true;location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=19',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){var swHadController=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swHadController||swReloaded)return;swReloaded=true;location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=20',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});}</script>
 <script>
 (function(){
 'use strict';
@@ -3242,7 +3243,7 @@ document.getElementById('bookSearch').addEventListener('keydown',function(e){if(
       sec.setAttribute('aria-hidden',on?'false':'true');
     });
     var reader=document.getElementById('reader');
-    if(reader)reader.style.display='none';
+    if(reader){reader.classList.remove('open');reader.style.removeProperty('display');}
     document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('open');m.style.removeProperty('display');});
     document.querySelectorAll('nav.chips a[href^="#"],nav.tabbar a[href^="#"]').forEach(function(a){
       a.classList.toggle('current',a.getAttribute('href')==='#'+id);
@@ -3336,6 +3337,20 @@ section[hidden]:not(:target){display:none!important}
     }
   }
 })();
+</script>
+<style id="open-fix-v20">
+#reader.open{display:flex!important;pointer-events:auto!important}
+.modal.open{display:flex!important;pointer-events:auto!important}
+.updatebar{position:static!important}
+nav.chips{top:0!important}
+</style>
+<script>
+/* רשת ביטחון אחרונה: כל לחיצה פותחת, בלי תלות בסקריפט אחר */
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('button,a'):null; if(!b)return;
+  if(b.id==='shareBtn'||b.id==='shareBtn2'||b.id==='tabShare'){e.preventDefault();window.shareApp&&window.shareApp();}
+  if(b.id==='installBtn'||b.id==='installBtn2'){e.preventDefault();window.addToHome&&window.addToHome();}
+},true);
 </script>
 </body>
 </html>
