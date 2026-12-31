@@ -47,17 +47,11 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:#9a3412}
 var HE=['','א','ב','ג','ד','ה','ו','ז','ח','ט','י','י״א','י״ב','י״ג','י״ד','ט״ו','ט״ז','י״ז','י״ח','י״ט','כ','כ״א','כ״ב','כ״ג','כ״ד','כ״ה','כ״ו','כ״ז','כ״ח','כ״ט','ל'];
 function he(n){return HE[n]||String(n);}
 function $(id){return document.getElementById(id);}
-var DATA=null,MANIFEST={},PORAT={},dayOffset=0;
-function poratFor(ti,cb){
- var g=ti<11?0:ti<23?1:ti<30?2:ti<40?3:ti<51?4:5;
- if(PORAT[g]){cb(PORAT[g],g);return;}
- fetch('assets/porat-'+g+'.json').then(function(r){return r.json();}).then(function(d){PORAT[g]=d;cb(d,g);}).catch(function(){cb(null,g);});
-}
+var DATA=null,dayOffset=0,tractCache={},poratCache={},audioDayCache={};
+function locate(idx){var n=idx;for(var a=0;a<63;a++){var ch=DATA.tractates[a].chapters;for(var b=0;b<ch.length;b++){if(n<ch[b])return[a,b,n];n-=ch[b];}}return[62,0,0];}
+function fetchTract(ti){if(!tractCache[ti])tractCache[ti]=fetch('assets/mishnah-t/'+ti+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});return tractCache[ti];}
+function fetchPorat(ti){if(!poratCache[ti])poratCache[ti]=fetch('assets/porat-t/'+ti+'.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});return poratCache[ti];}
 function showDay(){
- var now0=new Date(),iso0=new Date(Date.UTC(now0.getFullYear(),now0.getMonth(),now0.getDate())+dayOffset*86400000).toISOString().slice(0,10);
- if(!(iso0 in MANIFEST)){MANIFEST[iso0]=[];fetch('assets/daily-mishnah-audio/'+iso0+'.json').then(function(r){return r.ok?r.json():[];}).then(function(d){MANIFEST[iso0]=d;showDay();}).catch(function(){});}
- var flat=[];
- DATA.tractates.forEach(function(t,ti){t.chapters.forEach(function(ch,ci){ch.forEach(function(mn,mi){flat.push([ti,ci,mi,t.name,mn]);});});});
  var cycleStart=Date.UTC(2021,11,25),now=new Date(),todayUTC=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
  var days=Math.round((todayUTC-cycleStart)/86400000)+dayOffset;
  var cyc=((days%2096)+2096)%2096,i1=cyc*2;
@@ -65,37 +59,36 @@ function showDay(){
  try{heb=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(dt);}catch(e){}
  $('dayTitle').textContent='משנה יומית עולמית, '+(dayOffset===0?'היום':dayOffset>0?'בעוד '+dayOffset+' ימים':'לפני '+(-dayOffset)+' ימים')+', '+heb+' ('+dt.toLocaleDateString('he-IL')+')';
  var iso=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
- var files=MANIFEST[iso]||[];
+ var locs=[locate(i1),locate(i1+1)];
  $('cards').innerHTML='';
- [flat[i1],flat[i1+1]].forEach(function(x,k){
+ locs.forEach(function(x,k){
   var card=document.createElement('div');card.className='card';
-  var html='<div class="place">מסכת '+x[3]+' · פרק '+he(x[1]+1)+' · משנה '+he(x[2]+1)+'</div>';
-  html+='<div class="text">'+x[4]+'</div>';
-  if(files[k]){
-   html+='<div class="row"><button class="main playBtn">▶ שמעו את הרב קורא</button></div><audio controls preload="none"></audio>';
-  }else{
-   html+='<p class="note">ההשמעה בקול הרב ליום זה תתווסף בהמשך.</p>';
-  }
-  html+='<div class="comment"><h2>הברטנורא ופורת יוסף</h2><div class="commentText">טוען פירוש…</div></div>';
-  card.innerHTML=html;
+  card.innerHTML='<div class="place">מסכת '+DATA.tractates[x[0]].name+' · פרק '+he(x[1]+1)+' · משנה '+he(x[2]+1)+'</div>'
+   +'<div class="text">טוען משנה…</div>'
+   +'<div class="row"><button class="main playBtn">▶ שמעו את הרב קורא</button></div>'
+   +'<audio controls preload="metadata"></audio><p class="note audioNote">השמע נטען…</p>'
+   +'<div class="comment"><h2>הברטנורא ופורת יוסף</h2><div class="commentText">טוען פירוש…</div></div>';
   $('cards').appendChild(card);
-  var btn=card.querySelector('.playBtn'),aud=card.querySelector('audio');
-  if(aud&&files[k]){var bin=atob(files[k]),bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);aud.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));}
-  if(btn&&aud){btn.onclick=function(){if(aud.paused){aud.play();btn.textContent='⏸ עצרו';}else{aud.pause();btn.textContent='▶ שמעו את הרב קורא';}};aud.onended=function(){btn.textContent='▶ שמעו את הרב קורא';};}
-  poratFor(x[0],function(d,g){
-   var el=card.querySelector('.commentText');
-   if(!d){el.textContent='הפירוש לא נטען, נסו שוב';return;}
-   var off=x[0]<11?0:x[0]<23?11:x[0]<30?23:x[0]<40?30:x[0]<51?40:51;
-   var pt=d.tractates[x[0]-off],txt=pt&&pt.chapters[x[1]]&&pt.chapters[x[1]][x[2]];
-   el.innerHTML=txt||'אין פירוש למשנה זו.';
+  var btn=card.querySelector('.playBtn'),aud=card.querySelector('audio'),note=card.querySelector('.audioNote');
+  btn.onclick=function(){if(aud.paused){var p=aud.play();if(p&&p.catch)p.catch(function(){note.textContent='לחצו שוב להשמעה.';});btn.textContent='⏸ עצרו';}else{aud.pause();btn.textContent='▶ שמעו את הרב קורא';}};
+  aud.onended=function(){btn.textContent='▶ שמעו את הרב קורא';};
+  fetchTract(x[0]).then(function(t){card.querySelector('.text').textContent=t.chapters[x[1]][x[2]];})
+   .catch(function(){card.querySelector('.text').textContent='המשנה לא נטענה, נסו שוב';});
+  fetchPorat(x[0]).then(function(d){
+   var txt=d&&d.chapters[x[1]]&&d.chapters[x[1]][x[2]];
+   card.querySelector('.commentText').innerHTML=txt||'אין פירוש למשנה זו.';
+  });
+  if(!audioDayCache[iso])audioDayCache[iso]=fetch('assets/daily-mishnah-audio/'+iso+'.json').then(function(r){return r.ok?r.json():[];}).catch(function(){return[];});
+  audioDayCache[iso].then(function(files){
+   if(!files[k]){btn.disabled=true;btn.textContent='ההשמעה בקול הרב תתווסף';note.textContent='ההשמעה בקול הרב ליום זה תתווסף בהמשך.';return;}
+   var bin=atob(files[k]),bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+   aud.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+   note.textContent='לחצו שמעו את הרב קורא, או לחצו בנגן.';
   });
  });
  window.scrollTo(0,0);
 }
-Promise.all([
- fetch('assets/mishnah-all.json').then(function(r){return r.json();}),
- fetch('assets/daily-mishnah-audio/manifest.json').then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
-]).then(function(res){DATA=res[0];MANIFEST=res[1];showDay();})
+fetch('assets/mishnah-index.json').then(function(r){return r.json();}).then(function(d){DATA=d;showDay();})
 .catch(function(){$('dayTitle').textContent='הטקסט לא נטען, נסו שוב';});
 $('dayPrev').onclick=function(){dayOffset--;showDay();};
 $('dayNext').onclick=function(){dayOffset++;showDay();};

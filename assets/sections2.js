@@ -155,19 +155,24 @@ section('sa','שולחן ערוך יומי','<div id="saBody" style="'+big+'">ט
 /* טעינת נתונים */
 function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
 var dayIndex=Math.floor(todayJD)%100000;
-fetchJSON('assets/mishnah-all.json').then(function(d){
-  var flat=[];
-  d.tractates.forEach(function(t){t.chapters.forEach(function(ch,ci){ch.forEach(function(mn,mi){flat.push([t.name,ci+1,mi+1,mn]);});});});
+fetchJSON('assets/mishnah-index.json').then(function(d){
+  var tractCache={};
+  function fetchTract(ti){if(!tractCache[ti])tractCache[ti]=fetchJSON('assets/mishnah-t/'+ti+'.json');return tractCache[ti];}
+  function locate(idx){var n=idx;for(var a=0;a<63;a++){var ch=d.tractates[a].chapters;for(var b=0;b<ch.length;b++){if(n<ch[b])return[a,b,n];n-=ch[b];}}return[62,0,0];}
   var cycleStart=Date.UTC(2021,11,25),dayOffset=0;
   function showDaily(){
     var now=new Date(),todayUTC=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
     var days=Math.round((todayUTC-cycleStart)/86400000)+dayOffset;
-    var cyc=((days%2096)+2096)%2096,i1=cyc*2,i2=i1+1;
+    var cyc=((days%2096)+2096)%2096,i1=cyc*2;
     var dt=new Date(todayUTC+dayOffset*86400000);
     var heb='';try{heb=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(dt);}catch(e){}
-    var greg=dt.toLocaleDateString('he-IL');
-    document.getElementById('mishDaily').innerHTML='<h3 style="margin:4px 0">משנה יומית עולמית, שתי משניות ביום</h3><p style="margin:4px 0"><b>'+(dayOffset===0?'היום':dayOffset>0?'בעוד '+dayOffset+' ימים':'לפני '+(-dayOffset)+' ימים')+', '+esc(heb)+' ('+esc(greg)+')</b></p>'+[flat[i1],flat[i2]].map(function(x){
-      return '<p style="margin:8px 0"><b>מסכת '+esc(x[0])+' פרק '+heNum(x[1])+' משנה '+heNum(x[2])+':</b> '+esc(cleanName(x[3]))+'</p>';}).join('');
+    var locs=[locate(i1),locate(i1+1)];
+    document.getElementById('mishDaily').innerHTML='<h3 style="margin:4px 0">משנה יומית עולמית, שתי משניות ביום</h3><p style="margin:4px 0"><b>'+(dayOffset===0?'היום':dayOffset>0?'בעוד '+dayOffset+' ימים':'לפני '+(-dayOffset)+' ימים')+', '+esc(heb)+' ('+esc(dt.toLocaleDateString('he-IL'))+')</b></p>'+locs.map(function(x){
+      return '<p style="margin:8px 0"><b>מסכת '+esc(d.tractates[x[0]].name)+' פרק '+heNum(x[1]+1)+' משנה '+heNum(x[2]+1)+':</b> <span class="mishDailyText" data-t="'+x[0]+'" data-c="'+x[1]+'" data-m="'+x[2]+'">טוען…</span></p>';}).join('');
+    locs.forEach(function(x){fetchTract(x[0]).then(function(t){
+      var el=document.querySelector('.mishDailyText[data-t="'+x[0]+'"][data-c="'+x[1]+'"][data-m="'+x[2]+'"]');
+      if(el)el.textContent=cleanName(t.chapters[x[1]][x[2]]);
+    }).catch(function(){});});
   }
   showDaily();
   document.getElementById('mishDayPrev').onclick=function(){dayOffset--;showDaily();};
@@ -175,22 +180,28 @@ fetchJSON('assets/mishnah-all.json').then(function(d){
   document.getElementById('mishDayToday').onclick=function(){dayOffset=0;showDaily();};
   var selT=document.getElementById('mishSelT'),selC=document.getElementById('mishSelC'),selM=document.getElementById('mishSelM');
   d.tractates.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent='סדר '+t.seder+' · מסכת '+t.name;selT.appendChild(o);});
-  function fillM(){var t=d.tractates[+selT.value],ch=t.chapters[+selC.value];selM.innerHTML='';ch.forEach(function(mn,i){var o=document.createElement('option');o.value=i;o.textContent='משנה '+heNum(i+1);selM.appendChild(o);});}
+  function fillM(){var n=d.tractates[+selT.value].chapters[+selC.value];selM.innerHTML='';for(var i=0;i<n;i++){var o=document.createElement('option');o.value=i;o.textContent='משנה '+heNum(i+1);selM.appendChild(o);}}
   function fillC(){var t=d.tractates[+selT.value];selC.innerHTML='';t.chapters.forEach(function(ch,i){var o=document.createElement('option');o.value=i;o.textContent='פרק '+heNum(i+1);selC.appendChild(o);});fillM();}
-  function showChosen(){var t=d.tractates[+selT.value],ci=+selC.value,mi=+selM.value;
-    document.getElementById('mishChosen').innerHTML='<p style="margin:8px 0"><b>סדר '+esc(t.seder)+' · מסכת '+esc(t.name)+' · פרק '+heNum(ci+1)+' · משנה '+heNum(mi+1)+':</b> '+esc(cleanName(t.chapters[ci][mi]))+'</p>';}
+  function showChosen(){var ti=+selT.value,ci=+selC.value,mi=+selM.value,t=d.tractates[ti];
+    document.getElementById('mishChosen').innerHTML='<p style="margin:8px 0">טוען…</p>';
+    fetchTract(ti).then(function(tr){
+      document.getElementById('mishChosen').innerHTML='<p style="margin:8px 0"><b>סדר '+esc(t.seder)+' · מסכת '+esc(t.name)+' · פרק '+heNum(ci+1)+' · משנה '+heNum(mi+1)+':</b> '+esc(cleanName(tr.chapters[ci][mi]))+'</p>';
+    }).catch(function(){document.getElementById('mishChosen').textContent='לא הצלחנו לטעון את המשנה.';});}
   selT.onchange=function(){fillC();showChosen();};
   selC.onchange=function(){fillM();showChosen();};
   selM.onchange=showChosen;
   fillC();showChosen();
   var table=document.getElementById('mishTable'),body=document.getElementById('mishBody');
-  d.tractates.forEach(function(t){
+  d.tractates.forEach(function(t,ti){
     var b=document.createElement('button');b.type='button';b.className='bigbtn alt';b.style.flex='0 0 auto';b.textContent=t.name;
     b.onclick=function(){
-      body.innerHTML='<h3>מסכת '+esc(t.name)+'</h3>'+t.chapters.map(function(ch,ci){
-        return '<h4>פרק '+heNum(ci+1)+'</h4>'+ch.map(function(mn,mi){return '<p style="margin:7px 0"><b>'+heNum(mi+1)+'</b> '+esc(cleanName(mn))+'</p>';}).join('');
-      }).join('');
-      body.scrollIntoView({behavior:'smooth'});
+      body.innerHTML='<h3>מסכת '+esc(t.name)+'</h3><p>טוען…</p>';
+      fetchTract(ti).then(function(tr){
+        body.innerHTML='<h3>מסכת '+esc(t.name)+'</h3>'+tr.chapters.map(function(ch,ci){
+          return '<h4>פרק '+heNum(ci+1)+'</h4>'+ch.map(function(mn,mi){return '<p style="margin:7px 0"><b>'+heNum(mi+1)+'</b> '+esc(cleanName(mn))+'</p>';}).join('');
+        }).join('');
+        body.scrollIntoView({behavior:'smooth'});
+      }).catch(function(){body.textContent='לא הצלחנו לטעון את המסכת.';});
     };
     table.appendChild(b);
   });
