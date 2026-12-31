@@ -1,5 +1,5 @@
-const CACHE='tfilah-vetorah-v13';
-const CORE=['./','./index.html','./manifest.webmanifest','./assets/icon-kotel-192.svg','./assets/icon-kotel-512.svg','./assets/apple-touch-icon.svg','./assets/kotel.svg','./assets/mishnah-by-letter.json','./assets/tehillim119.json'];
+const CACHE='tfilah-vetorah-v14';
+const CORE=['./','./index.html','./manifest.webmanifest','./assets/icon-kotel-torat-emet.svg','./assets/kotel.svg','./assets/mishnah-by-letter.json','./assets/tehillim119.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{

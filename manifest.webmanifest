@@ -11,22 +11,29 @@
   "theme_color": "#e65100",
   "icons": [
     {
-      "src": "assets/icon-kotel-192.svg",
+      "src": "https://drive.google.com/thumbnail?id=1_JcLH8R2sEU_0GX3oq_SIEAticr7eBWv&sz=w192",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-kotel-512.svg",
+      "src": "https://drive.google.com/thumbnail?id=1yWLz5eIQmweAUz_4n3dgXfd9tQJK0QYV&sz=w512",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-kotel-512.svg",
+      "src": "https://drive.google.com/thumbnail?id=1yWLz5eIQmweAUz_4n3dgXfd9tQJK0QYV&sz=w512",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-kotel-torat-emet.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
-  ]
+  ],
+  "id": "tfilah-vetorat-emet-kotel"
 }
