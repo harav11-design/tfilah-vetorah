@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>משנה יומית בקול הרב - תפילות ותורת אמת</title>
+<title>לשמיעת המשנה - תפילות ותורת אמת</title>
 <style>
 :root{--orange:#c2410c;--gold:#f59e0b;--bg:#f7f3e8;--card:#fffdf6}
 *{box-sizing:border-box}
@@ -29,8 +29,8 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:#9a3412}
 </head>
 <body>
 <header>
-<h1>משנה יומית בקול הרב</h1>
-<p>שתי משניות היום לפי סדר המשנה היומית העולמית, בקול הרב יוסף אלנקווה שליט״א</p>
+<h1>לשמיעת המשנה</h1>
+<p>שתי משניות היום לפי סדר המשנה היומית העולמית, </p>
 </header>
 <main>
 <a class="back" href="./">חזרה לאתר תפילות ותורת אמת</a>
@@ -65,13 +65,13 @@ function showDay(){
   var card=document.createElement('div');card.className='card';
   card.innerHTML='<div class="place">מסכת '+DATA.tractates[x[0]].name+' · פרק '+he(x[1]+1)+' · משנה '+he(x[2]+1)+'</div>'
    +'<div class="text">טוען משנה…</div>'
-   +'<div class="row"><button class="main playBtn">▶ שמעו את הרב קורא</button></div>'
+   +'<div class="row"><button class="main playBtn">▶ לשמיעת המשנה</button></div>'
    +'<audio controls preload="metadata"></audio><p class="note audioNote">השמע נטען…</p>'
    +'<div class="comment"><h2>הברטנורא ופורת יוסף</h2><div class="commentText">טוען פירוש…</div></div>';
   $('cards').appendChild(card);
   var btn=card.querySelector('.playBtn'),aud=card.querySelector('audio'),note=card.querySelector('.audioNote');
-  btn.onclick=function(){if(aud.paused){var p=aud.play();if(p&&p.catch)p.catch(function(){note.textContent='לחצו שוב להשמעה.';});btn.textContent='⏸ עצרו';}else{aud.pause();btn.textContent='▶ שמעו את הרב קורא';}};
-  aud.onended=function(){btn.textContent='▶ שמעו את הרב קורא';};
+  btn.onclick=function(){if(aud.paused){var p=aud.play();if(p&&p.catch)p.catch(function(){note.textContent='לחצו שוב להשמעה.';});btn.textContent='⏸ עצרו';}else{aud.pause();btn.textContent='▶ לשמיעת המשנה';}};
+  aud.onended=function(){btn.textContent='▶ לשמיעת המשנה';};
   fetchTract(x[0]).then(function(t){card.querySelector('.text').textContent=t.chapters[x[1]][x[2]];})
    .catch(function(){card.querySelector('.text').textContent='המשנה לא נטענה, נסו שוב';});
   fetchPorat(x[0]).then(function(d){
@@ -80,10 +80,10 @@ function showDay(){
   });
   if(!audioDayCache[iso])audioDayCache[iso]=fetch('assets/daily-mishnah-audio/'+iso+'.json').then(function(r){return r.ok?r.json():[];}).catch(function(){return[];});
   audioDayCache[iso].then(function(files){
-   if(!files[k]){btn.disabled=true;btn.textContent='ההשמעה בקול הרב תתווסף';note.textContent='ההשמעה בקול הרב ליום זה תתווסף בהמשך.';return;}
+   if(!files[k]){btn.disabled=true;btn.textContent='ההשמעה תתווסף';note.textContent='הלשמיעת המשנה ליום זה תתווסף בהמשך.';return;}
    var bin=atob(files[k]),bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
    aud.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-   note.textContent='לחצו שמעו את הרב קורא, או לחצו בנגן.';
+   note.textContent='לחצו לשמיעת המשנה, או לחצו בנגן.';
   });
  });
  window.scrollTo(0,0);

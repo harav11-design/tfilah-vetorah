@@ -22,7 +22,7 @@
 window.__installPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__installPrompt=e;});
 window.SITE_URL='https://harav11-design.github.io/tfilah-vetorah/';
-window.SHARE_MSG='תפילות ותורת אמת, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה, תהילים, פרשת השבוע עם המפרשים, הברטנורא ופורת יוסף, משנה יומית בקול הרב, תקצירי הדף היומי, הזוהר הקדוש, מאגרי ספרי קודש ועוד.\nמצוה להפיץ לשימוש חינמי לזיכוי הרבים.\n'+window.SITE_URL;
+window.SHARE_MSG='תפילות ותורת אמת, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה, תהילים, פרשת השבוע עם המפרשים, הברטנורא ופורת יוסף, לשמיעת המשנה, תקצירי הדף היומי, הזוהר הקדוש, מאגרי ספרי קודש ועוד.\nמצוה להפיץ לשימוש חינמי לזיכוי הרבים.\n'+window.SITE_URL;
 function showStepsModal(title,html){
   var m=document.getElementById('installModal');
   if(m){
@@ -577,7 +577,7 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידורי תפילה</a><a href="#limud">לימוד יומי</a><a href="#daf">תקצירי הדף היומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">משנה יומית בקול הרב</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#sifrei">מאגרי ספרי קודש</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">לשמיעת המשנה</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#sifrei">מאגרי ספרי קודש</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -2288,7 +2288,7 @@ function installFlow(){ if(window.addToHome){window.addToHome();return;}
 }
 
 /* share */
-var SHARE_TEXT='תפילות ותורת אמת, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה, תהילים, פרשת השבוע עם המפרשים, הברטנורא ופורת יוסף, משנה יומית בקול הרב, תקצירי הדף היומי, הזוהר הקדוש, מאגרי ספרי קודש ועוד.\nמצוה להפיץ לשימוש חינמי לזיכוי הרבים.';
+var SHARE_TEXT='תפילות ותורת אמת, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה, תהילים, פרשת השבוע עם המפרשים, הברטנורא ופורת יוסף, לשמיעת המשנה, תקצירי הדף היומי, הזוהר הקדוש, מאגרי ספרי קודש ועוד.\nמצוה להפיץ לשימוש חינמי לזיכוי הרבים.';
 /* The download link is fixed and always included at the end of every
    invitation - WhatsApp, system share and copy alike. The address of
    this page itself is never shared: inside the installed app and inside

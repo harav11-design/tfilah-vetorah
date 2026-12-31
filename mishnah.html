@@ -40,7 +40,7 @@ a.back{display:inline-block;margin:14px 0;font-size:19px;color:var(--purple)}
 <div id="progress"></div>
 <div id="text"></div>
 <div class="row">
-<button class="main" id="audioBtn">השמעה בקול הרב</button>
+<button class="main" id="audioBtn">לשמיעת המשנה</button>
 </div>
 <audio id="audioPlayer" controls preload="metadata" style="width:100%"></audio><p class="note" id="audioNote"></p>
 <div class="row">
@@ -118,14 +118,14 @@ function showComment(){renderText();}
 function audioKey(){return ti+'-'+ci+'-'+mi;}
 function updateAudio(){
  var b=$('audioBtn'),pl=$('audioPlayer'),note=$('audioNote'),k=audioKey();
- pl.pause();b.textContent='השמעה בקול הרב';
- if(!AUDIOIDX[k]){b.disabled=true;note.textContent='ההשמעה בקול הרב למשנה זו תתווסף כסדר.';pl.removeAttribute('src');pl.load();return;}
+ pl.pause();b.textContent='לשמיעת המשנה';
+ if(!AUDIOIDX[k]){b.disabled=true;note.textContent='הלשמיעת המשנה למשנה זו תתווסף כסדר.';pl.removeAttribute('src');pl.load();return;}
  b.disabled=false;note.textContent='השמע נטען…';
- if(audioCache[k]){pl.src=audioCache[k];note.textContent='לחצו השמעה בקול הרב, או לחצו בנגן.';return;}
+ if(audioCache[k]){pl.src=audioCache[k];note.textContent='לחצו לשמיעת המשנה, או לחצו בנגן.';return;}
  fetch('assets/mishnah-audio/'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
   var bin=atob(d.b64),bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
   audioCache[k]=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-  if(audioKey()===k){pl.src=audioCache[k];note.textContent='לחצו השמעה בקול הרב, או לחצו בנגן.';}
+  if(audioKey()===k){pl.src=audioCache[k];note.textContent='לחצו לשמיעת המשנה, או לחצו בנגן.';}
  }).catch(function(){note.textContent='השמע לא נטען, נסו שוב.';});
 }
 function nextMishnah(){var m=DATA.tractates[ti];
@@ -171,8 +171,8 @@ fetch('assets/mishnah-index.json').then(function(r){return r.json();}).then(func
  $('dayNext').onclick=function(){dayOffset++;showDaily();};
  $('dayToday').onclick=function(){dayOffset=0;showDaily();};
 }).catch(function(){$('place').textContent='הטקסט לא נטען, נסו שוב';});
-$('audioBtn').onclick=function(){var pl=$('audioPlayer');if(pl.paused){pl.play();this.textContent='עצירת ההשמעה';}else{pl.pause();this.textContent='השמעה בקול הרב';}};
-$('audioPlayer').onended=function(){$('audioBtn').textContent='השמעה בקול הרב';};
+$('audioBtn').onclick=function(){var pl=$('audioPlayer');if(pl.paused){pl.play();this.textContent='עצירת ההשמעה';}else{pl.pause();this.textContent='לשמיעת המשנה';}};
+$('audioPlayer').onended=function(){$('audioBtn').textContent='לשמיעת המשנה';};
 $('commentBtn').onclick=function(){
  commentOpen=!commentOpen;$('comment').style.display=commentOpen?'block':'none';
  this.textContent=commentOpen?'הסתר הברטנורא ופורת יוסף':'הברטנורא ופורת יוסף';
