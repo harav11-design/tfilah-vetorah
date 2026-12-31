@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="תפילות ותורת אמת">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=15">
+<link rel="manifest" href="manifest.webmanifest?v=18">
 <style>
 .add-home-btn{grid-column:1/-1;background:linear-gradient(180deg,#ff9800,#e65100 60%,#bf360c)!important;color:#fff!important;border:3px solid #ffd54f!important;font-size:27px!important;font-weight:900!important;min-height:92px!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(230,81,0,.55),inset 0 2px 0 rgba(255,255,255,.5)!important;text-shadow:0 2px 4px rgba(120,40,0,.6)}
 .add-home-btn small{font-size:17px!important;font-weight:700}
@@ -606,6 +606,19 @@ nav.chips a:active{background:#9a4a0c!important;color:#ffffff!important}
 #mikdash table.mk-table th{background:#fdf0d8!important;color:#3d2410!important}
 footer,.footer{background:#fdf0d8!important;color:#4a2c12!important;border-top:3px solid #b8860b!important}
 hr{border:none!important;height:2px!important;background:linear-gradient(90deg,transparent,#b8860b,#f6e27a,#b8860b,transparent)!important}
+</style>
+<style id="design-royal-sharp-v18">
+/* תיקון שורש: ביטול מילוי שקוף וצללית מטושטשת בכותרת הראשית */
+*{text-shadow:none!important;filter:none!important}
+header.top,header{background:linear-gradient(180deg,#fffdf7,#fdf0d8)!important;color:#3d2410!important}
+header.top *,header *{color:#3d2410!important;text-shadow:none!important;filter:none!important;-webkit-text-fill-color:#3d2410!important}
+header.top h1.main-title,header.top h1 .title-tfilot{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#5c3410!important;-webkit-text-fill-color:#5c3410!important;text-shadow:none!important;filter:none!important;font-weight:900!important}
+header.top h1 .title-line{background:none!important;color:#8a4b16!important;-webkit-text-fill-color:#8a4b16!important;text-shadow:none!important;filter:none!important;font-weight:900!important}
+header.top .bezrat-hashem{color:#7a3c0e!important;-webkit-text-fill-color:#7a3c0e!important}
+header.top .purple{color:#6b2d5b!important;-webkit-text-fill-color:#6b2d5b!important}
+.add-home-btn,button.main,.royal-btn.download{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+.add-home-btn small,button.main small{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 </style>
 </head>
 <body>
@@ -2517,7 +2530,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){var swHadController=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swHadController||swReloaded)return;swReloaded=true;location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=18',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});}</script>
 <script>
 (function(){
 'use strict';
