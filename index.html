@@ -503,7 +503,7 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידורי תפילה</a><a href="#limud">לימוד יומי</a><a href="#daf">תקצירי הדף היומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">משנה יומית בקול הרב</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">משנה יומית בקול הרב</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#sifrei">ספרי קודש</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -1295,6 +1295,31 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
   </div>
 </section>
 <!-- mikdash-end -->
+
+<section id="sifrei">
+  <h2>ספרי קודש</h2>
+  <div class="card">
+    <p style="font-size:21px;margin-top:0">ספרי הרב בשלמותם לקריאה. כל ספר שיועלה יהיה כאן. אפשר לחפש בתוך הספרים מילה או משפט.</p>
+    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+      <input type="text" id="bookSearch" placeholder="חיפוש מילה או משפט בספרים" style="flex:1;min-width:220px">
+      <button type="button" class="bigbtn" id="bookSearchBtn" style="flex:0 0 auto">חיפוש</button>
+    </div>
+    <div id="bookResults" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <div id="bookList" style="display:flex;flex-direction:column;gap:10px"></div>
+    <p style="margin:16px 0 0"><a class="bigbtn gold" style="display:block;text-align:center;text-decoration:none;padding:14px" href="https://www.sefaria.org/texts" target="_blank" rel="noopener">כל הספרים בספריא</a></p>
+  </div>
+  <div class="card" id="bookReaderCard" hidden>
+    <h3 id="bookTitle" style="margin-top:0"></h3>
+    <div class="row" style="display:flex;gap:10px;margin-bottom:12px">
+      <button type="button" class="bigbtn alt" id="bookBigger">הגדלה +</button>
+      <button type="button" class="bigbtn alt" id="bookSmaller">הקטנה -</button>
+    </div>
+    <div id="bookText" style="font-size:22px;line-height:1.9"></div>
+    <button type="button" class="bigbtn" id="bookMore" style="width:100%;margin-top:14px">המשך קריאה</button>
+  </div>
+</section>
 
 <section id="about">
   <h2>על האפליקציה</h2>
@@ -2987,6 +3012,77 @@ var monthDays=hMonthDays(h.year,h.month);
 var extra=(h.day===29&&monthDays===29);
 document.getElementById('tehDailyInfo').textContent='היום '+heNum(h.day)+' ב'+hMonthName(h.year,h.month)+' '+heYear(h.year)+', תהילים ליום '+heNum(h.day)+' בחודש: '+rangeLabel(DAILY[h.day-1])+(extra?', ובחודש חסר אומרים היום גם את פרקי יום ל׳.':'.');
 showDay(h.day,extra);
+})();
+</script>
+<script>
+(function(){
+var BOOKS=[
+ {t:'שינון שער הכוונות',f:'assets/book-shaar-hakavanot.json'},
+ {t:'שינון אוצרות חיים',f:'assets/book-otzrot-chaim.json'},
+ {t:'אוצר החכמה',f:'assets/book-otzar-hachochma.json'},
+ {t:'פתגמי הרב צבי יהודה הכהן קוק',f:'assets/book-pitgamim.json'},
+ {t:'התנך היומי',link:'https://muse.ai/s/htnk-hyvmy-rd7fvh33qxmh/pbbkUMgWaBohFH6bwTx3hWIaHpmMi2AV635f-0QWfZo'},
+ {t:'תקצירי ש״ס בבלי - ספר א, ברכות וסדר מועד',f:'assets/book-shas-bavli-1.json'},
+ {t:'תקצירי ש״ס בבלי - ספר ב, סדר נשים',f:'assets/book-shas-bavli-2.json'},
+ {t:'תקצירי ש״ס בבלי - ספר ג, סדר נזיקין',f:'assets/book-shas-bavli-3.json'},
+ {t:'תקצירי ש״ס בבלי - ספר ד, סדר קדשים',f:'assets/book-shas-bavli-4.json'},
+ {t:'תקצירי ש״ס בבלי - ספר ה, סדר טהרות',f:'assets/book-shas-bavli-5.json'},
+ {t:'תקצירי תלמוד ירושלמי - חלק א',f:'assets/book-shas-yer-1.json'},
+ {t:'תקצירי תלמוד ירושלמי - חלק ב',f:'assets/book-shas-yer-2.json'},
+ {t:'תקצירי תלמוד ירושלמי - חלק ג',f:'assets/book-shas-yer-3.json'},
+ {t:'תקצירי תלמוד ירושלמי - חלק ד',f:'assets/book-shas-yer-4.json'}
+];
+var cache={},cur=null,shown=0,font=22;
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function load(b){if(cache[b.f])return Promise.resolve(cache[b.f]);
+ return fetch(b.f).then(function(r){return r.json();}).then(function(d){cache[b.f]=d;return d;});}
+var list=document.getElementById('bookList');
+BOOKS.forEach(function(b,i){
+ if(b.link){var a=document.createElement('a');a.className='bigbtn';a.style.cssText='display:block;text-align:center;text-decoration:none;padding:14px';a.href=b.link;a.target='_blank';a.rel='noopener';a.textContent=b.t;list.appendChild(a);return;}
+ var btn=document.createElement('button');btn.type='button';btn.className='bigbtn';btn.textContent=b.t;
+ btn.onclick=function(){openBook(i,0);};list.appendChild(btn);
+});
+function renderMore(){
+ var d=cache[cur.f],box=document.getElementById('bookText'),end=Math.min(shown+200,d.paras.length),h='';
+ for(var i=shown;i<end;i++)h+='<p id="bp'+i+'" style="margin:0 0 10px">'+esc(d.paras[i])+'</p>';
+ box.insertAdjacentHTML('beforeend',h);shown=end;
+ document.getElementById('bookMore').hidden=shown>=d.paras.length;
+}
+function openBook(i,para){
+ cur=BOOKS[i];document.getElementById('bookTitle').textContent=cur.t;
+ document.getElementById('bookReaderCard').hidden=false;
+ document.getElementById('bookText').innerHTML='<p>טוען את הספר…</p>';shown=0;
+ load(cur).then(function(){document.getElementById('bookText').innerHTML='';
+  while(shown<=para&&shown<cache[cur.f].paras.length)renderMore();
+  var el=document.getElementById('bp'+para);
+  if(el){el.style.background='#ffe9c9';el.scrollIntoView();}
+  else document.getElementById('bookReaderCard').scrollIntoView();
+ }).catch(function(){document.getElementById('bookText').innerHTML='<p>הספר לא נטען, נסו שוב</p>';});
+}
+document.getElementById('bookMore').onclick=renderMore;
+document.getElementById('bookBigger').onclick=function(){font+=2;document.getElementById('bookText').style.fontSize=font+'px';};
+document.getElementById('bookSmaller').onclick=function(){font=Math.max(16,font-2);document.getElementById('bookText').style.fontSize=font+'px';};
+function norm(x){return x.replace(/[\u0591-\u05C7]/g,'').replace(/[״"]/g,'').replace(/׳/g,"'");}
+function search(){
+ var q=norm(document.getElementById('bookSearch').value.trim());
+ var box=document.getElementById('bookResults');
+ if(q.length<2){box.innerHTML='<p>כתבו מילה או משפט לחיפוש</p>';return;}
+ box.innerHTML='<p>מחפש בכל הספרים…</p>';
+ var jobs=BOOKS.map(function(b,i){return b.f?load(b).then(function(d){return{i:i,d:d};}).catch(function(){return null;}):Promise.resolve(null);});
+ Promise.all(jobs).then(function(all){
+  var out=[],total=0;
+  all.forEach(function(r){if(!r)return;
+   for(var j=0;j<r.d.paras.length&&out.length<100;j++){
+    if(norm(r.d.paras[j]).indexOf(q)>-1){total++;
+     out.push('<p style="margin:0 0 10px"><button type="button" class="bigbtn alt" data-b="'+r.i+'" data-p="'+j+'" style="width:100%;text-align:right">'+esc(BOOKS[r.i].t)+'</button><br>'+esc(r.d.paras[j].slice(0,240))+'</p>');}
+   }});
+  box.innerHTML=out.length?('<p><b>נמצאו '+total+' תוצאות</b></p>'+out.join('')):'<p>לא נמצא בספרים</p>';
+  box.querySelectorAll('button[data-b]').forEach(function(btn){
+   btn.onclick=function(){openBook(+btn.getAttribute('data-b'),+btn.getAttribute('data-p'));};});
+ });
+}
+document.getElementById('bookSearchBtn').onclick=search;
+document.getElementById('bookSearch').addEventListener('keydown',function(e){if(e.key==='Enter')search();});
 })();
 </script>
 <script src="assets/sections2.js"></script>
