@@ -164,7 +164,7 @@ body{background:linear-gradient(180deg,#e9e2cf 0,var(--bg) 340px)}
 header.top{
   background:
     linear-gradient(180deg,rgba(7,20,43,.88) 0%,rgba(10,30,61,.82) 55%,rgba(7,20,43,.92) 100%),
-    url(assets/kotel.jpg) center 38%/cover no-repeat;
+    url(assets/kotel.svg) center 38%/cover no-repeat;
   padding:30px 18px 24px;border-bottom:5px solid var(--gold2);
   box-shadow:0 10px 34px rgba(7,20,43,.35)}
 header.top::after{inset:10px;border:2px solid rgba(212,175,55,.75);border-radius:6px;
@@ -267,7 +267,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 @media(hover:hover){.bigbtn:hover{filter:brightness(1.07)}nav.chips a:hover{filter:brightness(1.15)}}
 header.top{background:
   linear-gradient(180deg,rgba(5,16,36,.90) 0%,rgba(10,30,61,.80) 52%,rgba(20,14,54,.90) 100%),
-  url(assets/kotel.jpg) center 34%/cover no-repeat;
+  url(assets/kotel.svg) center 34%/cover no-repeat;
   padding:28px 18px 26px;border-radius:0 0 28px 28px}
 header.top h1{background:linear-gradient(180deg,#fff3c4,#f3d97b 55%,#c99a1e);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -457,7 +457,7 @@ nav.chips a.current{outline:3px solid #fff;outline-offset:-3px;filter:brightness
 .updatebar span{color:#fff3e0}
 header.top{background:
   linear-gradient(180deg,rgba(191,54,12,.88) 0%,rgba(230,81,0,.82) 52%,rgba(245,124,0,.90) 100%),
-  url(assets/kotel.jpg) center 34%/cover no-repeat;
+  url(assets/kotel.svg) center 34%/cover no-repeat;
   border-bottom:5px solid #ffb74d}
 header.top::after{border-color:rgba(255,224,178,.85)}
 header.top .rights{color:#ffe0b2}
@@ -1875,7 +1875,7 @@ function renderHalacha(){
     cur=Math.max(0,Math.min(HALACHA_VIDEOS.length-1,i));
     var v=HALACHA_VIDEOS[cur];
     player.style.padding='0';
-    player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.jpg" src="'+v.src+'"></video>';
+    player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.svg" src="'+v.src+'"></video>';
     nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · '+fmtDur(v.sec);
     arch.querySelectorAll('button[data-n]').forEach(function(b){b.classList.toggle('on',+b.dataset.n===v.n);});
     var prev=$('halPrev'),next=$('halNext');
@@ -1883,7 +1883,7 @@ function renderHalacha(){
     if(next)next.disabled=cur>=HALACHA_VIDEOS.length-1;
     var vid=player.querySelector('video');
     if(vid)vid.addEventListener('error',function(){
-      nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' - בדקו את החיבור לרשת ונסו שוב';
+      nowEl.innerHTML='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · <a href="https://www.youtube.com/channel/UCfAwe_LiamGmzE830YT_3gw" target="_blank" rel="noopener">לצפייה בשיעורי הרב ביוטיוב</a>';
     });
     if(autoplay&&vid){var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});}
   }
