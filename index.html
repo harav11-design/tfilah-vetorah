@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e65100">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="תפילה ותורה">
@@ -164,7 +164,7 @@ body{background:linear-gradient(180deg,#e9e2cf 0,var(--bg) 340px)}
 header.top{
   background:
     linear-gradient(180deg,rgba(7,20,43,.88) 0%,rgba(10,30,61,.82) 55%,rgba(7,20,43,.92) 100%),
-    url(assets/kotel.svg) center 38%/cover no-repeat;
+    url(assets/kotel.jpg) center 38%/cover no-repeat;
   padding:30px 18px 24px;border-bottom:5px solid var(--gold2);
   box-shadow:0 10px 34px rgba(7,20,43,.35)}
 header.top::after{inset:10px;border:2px solid rgba(212,175,55,.75);border-radius:6px;
@@ -267,7 +267,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 @media(hover:hover){.bigbtn:hover{filter:brightness(1.07)}nav.chips a:hover{filter:brightness(1.15)}}
 header.top{background:
   linear-gradient(180deg,rgba(5,16,36,.90) 0%,rgba(10,30,61,.80) 52%,rgba(20,14,54,.90) 100%),
-  url(assets/kotel.svg) center 34%/cover no-repeat;
+  url(assets/kotel.jpg) center 34%/cover no-repeat;
   padding:28px 18px 26px;border-radius:0 0 28px 28px}
 header.top h1{background:linear-gradient(180deg,#fff3c4,#f3d97b 55%,#c99a1e);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -405,6 +405,13 @@ details.azkara summary{font-size:23px;font-weight:900;cursor:pointer;color:var(-
 header.top h1.main-title{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:#f6dc7d}
 header.top h1 .title-tfilot{font-size:clamp(58px,16vw,92px);line-height:1.05;font-weight:900;color:#ffd83d;text-shadow:0 0 22px rgba(255,216,61,.75),0 3px 12px rgba(0,0,0,.8)}
 header.top h1 .title-line{font-size:clamp(30px,8vw,44px);line-height:1.2;font-weight:900;color:#f6dc7d;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+
+/* one box opens its section immediately, nothing else in the way */
+html{scroll-behavior:auto}
+section{display:none}
+section.active{display:block}
+#spread.active{display:block}
+nav.chips a.current{outline:3px solid #fff;outline-offset:-3px;filter:brightness(1.15)}
 </style>
 <style>
 /* mikdash section */
@@ -446,7 +453,7 @@ header.top h1 .title-line{font-size:clamp(30px,8vw,44px);line-height:1.2;font-we
 .updatebar span{color:#fff3e0}
 header.top{background:
   linear-gradient(180deg,rgba(191,54,12,.88) 0%,rgba(230,81,0,.82) 52%,rgba(245,124,0,.90) 100%),
-  url(assets/kotel.svg) center 34%/cover no-repeat;
+  url(assets/kotel.jpg) center 34%/cover no-repeat;
   border-bottom:5px solid #ffb74d}
 header.top::after{border-color:rgba(255,224,178,.85)}
 header.top .rights{color:#ffe0b2}
@@ -494,7 +501,7 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 
 <div class="wrap">
 <nav class="chips">
-  <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידורי תפילה</a><a href="#limud">לימוד יומי</a>
+  <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידורי תפילה</a><a href="#limud">לימוד יומי</a><a href="#daf">תקצירי הדף היומי</a>
   <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#about">על האפליקציה</a>
 </nav>
 
@@ -574,6 +581,10 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
     <button class="bigbtn alt" id="aliyahBtn" style="margin-top:10px">עליית התורה של היום</button>
     <p class="note" id="chokNote"></p>
   </div>
+</section>
+
+<section id="daf">
+  <h2>תקצירי הדף היומי</h2>
   <div class="card">
     <div class="dafhead" id="dafBavliHead">תקציר הדף היומי - בבלי</div>
     <p style="margin:6px 0" id="dafBavliInfo">…</p>
@@ -865,20 +876,6 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
     <p class="note">השלושים ביום השלושים מהפטירה, כשהפטירה היא היום הראשון. היארצייט, יום השנה, באותו תאריך עברי בכל שנה. נפטר באדר א׳, היארצייט באדר א׳ גם בשנה מעוברת. נפטר באדר בשנה פשוטה, בשנה מעוברת היארצייט באדר שני. נפטר בל׳ חשון או בל׳ כסלו ובשנה זו החודש חסר, היארצייט בראש חודש שלאחריו.</p>
   </div>
 
-  <div class="card calc-card" id="azkara">
-    <h3>לימוד משנה לפי אותיות נשמה ואותיות השם</h3>
-    <div class="calc-row"><label for="mishnahName">שם הנפטר</label><input type="text" id="mishnahName" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="mishnahBtn" style="flex:1">הצגת משניות</button></div>
-    <div class="calc-out" id="mishnahOut"></div>
-    <p class="note">משניות המתחילות באותיות שם הנפטר ובאותיות נ־ש־מ־ה, מנהג ללמוד לעילוי נשמת הנפטר, שהרי משנה אותיות נשמה. הטקסט ממקור המשנה בספריא.</p>
-  </div>
-
-  <div class="card calc-card">
-    <h3>תהילים קי״ט לפי אותיות לאזכרה</h3>
-    <div class="calc-row"><label for="tehillimName">שם הנפטר</label><input type="text" id="tehillimName" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="tehillimBtn" style="flex:1">הצגת הפסוקים</button></div>
-    <div class="calc-out" id="tehillimOut"></div>
-    <p class="note">פסוקי תהילים קי״ט של אותיות שם הנפטר ואותיות נ־ש־מ־ה, מנוקדים מנוסח ברויאר, כמנהג לקרוא לאזכרה ולעילוי נשמה.</p>
-  </div>
-
   <div class="card calc-card">
     <h3>גיל מדויק וספירת העומר</h3>
     <div class="calc-row"><label for="ageGreg">תאריך לידה לועזי</label><input type="date" id="ageGreg"><button class="bigbtn" id="ageBtn" style="flex:1">חישוב גיל</button></div>
@@ -969,6 +966,24 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
       <p style="margin:0"><b>אורך השנה:</b> שנה פשוטה 353, 354 או 355 ימים, ושנה מעוברת 383, 384 או 385 ימים, לפי מלאות חשון וכסלו.</p>
     </div>
   </div>
+</section>
+
+<section id="azkara">
+  <h2>אזכרה, משנה ותהילים קי״ט</h2>
+  <div class="card calc-card">
+    <h3>לימוד משנה לפי אותיות נשמה ואותיות השם</h3>
+    <div class="calc-row"><label for="mishnahName">שם הנפטר</label><input type="text" id="mishnahName" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="mishnahBtn" style="flex:1">הצגת משניות</button></div>
+    <div class="calc-out" id="mishnahOut"></div>
+    <p class="note">משניות המתחילות באותיות שם הנפטר ובאותיות נ־ש־מ־ה, מנהג ללמוד לעילוי נשמת הנפטר, שהרי משנה אותיות נשמה. הטקסט ממקור המשנה בספריא.</p>
+  </div>
+
+  <div class="card calc-card">
+    <h3>תהילים קי״ט לפי אותיות לאזכרה</h3>
+    <div class="calc-row"><label for="tehillimName">שם הנפטר</label><input type="text" id="tehillimName" placeholder="למשל יוסף" style="flex:1"><button class="bigbtn" id="tehillimBtn" style="flex:1">הצגת הפסוקים</button></div>
+    <div class="calc-out" id="tehillimOut"></div>
+    <p class="note">פסוקי תהילים קי״ט של אותיות שם הנפטר ואותיות נ־ש־מ־ה, מנוקדים מנוסח ברויאר, כמנהג לקרוא לאזכרה ולעילוי נשמה.</p>
+  </div>
+
 </section>
 
 <!-- mikdash-start -->
@@ -1130,7 +1145,7 @@ nav.chips a:active{background:linear-gradient(180deg,#e65100,#bf360c);color:#fff
 <nav class="tabbar" aria-label="ניווט ראשי">
   <div class="tabbar-inner">
     <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>היום</a>
-    <a href="#siddur" data-tab="siddur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5Z"/><path d="M12 6v14"/></svg>סידור</a>
+    <a href="#siddur" data-tab="siddur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5Z"/><path d="M12 6v14"/></svg>סידורי תפילה</a>
     <a href="#sichot" data-tab="sichot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>שיחות הרב</a>
     <a href="#limud" data-tab="limud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>לימוד</a>
     <button type="button" id="tabShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>שיתוף</button>
@@ -1760,7 +1775,7 @@ function renderHalacha(){
     cur=Math.max(0,Math.min(HALACHA_VIDEOS.length-1,i));
     var v=HALACHA_VIDEOS[cur];
     player.style.padding='0';
-    player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.svg" src="'+v.src+'"></video>';
+    player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.jpg" src="'+v.src+'"></video>';
     nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · '+fmtDur(v.sec);
     arch.querySelectorAll('button[data-n]').forEach(function(b){b.classList.toggle('on',+b.dataset.n===v.n);});
     var prev=$('halPrev'),next=$('halNext');
@@ -2801,5 +2816,42 @@ showDay(h.day,extra);
 })();
 </script>
 <script src="assets/sections2.js"></script>
+
+<script>
+(function(){
+  var sections=[].slice.call(document.querySelectorAll('section[id]'));
+  function show(id,scroll){
+    var target=document.getElementById(id);
+    if(!target||target.tagName!=='SECTION') id='today';
+    sections.forEach(function(sec){
+      sec.classList.toggle('active', sec.id===id || (id==='about'&&sec.id==='spread'));
+    });
+    document.querySelectorAll('nav.chips a[href^="#"]').forEach(function(a){
+      a.classList.toggle('current', a.getAttribute('href')==='#'+id);
+    });
+    if(scroll){
+      var nav=document.querySelector('nav.chips');
+      var y=nav?nav.getBoundingClientRect().bottom+window.scrollY:0;
+      window.scrollTo(0,Math.max(0,y-8));
+    }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a) return;
+    var id=a.getAttribute('href').slice(1);
+    var target=document.getElementById(id);
+    if(!target) return;
+    e.preventDefault();
+    if(target.tagName!=='SECTION'){
+      var sec=target.closest('section[id]');
+      if(sec) id=sec.id;
+    }
+    if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
+    show(id,true);
+  });
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1)||'today',true);});
+  show(location.hash.slice(1)||'today',false);
+})();
+</script>
 </body>
 </html>
