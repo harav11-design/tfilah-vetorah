@@ -408,7 +408,7 @@ section{margin-top:30px}
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידור תפילה</a><a href="#limud">לימוד יומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">זוהר ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -590,6 +590,141 @@ section{margin-top:30px}
   <p class="note">הרשימות מתעדכנות באתרים עצמם. מומלץ לברר זמני תפילה בטלפון לפני ההגעה.</p>
 </section>
 
+<style>
+.calc-card{margin-bottom:14px}
+.calc-card h3{font-size:24px;color:var(--navy);margin:0 0 8px;text-align:center}
+@media (prefers-color-scheme: dark){.calc-card h3{color:var(--gold2)}}
+.calc-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.calc-row label{font-size:19px;font-weight:bold}
+.calc-row input,.calc-row select{font-size:20px;padding:10px;border-radius:10px;border:1.5px solid var(--navy2);background:var(--card);color:var(--ink);font-family:inherit;min-height:50px}
+.calc-row input[type=number]{width:110px}
+.calc-out{font-size:21px;line-height:1.65;background:color-mix(in srgb,var(--gold2) 14%,transparent);border-radius:12px;padding:12px 14px;margin-top:10px}
+.calc-out:empty{display:none}
+.calc-out b{color:var(--navy)}
+@media (prefers-color-scheme: dark){.calc-out b{color:var(--gold2)}}
+.calc-table{width:100%;border-collapse:collapse;font-size:19px}
+.calc-table th,.calc-table td{border:1px solid color-mix(in srgb,var(--navy2) 35%,transparent);padding:8px 6px;text-align:right;vertical-align:top}
+.calc-table th{background:var(--navy);color:#f7ecd0}
+.calc-scroll{overflow-x:auto}
+</style>
+<section id="calculator">
+  <h2>מחשבון יהודי</h2>
+  <p class="note" style="font-size:19px;text-align:center">חישובי לוח עברי, מועדים, מולדות, שיעורים ומידות. התאריך העברי מתחיל בערב, עם שקיעת החמה.</p>
+
+  <div class="card calc-card">
+    <h3>המרת תאריכים</h3>
+    <div class="calc-row"><label for="calcGreg">תאריך לועזי</label><input type="date" id="calcGreg"><button class="bigbtn" id="calcGregBtn" style="flex:1">המרה לעברי</button></div>
+    <div class="calc-row"><label>תאריך עברי</label>
+      <input type="number" id="calcHDay" min="1" max="30" aria-label="יום עברי">
+      <select id="calcHMonth" aria-label="חודש עברי"></select>
+      <input type="number" id="calcHYear" aria-label="שנה עברית לבריאת העולם">
+      <button class="bigbtn alt" id="calcHebBtn" style="flex:1">המרה ללועזי</button></div>
+    <div class="calc-out" id="calcConvertOut"></div>
+  </div>
+
+  <div class="card calc-card">
+    <h3>בר מצוה</h3>
+    <div class="calc-row"><label for="bmGreg">תאריך לידה לועזי</label><input type="date" id="bmGreg"><button class="bigbtn" id="bmGregBtn" style="flex:1">חישוב</button></div>
+    <div class="calc-row"><label>או תאריך לידה עברי</label>
+      <input type="number" id="bmHDay" min="1" max="30" aria-label="יום לידה עברי">
+      <select id="bmHMonth" aria-label="חודש לידה עברי"></select>
+      <input type="number" id="bmHYear" aria-label="שנת לידה עברית">
+      <button class="bigbtn alt" id="bmHebBtn" style="flex:1">חישוב</button></div>
+    <div class="calc-out" id="bmOut"></div>
+    <p class="note">הבר מצוה חלה באותו תאריך עברי, אחרי שלוש עשרה שנה. נולד באדר א׳ ובשנת הבר מצוה שני אדרים, הבר מצוה באדר א׳. נולד באדר בשנה פשוטה ובשנת הבר מצוה שני אדרים, הבר מצוה באדר שני. נולד בל׳ חשון או בל׳ כסלו ובשנת הבר מצוה אין תאריך כזה, הבר מצוה בראש חודש שלאחריו, א׳ כסלו או א׳ טבת.</p>
+  </div>
+
+  <div class="card calc-card">
+    <h3>פדיון הבן</h3>
+    <div class="calc-row"><label for="pidGreg">תאריך לידה לועזי</label><input type="date" id="pidGreg"><button class="bigbtn" id="pidBtn" style="flex:1">חישוב יום הפדיון</button></div>
+    <div class="calc-out" id="pidOut"></div>
+    <p class="note">הפדיון ביום השלושים ואחד ללידה, כשהלידה היא היום הראשון. חל יום הפדיון בשבת או ביום טוב, הפדיון נדחה ליום שלאחריו.</p>
+  </div>
+
+  <div class="card calc-card">
+    <h3>שלושים ויארצייט</h3>
+    <div class="calc-row"><label for="shlGreg">תאריך פטירה לועזי</label><input type="date" id="shlGreg"><button class="bigbtn" id="shlBtn" style="flex:1">חישוב</button></div>
+    <div class="calc-out" id="shlOut"></div>
+    <p class="note">השלושים ביום השלושים מהפטירה, כשהפטירה היא היום הראשון. היארצייט באותו תאריך עברי בכל שנה.</p>
+  </div>
+
+  <div class="card calc-card">
+    <h3>גיל מדויק וספירת העומר</h3>
+    <div class="calc-row"><label for="ageGreg">תאריך לידה לועזי</label><input type="date" id="ageGreg"><button class="bigbtn" id="ageBtn" style="flex:1">חישוב גיל</button></div>
+    <div class="calc-out" id="ageOut"></div>
+    <div class="calc-out" id="omerOut"></div>
+  </div>
+
+  <div class="card calc-card">
+    <h3>מולדות החודש, חגי השנה ושבתות מברכים</h3>
+    <div class="calc-row"><label for="yearInput">שנה עברית לבריאת העולם</label><input type="number" id="yearInput"><button class="bigbtn" id="yearBtn" style="flex:1">הצגת השנה</button></div>
+    <div class="calc-out" id="yearInfoOut"></div>
+    <h3 style="margin-top:16px">מולדות החודש</h3>
+    <div class="calc-scroll"><table class="calc-table"><thead><tr><th>חודש</th><th>המולד</th><th>ראש חודש</th></tr></thead><tbody id="moladBody"></tbody></table></div>
+    <p class="note">שעות המולד נמנות מתחילת הלילה, שש בערב. שעה אחת היא אלף ושמונים חלקים, וחלק אחד הוא שלוש שניות ושליש.</p>
+    <h3 style="margin-top:16px">חגי השנה ומועדיה</h3>
+    <div class="calc-scroll"><table class="calc-table"><thead><tr><th>מועד</th><th>תאריך עברי</th><th>יום ותאריך לועזי</th></tr></thead><tbody id="holidayBody"></tbody></table></div>
+    <h3 style="margin-top:16px">שבתות מברכים</h3>
+    <div class="calc-scroll"><table class="calc-table"><thead><tr><th>מברכים חודש</th><th>שבת מברכים</th><th>פרשת השבוע</th></tr></thead><tbody id="mevarchimBody"></tbody></table></div>
+  </div>
+
+  <div class="card calc-card">
+    <h3>מועדי השנה לפי ליל הסדר, סימן א״ת ב״ש</h3>
+    <div class="calc-row"><label for="atbashYear">שנה עברית</label><input type="number" id="atbashYear"><button class="bigbtn" id="atbashBtn" style="flex:1">חישוב</button></div>
+    <div class="calc-scroll"><table class="calc-table"><thead><tr><th>סימן</th><th>מועד</th><th>תאריך עברי</th><th>יום ותאריך לועזי</th></tr></thead><tbody id="atbashBody"></tbody></table></div>
+    <p class="note">א״ת: כמו ביום הראשון של פסח יחול תשעה באב. ב״ש: כמו ביום השני, שבועות ושחרור ירושלים. ג״ר: כמו בשלישי, ראש השנה. ד״ק: כמו ברביעי, סוכות שקוראים בו קהלת. ה״צ: כמו בחמישי, צום הכיפורים. ו״פ: כמו בשישי, פורים שלפני הפסח. ז״ע: כמו בשביעי, עצמאות.</p>
+  </div>
+
+  <div class="card calc-card">
+    <h3>ברכת החמה, פעם בעשרים ושמונה שנה</h3>
+    <div class="calc-scroll"><table class="calc-table"><thead><tr><th>שנה עברית</th><th>תאריך עברי</th><th>יום ותאריך לועזי</th></tr></thead><tbody id="chamaBody"></tbody></table></div>
+    <p class="note">ברכת החמה נאמרת בבוקר יום רביעי, כשמחזור החמה של עשרים ושמונה שנה חוזר לתחילתו, תחילת ליל רביעי.</p>
+  </div>
+
+  <div class="card calc-card">
+    <h3>שיעורים ומידות</h3>
+    <div class="calc-scroll"><table class="calc-table">
+      <thead><tr><th>שיעור</th><th>הגדרה</th><th>רבי חיים נאה</th><th>החזון איש</th></tr></thead>
+      <tbody>
+        <tr><td>כגרוגרת</td><td>שליש ביצה</td><td>19.2 סמ״ק</td><td>33.2 סמ״ק</td></tr>
+        <tr><td>כזית</td><td>חצי ביצה</td><td>28.8 סמ״ק</td><td>49.8 סמ״ק</td></tr>
+        <tr><td>ככותבת</td><td>גדולה מכזית וקטנה מכביצה</td><td colspan="2">כ־40 סמ״ק</td></tr>
+        <tr><td>כביצה</td><td>יחידת היסוד</td><td>57.6 סמ״ק</td><td>100 סמ״ק</td></tr>
+        <tr><td>רביעית</td><td>רביעית הלוג, ביצה וחצי</td><td>86.4 סמ״ק</td><td>150 סמ״ק</td></tr>
+        <tr><td>לוג</td><td>שש ביצים</td><td>345.6 סמ״ק</td><td>600 סמ״ק</td></tr>
+        <tr><td>קב</td><td>ארבעה לוגים</td><td>1.38 ליטר</td><td>2.4 ליטר</td></tr>
+        <tr><td>סאה</td><td>ששה קבין</td><td>8.3 ליטר</td><td>14.4 ליטר</td></tr>
+        <tr><td>איפה, בת</td><td>שלש סאין</td><td>24.9 ליטר</td><td>43.2 ליטר</td></tr>
+        <tr><td>כור, חומר</td><td>עשר איפות</td><td>248.8 ליטר</td><td>432 ליטר</td></tr>
+        <tr><td>אצבע, אגודל</td><td>יחידת היסוד</td><td>2 ס״מ</td><td>2.4 ס״מ</td></tr>
+        <tr><td>טפח</td><td>ארבע אצבעות</td><td>8 ס״מ</td><td>9.6 ס״מ</td></tr>
+        <tr><td>סיט</td><td>שני טפחים</td><td>16 ס״מ</td><td>19.2 ס״מ</td></tr>
+        <tr><td>זרת</td><td>שלשה טפחים, חצי אמה</td><td>24 ס״מ</td><td>28.8 ס״מ</td></tr>
+        <tr><td>אמה</td><td>ששה טפחים</td><td>48 ס״מ</td><td>57.6 ס״מ</td></tr>
+        <tr><td>קנה</td><td>שש אמות</td><td>2.88 מטר</td><td>3.46 מטר</td></tr>
+        <tr><td>מיל</td><td>אלפיים אמה</td><td>960 מטר</td><td>1152 מטר</td></tr>
+        <tr><td>פרסה</td><td>ארבעה מילין</td><td>3.84 ק״מ</td><td>4.61 ק״מ</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">הערכים לפי שיטות רבי חיים נאה והחזון איש המקובלות בלוחות השיעורים. למעשה יש לנהוג כהוראת רב.</p>
+  </div>
+
+  <div class="card calc-card">
+    <h3>כללי הלוח העברי</h3>
+    <div class="calc-out" style="display:block">
+      <p style="margin:0 0 8px"><b>לא אד״ו ראש:</b> ראש השנה אינו חל ביום ראשון, רביעי או שישי.</p>
+      <p style="margin:0 0 8px"><b>לא בד״ו פסח:</b> היום הראשון של פסח אינו חל ביום שני, רביעי או שישי.</p>
+      <p style="margin:0 0 8px"><b>לא גה״ז עצרת:</b> שבועות והושענא רבה אינם חלים ביום שלישי, חמישי או שבת.</p>
+      <p style="margin:0 0 8px"><b>לא אד״ו צום:</b> יום הכיפורים אינו חל ביום ראשון, רביעי או שישי. <b>לא בד״ז פורים:</b> פורים אינו חל ביום שני, רביעי או שבת. <b>לא ג׳ חנוכה:</b> היום הראשון של חנוכה אינו חל ביום שלישי.</p>
+      <p style="margin:0 0 8px"><b>מולד זקן:</b> חל מולד תשרי בחצות היום או לאחריו, ראש השנה נדחה ליום שלאחריו.</p>
+      <p style="margin:0 0 8px"><b>גטר״ד:</b> חל מולד תשרי של שנה פשוטה ביום שלישי, בתשע שעות ומאתיים וארבעה חלקים או יותר, ראש השנה נדחה ליום חמישי.</p>
+      <p style="margin:0 0 8px"><b>בט״ו תקפ״ט:</b> חל מולד תשרי של שנה שאחרי מעוברת ביום שני, בשלש שעות וחמש מאות ושמונים ותשעה חלקים או יותר, ראש השנה נדחה ליום שלישי.</p>
+      <p style="margin:0 0 8px"><b>מחזור תשע עשרה שנים:</b> במחזור שבע שנים מעוברות, בשנים ג׳, ו׳, ח׳, י״א, י״ד, י״ז וי״ט למחזור, ובהן שני אדרים.</p>
+      <p style="margin:0"><b>אורך השנה:</b> שנה פשוטה 353, 354 או 355 ימים, ושנה מעוברת 383, 384 או 385 ימים, לפי מלאות חשון וכסלו.</p>
+    </div>
+  </div>
+</section>
+
 <section id="spread">
   <h2>הפצה לזיכוי הרבים</h2>
   <div class="card spread-card">
@@ -647,7 +782,7 @@ section{margin-top:30px}
     <div class="share-linkbox">
       <label for="shareLinkText" id="shareLinkLabel">ההזמנה והקישור להעתקה ידנית</label>
       <textarea id="shareLinkText" rows="8" readonly dir="rtl" style="text-align:right">תפילה ותורה יומי מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.
-סידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, זוהר יומי, רמב״ם יומי, תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי ושיחות הרב צבי יהודה לפרשת השבוע מחולקות לשישה ימים.
+סידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, זוהר יומי, רמב״ם יומי, תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי, שיחות הרב צבי יהודה לפרשת השבוע ומחשבון יהודי.
 מצוה להפיץ את האפליקציה לשימוש חינמי לזיכוי הרבים.
 https://drive.google.com/uc?id=1XmeX8h5QydlmT92ymK7rKCYX8owVovBC&export=download</textarea>
     </div>
@@ -680,7 +815,7 @@ function hDelay(year){
 }
 function hLeap(year){ return ((7*year+1)%19)<7; }
 function hMonths(year){ return hLeap(year)?13:12; }
-function hYearDays(year){ return hElapsed(year+1)-hElapsed(year); }
+function hYearDays(year){ return (hElapsed(year+1)+hDelay(year+1))-(hElapsed(year)+hDelay(year)); }
 function hMonthDays(year,month){ // month: 1=Nisan ... 7=Tishrei ... 12=Adar,13=Adar II
   if(month===2||month===4||month===6||month===10||month===13) return 29;
   if(month===12 && !hLeap(year)) return 29;
@@ -1425,7 +1560,7 @@ function installFlow(){
 }
 
 /* share */
-var SHARE_TEXT='תפילה ותורה יומי מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, זוהר יומי, רמב״ם יומי, תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי ושיחות הרב צבי יהודה לפרשת השבוע מחולקות לשישה ימים.\nמצוה להפיץ את האפליקציה לשימוש חינמי לזיכוי הרבים.';
+var SHARE_TEXT='תפילה ותורה יומי מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, זוהר יומי, רמב״ם יומי, תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי, שיחות הרב צבי יהודה לפרשת השבוע ומחשבון יהודי.\nמצוה להפיץ את האפליקציה לשימוש חינמי לזיכוי הרבים.';
 /* The download link is fixed and always included at the end of every
    invitation - WhatsApp, system share and copy alike. The address of
    this page itself is never shared: inside the installed app and inside
@@ -1531,7 +1666,7 @@ function renderAbout(){
   $('aboutBox').innerHTML=
    '<p style="margin:0 0 6px">תפילה ותורה יומי מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>'+
    '<p style="margin:0 0 6px">סידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, זוהר יומי ורמב״ם יומי.</p>'+
-   '<p style="margin:0 0 6px">תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי ושיחות הרב צבי יהודה לפרשת השבוע מחולקות לשישה ימים.</p>'+
+   '<p style="margin:0 0 6px">תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי, שיחות הרב צבי יהודה לפרשת השבוע ומחשבון יהודי.</p>'+
    '<p style="margin:0 0 6px">© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א.</p>'+
    '<p style="margin:0">מצוה להפיץ את האפליקציה לשימוש חינמי לזיכוי הרבים.</p>';
 }
@@ -1601,5 +1736,247 @@ document.addEventListener('DOMContentLoaded',function(){
 
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+var WD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+var GM=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+function jdDow(jd){return (jd+1)%7;}
+function jdToGreg(jd){var d=new Date((jd-2440588)*86400000);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()};}
+function fmtGreg(jd){var g=jdToGreg(jd);return 'יום '+WD[jdDow(jd)]+', '+g.d+' ב'+GM[g.m-1]+' '+g.y;}
+function heYearFull(y){var th=Math.floor(y/1000),rest=y%1000;return (th?heNum(th).replace('׳','׳'):'')+heNum(rest);}
+function fmtHeb(h){return heNum(h.day)+' ב'+hMonthName(h.year,h.month)+' '+heYearFull(h.year)+' לבריאת העולם';}
+function fmtBoth(jd){return '<b>'+fmtHeb(jdToHebrew(jd))+'</b><br>'+fmtGreg(jd);}
+function parseGreg(id){var v=$(id).value;if(!v)return null;var p=v.split('-');return gregToJD(+p[0],+p[1],+p[2]);}
+var MONTH_OPTS=[[7,'תשרי'],[8,'חשון'],[9,'כסלו'],[10,'טבת'],[11,'שבט'],[12,'אדר / אדר א׳'],[13,'אדר ב׳'],[1,'ניסן'],[2,'אייר'],[3,'סיון'],[4,'תמוז'],[5,'אב'],[6,'אלול']];
+function fillMonths(id){$(id).innerHTML=MONTH_OPTS.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('');}
+function readHeb(dId,mId,yId){
+  var d=+$(''+dId).value,m=+$(''+mId).value,y=+$(''+yId).value;
+  if(!y||!d||d<1||d>30)return null;
+  if(m===13&&!hLeap(y))return {error:'בשנת '+heYearFull(y)+' אין אדר ב׳, זו שנה פשוטה.'};
+  if(d>hMonthDays(y,m))return {error:'בחודש '+hMonthName(y,m)+' '+heYearFull(y)+' יש '+hMonthDays(y,m)+' ימים בלבד.'};
+  return {year:y,month:m,day:d};
+}
+/* anniversary in target year, with Adar and 30 Cheshvan/Kislev rules */
+function anniversary(b,targetYear){
+  var month=b.month,day=b.day,note='';
+  if(b.month===12){ /* born Adar I (leap) or Adar (plain): distinguish by birth year */
+    if(hLeap(b.year)){ month=12; if(hLeap(targetYear))note='נולד באדר א׳, ולכן היום באדר א׳ גם בשנה מעוברת.'; }
+    else { month=hLeap(targetYear)?13:12; if(hLeap(targetYear))note='נולד באדר בשנה פשוטה, ולכן בשנה מעוברת היום באדר שני.'; }
+  }
+  if(b.month===13){ month=hLeap(targetYear)?13:12; if(!hLeap(targetYear))note='נולד באדר ב׳, ובשנה פשוטה היום באדר.'; }
+  if(day===30&&day>hMonthDays(targetYear,month)){
+    var nm=month===13?1:(month===6?7:month+1);
+    var ny=(month===6)?targetYear+1:targetYear;
+    note='נולד בל׳ '+hMonthName(b.year,b.month)+', ובשנה זו החודש חסר, ולכן היום בראש חודש שלאחריו.';
+    return {h:{year:ny,month:nm,day:1},note:note};
+  }
+  return {h:{year:targetYear,month:month,day:day},note:note};
+}
+/* sedra (Israel) */
+var PAR=['בראשית','נח','לך־לך','וירא','חיי שרה','תולדות','ויצא','וישלח','וישב','מקץ','ויגש','ויחי','שמות','וארא','בא','בשלח','יתרו','משפטים','תרומה','תצוה','כי תשא','ויקהל','פקודי','ויקרא','צו','שמיני','תזריע','מצורע','אחרי מות','קדושים','אמור','בהר','בחוקותי','במדבר','נשא','בהעלותך','שלח','קרח','חקת','בלק','פינחס','מטות','מסעי','דברים','ואתחנן','עקב','ראה','שופטים','כי תצא','כי תבוא','נצבים','וילך','האזינו','וזאת הברכה'];
+function sedraDoubles(y){
+  var d={},pesachDow=jdDow(hebrewToJD(y,1,15)),rhDow=jdDow(hebrewToJD(y,7,1)),nextRhDow=jdDow(hebrewToJD(y+1,7,1));
+  if(!hLeap(y)){
+    d[21]=d[26]=d[28]=d[31]=1;
+    if(pesachDow===6)delete d[31];
+    if(rhDow===4&&hYearDays(y)===355)delete d[21];
+  }
+  var mm=true;
+  if(hLeap(y)&&rhDow===4)mm=false;
+  if(hLeap(y)&&pesachDow===6)mm=false;
+  if(mm)d[41]=1;
+  if(nextRhDow===4||nextRhDow===6)d[50]=1;
+  return d;
+}
+function isFestivalShabbat(h){
+  if(h.month===7&&(h.day===1||h.day===2||h.day===10||h.day===15||h.day===22||(h.day>=16&&h.day<=21)))return true;
+  if(h.month===1&&(h.day===15||h.day===21||(h.day>=16&&h.day<=20)))return true;
+  if(h.month===3&&h.day===6)return true;
+  return false;
+}
+function parashaOfShabbat(jd){
+  var h=jdToHebrew(jd);
+  if(h.month===7&&h.day===22)return 'וזאת הברכה';
+  if(isFestivalShabbat(h))return 'קריאת החג';
+  var y=h.year;
+  /* Bereshit is first Shabbat after 22 Tishrei; before that, previous year's cycle */
+  if(jd<=hebrewToJD(y,7,22))y=y-1;
+  var start=hebrewToJD(y,7,22)+1;
+  while(jdDow(start)!==6)start++;
+  var end=hebrewToJD(y+1,7,22),d=sedraDoubles(y),idx=0;
+  for(var s=start;s<end;s+=7){
+    var hh=jdToHebrew(s);
+    if(isFestivalShabbat(hh))continue;
+    var name=d[idx]?PAR[idx]+'־'+PAR[idx+1]:PAR[idx];
+    if(s===jd)return name;
+    idx+=d[idx]?2:1;
+  }
+  return '';
+}
+function shabbatOnOrAfter(jd){while(jdDow(jd)!==6)jd++;return jd;}
+/* molad */
+function molad(y,offset){ /* offset 0 = Tishrei */
+  var months=Math.floor((235*y-234)/19)+offset;
+  var parts=5*1080+204+months*(29*24*1080+12*1080+793);
+  var days=Math.floor(parts/(24*1080)),rem=parts%(24*1080);
+  var hour=Math.floor(rem/1080),chal=rem%1080;
+  var dow=(days+1)%7;
+  var clockH=(18+hour)%24,clockM=Math.floor(chal/18),clockC=chal%18;
+  var civilJD=H_EPOCH_JD+days-(hour<6?1:0);
+  return {dow:dow,hour:hour,chal:chal,clock:String(clockH).padStart(2,'0')+':'+String(clockM).padStart(2,'0'),civilJD:civilJD};
+}
+function monthOrder(y){var arr=[7,8,9,10,11,12];if(hLeap(y))arr.push(13);return arr.concat([1,2,3,4,5,6]);}
+function roshChodesh(y,m){
+  var first=hebrewToJD(y,m,1);
+  var prevMonth=m===7?6:(m===1?(hLeap(y)?13:12):m-1);
+  var prevYear=m===7?y-1:y;
+  if(hMonthDays(prevYear,prevMonth)===30)return 'יום '+WD[jdDow(first-1)]+' ויום '+WD[jdDow(first)];
+  return 'יום '+WD[jdDow(first)];
+}
+/* init defaults */
+['calcHMonth','bmHMonth'].forEach(fillMonths);
+var todayJD=gregToJD(todayIL.getFullYear(),todayIL.getMonth()+1,todayIL.getDate());
+var th=jdToHebrew(todayJD);
+function setGreg(id,jd){var g=jdToGreg(jd);$(id).value=g.y+'-'+String(g.m).padStart(2,'0')+'-'+String(g.d).padStart(2,'0');}
+['calcGreg','bmGreg','pidGreg','shlGreg','ageGreg'].forEach(function(id){setGreg(id,todayJD);});
+$('calcHDay').value=th.day;$('calcHMonth').value=th.month;$('calcHYear').value=th.year;
+$('bmHDay').value=th.day;$('bmHMonth').value=th.month;$('bmHYear').value=th.year-13;
+$('yearInput').value=th.year;$('atbashYear').value=th.year;
+/* convert */
+function convertGreg(){var jd=parseGreg('calcGreg');if(jd==null)return;$('calcConvertOut').innerHTML=fmtBoth(jd);}
+function convertHeb(){var h=readHeb('calcHDay','calcHMonth','calcHYear');
+  if(!h){$('calcConvertOut').textContent='יש למלא יום, חודש ושנה.';return;}
+  if(h.error){$('calcConvertOut').textContent=h.error;return;}
+  $('calcConvertOut').innerHTML=fmtBoth(hebrewToJD(h.year,h.month,h.day));}
+$('calcGregBtn').onclick=convertGreg;$('calcHebBtn').onclick=convertHeb;convertGreg();
+/* bar mitzvah */
+function barMitzvah(birthH){
+  var ann=anniversary(birthH,birthH.year+13);
+  var jd=hebrewToJD(ann.h.year,ann.h.month,ann.h.day);
+  var shab=shabbatOnOrAfter(jd);
+  var html='תאריך הלידה: '+fmtBoth(hebrewToJD(birthH.year,birthH.month,birthH.day))+
+    '<br>הבר מצוה חלה ב<b>'+fmtHeb(ann.h)+'</b><br>'+fmtGreg(jd);
+  if(ann.note)html+='<br>'+ann.note;
+  html+='<br>שבת הבר מצוה: '+fmtGreg(shab)+', פרשת <b>'+parashaOfShabbat(shab)+'</b>';
+  if(shab!==jd)html+='<br>העלייה לתורה בשבת שלאחר יום הבר מצוה.';
+  else html+='<br>יום הבר מצוה עצמו חל בשבת.';
+  $('bmOut').innerHTML=html;
+}
+$('bmGregBtn').onclick=function(){var jd=parseGreg('bmGreg');if(jd!=null)barMitzvah(jdToHebrew(jd));};
+$('bmHebBtn').onclick=function(){var h=readHeb('bmHDay','bmHMonth','bmHYear');
+  if(!h||h.error){$('bmOut').textContent=h?h.error:'יש למלא תאריך לידה עברי.';return;}barMitzvah(h);};
+/* pidyon */
+function isYomTov(h){return (h.month===1&&(h.day===15||h.day===21))||(h.month===3&&h.day===6)||(h.month===7&&(h.day===1||h.day===2||h.day===10||h.day===15||h.day===22));}
+$('pidBtn').onclick=function(){var jd=parseGreg('pidGreg');if(jd==null)return;
+  var pid=jd+30,orig=pid;
+  while(jdDow(pid)===6||isYomTov(jdToHebrew(pid)))pid++;
+  var html='תאריך הלידה: '+fmtBoth(jd)+'<br>יום השלושים ואחד: '+fmtBoth(orig);
+  if(pid!==orig)html+='<br>חל בשבת או ביום טוב, ולכן הפדיון נדחה ל<b>'+fmtHeb(jdToHebrew(pid))+'</b>, '+fmtGreg(pid)+'.';
+  else html+='<br>זהו יום הפדיון.';
+  $('pidOut').innerHTML=html;};
+/* shloshim + yahrzeit */
+$('shlBtn').onclick=function(){var jd=parseGreg('shlGreg');if(jd==null)return;
+  var death=jdToHebrew(jd),shl=jd+29;
+  var html='תאריך הפטירה: '+fmtBoth(jd)+'<br>השלושים: '+fmtBoth(shl);
+  var nowY=th.year;
+  for(var y=death.year+1;y<=nowY+1;y++){
+    var ann=anniversary(death,y),ajd=hebrewToJD(ann.h.year,ann.h.month,ann.h.day);
+    if(ajd>=todayJD){html+='<br>היארצייט הקרוב: '+fmtBoth(ajd);if(ann.note)html+='<br>'+ann.note;break;}
+  }
+  $('shlOut').innerHTML=html;};
+/* age + omer */
+$('ageBtn').onclick=function(){var jd=parseGreg('ageGreg');if(jd==null)return;
+  var b=jdToHebrew(jd),years=th.year-b.year;
+  var ann=anniversary(b,th.year),ajd=hebrewToJD(ann.h.year,ann.h.month,ann.h.day);
+  if(ajd>todayJD){years--;ann=anniversary(b,th.year-1);ajd=hebrewToJD(ann.h.year,ann.h.month,ann.h.day);}
+  var days=todayJD-ajd;
+  $('ageOut').innerHTML='תאריך הלידה: '+fmtBoth(jd)+'<br>הגיל היום: <b>'+years+' שנים</b> ועוד '+days+' ימים מאז יום ההולדת העברי האחרון.';};
+(function(){
+  var start=hebrewToJD(th.year,1,16),end=hebrewToJD(th.year,3,5);
+  if(todayJD>=start&&todayJD<=end){
+    var n=todayJD-start+1,w=Math.floor((n-1)/7),d=(n-1)%7+1;
+    $('omerOut').innerHTML='ספירת העומר היום: <b>'+n+' ימים</b> לעומר, שהם '+w+' שבועות ו'+d+' ימים.';
+  }else $('omerOut').innerHTML='היום אין ספירת העומר. הספירה מתחילה בט״ז בניסן ומסתיימת בה׳ בסיון, ערב שבועות.';
+})();
+/* year: info, moladot, holidays, mevarchim */
+function holidayRows(y){
+  var rows=[
+    ['ראש השנה',y,7,1],['צום גדליה',y,7,3],['יום הכיפורים',y,7,10],['סוכות',y,7,15],['הושענא רבה',y,7,21],['שמיני עצרת ושמחת תורה',y,7,22],
+    ['חנוכה, נר ראשון',y,9,25],['צום עשרה בטבת',y,10,10],['ט״ו בשבט',y,11,15],
+    ['פורים',y,hLeap(y)?13:12,14],['שושן פורים',y,hLeap(y)?13:12,15],
+    ['פסח',y,1,15],['שביעי של פסח',y,1,21],['יום העצמאות, ה׳ באייר',y,2,5],['ל״ג בעומר',y,2,18],['יום שחרור ירושלים',y,2,28],['שבועות',y,3,6],
+    ['צום שבעה עשר בתמוז',y,4,17],['תשעה באב',y,5,9],['ט״ו באב',y,5,15]
+  ];
+  return rows.map(function(r){
+    var jd=hebrewToJD(r[1],r[2],r[3]),note='';
+    if((r[0].indexOf('צום')===0||r[0]==='תשעה באב')&&jdDow(jd)===6){jd+=1;note=' (נדחה ליום ראשון)';}
+    if(r[0]==='צום גדליה'&&jdDow(jd)===6){jd+=1;note=' (נדחה ליום ראשון)';}
+    return '<tr><td>'+r[0]+note+'</td><td>'+heNum(r[3])+' ב'+hMonthName(r[1],r[2])+'</td><td>'+fmtGreg(jd)+'</td></tr>';
+  }).join('');
+}
+function renderYear(){
+  var y=+$('yearInput').value;if(!y)return;
+  var rh=hebrewToJD(y,7,1),len=hYearDays(y),cycle=((y-1)%19)+1;
+  var kind=len%10===3?'חסרה, חשון וכסלו חסרים':(len%10===5?'שלמה, חשון וכסלו מלאים':'כסדרה, חשון חסר וכסלו מלא');
+  $('yearInfoOut').innerHTML='שנת <b>'+heYearFull(y)+'</b> לבריאת העולם, שנה '+(hLeap(y)?'מעוברת':'פשוטה')+', '+len+' ימים, '+kind+
+    '.<br>ראש השנה: '+fmtGreg(rh)+'. שנה '+heNum(cycle)+' למחזור תשע עשרה השנים'+(hLeap(y)?', שנת עיבור.':'.')+
+    '<br>היום הראשון של פסח: '+fmtGreg(hebrewToJD(y,1,15))+'.';
+  var order=monthOrder(y);
+  $('moladBody').innerHTML=order.map(function(m,i){
+    var mo=molad(y,i);
+    return '<tr><td>'+hMonthName(y,m)+'</td><td>יום '+WD[mo.dow]+', '+mo.hour+' שעות ו'+mo.chal+' חלקים, בשעה '+mo.clock+'<br>'+fmtGreg(mo.civilJD)+'</td><td>'+roshChodesh(y,m)+'</td></tr>';
+  }).join('');
+  $('holidayBody').innerHTML=holidayRows(y);
+  $('mevarchimBody').innerHTML=order.filter(function(m){return m!==7;}).map(function(m){
+    var rc=hebrewToJD(y,m,1),shab=rc-1;
+    while(jdDow(shab)!==6)shab--;
+    return '<tr><td>'+hMonthName(y,m)+'</td><td>'+fmtBoth(shab)+'</td><td>'+parashaOfShabbat(shab)+'</td></tr>';
+  }).join('');
+}
+$('yearBtn').onclick=renderYear;renderYear();
+/* atbash */
+function atzmautJD(y){
+  var jd=hebrewToJD(y,2,5),dow=jdDow(jd);
+  if(dow===5)return {jd:jd-1,note:'ה׳ באייר חל ביום שישי, והחגיגות מוקדמות ליום חמישי, ד׳ באייר.'};
+  if(dow===6)return {jd:jd-2,note:'ה׳ באייר חל בשבת, והחגיגות מוקדמות ליום חמישי, ג׳ באייר.'};
+  if(dow===1)return {jd:jd+1,note:'ה׳ באייר חל ביום שני, והחגיגות נדחות ליום שלישי, ו׳ באייר.'};
+  return {jd:jd,note:''};
+}
+function renderAtbash(){
+  var y=+$('atbashYear').value;if(!y)return;
+  var tisha=hebrewToJD(y,5,9),tishaNote='';
+  if(jdDow(tisha)===6){tisha+=1;tishaNote='תשעה באב חל בשבת והצום נדחה ליום ראשון, י׳ באב.';}
+  var atz=atzmautJD(y);
+  var rows=[
+    ['א״ת','תשעה באב',tisha,tishaNote],
+    ['ב״ש','שבועות',hebrewToJD(y,3,6),''],
+    ['ב״ש','שחרור ירושלים, כ״ח באייר',hebrewToJD(y,2,28),''],
+    ['ג״ר','ראש השנה',hebrewToJD(y+1,7,1),''],
+    ['ד״ק','סוכות, קהלת ושמחת תורה',hebrewToJD(y+1,7,15),'בארץ שמיני עצרת ושמחת תורה בכ״ב בתשרי, באותו יום בשבוע כסוכות.'],
+    ['ה״צ','צום הכיפורים',hebrewToJD(y+1,7,10),''],
+    ['ו״פ','פורים שלפני הפסח',hebrewToJD(y,hLeap(y)?13:12,14),''],
+    ['ז״ע','עצמאות, ה׳ באייר',atz.jd,atz.note]
+  ];
+  $('atbashBody').innerHTML=rows.map(function(r){
+    var h=jdToHebrew(r[2]);
+    return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+(r[3]?'<br><span class="note">'+r[3]+'</span>':'')+'</td><td>'+heNum(h.day)+' ב'+hMonthName(h.year,h.month)+' '+heYearFull(h.year)+'</td><td>'+fmtGreg(r[2])+'</td></tr>';
+  }).join('');
+}
+$('atbashBtn').onclick=renderAtbash;renderAtbash();
+/* birkat hachama */
+(function(){
+  var base=gregToJD(2009,4,8),rows=[],jd=base;
+  while(jd<todayJD)jd+=10227;
+  for(var i=0;i<6;i++){
+    var h=jdToHebrew(jd);
+    rows.push('<tr><td>'+heYearFull(h.year)+'</td><td>'+heNum(h.day)+' ב'+hMonthName(h.year,h.month)+'</td><td>'+fmtGreg(jd)+'</td></tr>');
+    jd+=10227;
+  }
+  $('chamaBody').innerHTML=rows.join('');
+})();
+})();
+</script>
 </body>
 </html>
