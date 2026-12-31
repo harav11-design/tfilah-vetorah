@@ -73,7 +73,7 @@ var BRACHOT=[['לחם','המוציא לחם מן הארץ','ברכת המזון'
 var HILULOT=[[7,11,'רחל אמנו'],[3,15,'החזון איש'],[3,3,'רבי עובדיה יוסף'],[10,20,'הרמב״ם, רבי משה בן מימון'],[10,20,'רבי יעקב אבוחצירא'],[11,4,'רבי ישראל אבוחצירא, בבא סאלי'],[11,10,'רבי שלום שבזי'],[11,17,'רבי חיים פלאג׳י'],[11,25,'רבי ישראל מסלנט'],[12,7,'משה רבנו'],[1,11,'הרמב״ן, רבי משה בן נחמן'],[1,13,'רבי יוסף קארו, מרן השולחן ערוך'],[2,14,'רבי מאיר בעל הנס'],[2,18,'רבי שמעון בר יוחאי'],[3,6,'דוד המלך'],[3,6,'הבעל שם טוב'],[3,25,'רבי מרדכי אליהו'],[4,15,'רבי חיים בן עטר, אור החיים הקדוש'],[4,23,'רבי משה קורדובירו, הרמ״ק'],[4,29,'רש״י, רבי שלמה יצחקי'],[5,1,'אהרן הכהן'],[5,5,'האר״י הקדוש, רבי יצחק לוריא'],[5,15,'רבי עמרם בן דיוואן'],[6,13,'רבי יוסף חיים, הבן איש חי'],[6,24,'החפץ חיים, רבי ישראל מאיר הכהן'],[7,18,'רבי נחמן מברסלב'],[9,15,'רבי יהודה הנשיא'],[1,30,'רבי חיים ויטאל'],[4,10,'מרים הנביאה']];
 /* ---------- בניית מדורים ---------- */
 var nav=document.querySelector('nav.chips');
-var links=[['maomrim','מה אומרים היום'],['zmanim2','זמני היום בעולם'],['brachot','מה מברכים'],['mishnah2','משנה יומית'],['haftara','הפטרה בטעמים'],['machzorim','מחזורים ומועדים'],['chaluka','חלוקת תהילים'],['hilulot','הילולות צדיקים'],['musar','מוסר יומי'],['nachsa','נ״ך ושולחן ערוך יומי']];
+var links=[['maomrim','מה אומרים היום'],['zmanim2','זמני היום בעולם'],['brachot','מה מברכים'],['mishnah2','משנה יומית'],['haftara','הפטרה בטעמים'],['machzorim','מחזורים ומועדים'],['chaluka','חלוקת תהילים'],['hilulot','הילולות צדיקים'],['musar','מוסר יומי'],['nach','נ״ך יומי'],['sa','שולחן ערוך יומי']];
 if(nav){links.forEach(function(l){var a=document.createElement('a');a.href='#'+l[0];a.textContent=l[1];nav.appendChild(a);});}
 var about=document.getElementById('about');
 function section(id,title,inner){
@@ -119,7 +119,8 @@ section('hilulot','הילולות צדיקים','<div id="hilToday" style="'+big
   document.getElementById('hilToday').innerHTML=t.length?'<b>היום הילולת:</b> '+t.map(function(x){return esc(x[2]);}).join(', ')+'. טוב לקרוא תהילים וללמוד משנה לעילוי נשמה.':'היום אין הילולה ברשימה.';
 })();
 section('musar','מוסר יומי','<div id="musarBody" style="'+big+'">טוען…</div><p class="note">פרקי אבות ומסילת ישרים ממקור ספריא.</p>');
-section('nachsa','נ״ך יומי ושולחן ערוך יומי','<div id="nachBody" style="'+big+'">טוען…</div><p class="note">פרק נביאים וכתובים ביום, וסעיף שולחן ערוך ביום, ממקור ספריא.</p>');
+section('nach','נ״ך יומי','<div id="nachBody" style="'+big+'">טוען…</div><p class="note">פרק נביאים וכתובים ביום, ממקור ספריא.</p>');
+section('sa','שולחן ערוך יומי','<div id="saBody" style="'+big+'">טוען…</div><p class="note">סעיף שולחן ערוך ביום, ממקור ספריא.</p>');
 /* חלוקת תהילים */
 (function(){
   var grid=document.getElementById('chalGrid'),count=document.getElementById('chalCount'),nameIn=document.getElementById('chalName');
@@ -239,11 +240,11 @@ fetchJSON('assets/musar.json').then(function(d){
   document.getElementById('musarBody').innerHTML=html||'לא נמצא חומר.';
 }).catch(function(){document.getElementById('musarBody').textContent='לא הצלחנו לטעון.';});
 Promise.all([fetchJSON('assets/nach-daily.json').catch(function(){return null;}),fetchJSON('assets/sa-daily.json').catch(function(){return null;})]).then(function(res){
-  var nach=res[0],sa=res[1],html='';
+  var nach=res[0],sa=res[1],nachHtml='',saHtml='';
   if(nach&&nach.books){
     var total=nach.books.reduce(function(s,b){return s+b.chapters;},0),idx=dayIndex%total,book=null,ch=0;
     for(var i=0;i<nach.books.length;i++){if(idx<nach.books[i].chapters){book=nach.books[i];ch=idx+1;break;}idx-=nach.books[i].chapters;}
-    if(book)html+='<h3 style="margin:4px 0">נ״ך היום</h3><p><b>'+esc(book.name)+' פרק '+heNum(ch)+'</b></p><div id="nachText">טוען פרק…</div>';
+    if(book)nachHtml+='<h3 style="margin:4px 0">נ״ך היום</h3><p><b>'+esc(book.name)+' פרק '+heNum(ch)+'</b></p><div id="nachText">טוען פרק…</div>';
     setTimeout(function(){
       if(!book)return;
       fetch('https://www.sefaria.org/api/texts/'+encodeURIComponent(book.ref+'.'+ch)+'?lang=he').then(function(r){return r.json();}).then(function(t){
@@ -256,7 +257,7 @@ Promise.all([fetchJSON('assets/nach-daily.json').catch(function(){return null;})
   if(sa&&sa.simanim&&sa.simanim.length){
     var flat2=[];sa.simanim.forEach(function(s){for(var k=1;k<=(s.seifim||1);k++)flat2.push([s.siman,s.title||'',k]);});
     var pick=flat2[dayIndex%flat2.length];
-    html+='<h3>שולחן ערוך היום</h3><p><b>אורח חיים סימן '+heNum(pick[0])+(pick[1]?' — '+esc(pick[1]):'')+', סעיף '+heNum(pick[2])+'</b></p><div id="saText">טוען סעיף…</div>';
+    saHtml+='<h3>שולחן ערוך היום</h3><p><b>אורח חיים סימן '+heNum(pick[0])+(pick[1]?' — '+esc(pick[1]):'')+', סעיף '+heNum(pick[2])+'</b></p><div id="saText">טוען סעיף…</div>';
     setTimeout(function(){
       fetch('https://www.sefaria.org/api/texts/Shulchan_Arukh,_Orach_Chayim.'+pick[0]+'.'+pick[2]+'?lang=he').then(function(r){return r.json();}).then(function(t){
         var txt=typeof t.he==='string'?t.he:(t.he||[]).join(' ');
@@ -265,6 +266,7 @@ Promise.all([fetchJSON('assets/nach-daily.json').catch(function(){return null;})
       }).catch(function(){var el=document.getElementById('saText');if(el)el.textContent='לא הצלחנו לטעון את הסעיף.';});
     },50);
   }
-  document.getElementById('nachBody').innerHTML=html||'לא נמצא חומר.';
+  document.getElementById('nachBody').innerHTML=nachHtml||'לא נמצא חומר.';
+  document.getElementById('saBody').innerHTML=saHtml||'לא נמצא חומר.';
 });
 })();
