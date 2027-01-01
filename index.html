@@ -180,8 +180,6 @@ select,input[type=text]{font-size:19px;padding:10px;border-radius:10px;border:1.
 .rbody h3{font-size:1.15em;color:var(--gold);margin:1.1em 0 .35em;text-align:center}
 .rbody p{margin:.32em 0}
 .rbody p.s,.rbody .sm{font-size:.72em;color:var(--muted)}
-.rbody p.nahmiash{font-size:.82em;line-height:1.7;border-right:4px solid var(--gold);background:rgba(212,175,55,.08);border-radius:8px;padding:8px 12px;margin:.5em 0}
-.rbody p.nahmiash b{color:var(--gold)}
 .rbody p.blue{color:var(--blue);font-weight:bold;background:var(--bluebg);
   border-radius:10px;padding:8px 12px}
 .rbody .sumline{margin:.45em 0}
@@ -1756,13 +1754,7 @@ var SERVICES=[
  {id:'shacharit',name:'שחרית'},{id:'mincha',name:'מנחה'},{id:'arvit',name:'ערבית'},
  {id:'birkat',name:'ברכת המזון'},{id:'meein',name:'ברכת מעין שלוש'},
  {id:'chatzot',name:'תיקון חצות'},{id:'shema',name:'קריאת שמע על המיטה'},
- {id:'musaf',name:'מוסף ראש חודש'},
- {id:'kabbalat',name:'קבלת שבת וערבית של שבת',edotOnly:true},
- {id:'shabbat-shacharit',name:'שחרית של שבת',edotOnly:true},
- {id:'shabbat-musaf',name:'מוסף של שבת',edotOnly:true},
- {id:'shabbat-mincha',name:'מנחה של שבת והבדלה',edotOnly:true},
- {id:'brit-pidyon',name:'ברית מילה ופדיון הבן',edotOnly:true},
- {id:'wedding',name:'שבע ברכות וחתונה',edotOnly:true}
+ {id:'musaf',name:'מוסף ראש חודש'}
 ];
 var SERVICE_NOTES={
  baladi:{chatzot:'סדר האשמורות בנוסח בלדי.'}
@@ -1885,12 +1877,12 @@ function renderNusach(){
     return '<button class="'+(state.nusach===n.id?'on':'')+'" onclick="setNusach(\''+n.id+'\')">'+n.name+'<small style="display:block;font-size:15px;font-weight:normal">'+n.sub+'</small></button>';
   }).join('');
   $('serviceBtns').innerHTML=SERVICES.filter(function(s){
-    return !(state.nusach==='baladi'&&s.id==='musaf')&&!(s.edotOnly&&state.nusach!=='edot');
+    return !(state.nusach==='baladi'&&s.id==='musaf');
   }).map(function(s){
     return '<button class="bigbtn alt" onclick="openService(\''+s.id+'\')">'+s.name+'</button>';
   }).join('');
   var notes={
-    edot:'נוסח ספרדי - עדות המזרח, ליום חול ולשבת, עם מאות ציטוטים קצרים ופירושי רבי שאול נחמיאש, מספריו שהדפיס בנו רבי שלמה, משובצים בתוך התפילות, בשבת, בברכות, בתפילה, בתפילין ובציצית, בברית מילה ובפדיון הבן, בחתונה, בגשמים, ברפואה, בתשובה ובמקדש.',
+    edot:'נוסח ספרדי - עדות המזרח.',
     ashkenaz:'נוסח אשכנז.',
     sefard:'נוסח ספרד (חסידי).',
     baladi:'נוסח בלדי תימני. בתיקון חצות מובא סדר האשמורות.'
@@ -1932,7 +1924,7 @@ function renderBlocks(blocks,noBlue){
       blueLeft--;
       if(/כי אל מלך חנון/.test(plain)||/ובנה ירושלים/.test(plain))blueLeft=0;
     }
-    return '<p class="'+(b[0]==='s'?'s':b[0]==='n'?'nahmiash':'')+(blue?' blue':'')+'">'+b[1]+'</p>';
+    return '<p class="'+(b[0]==='s'?'s':'')+(blue?' blue':'')+'">'+b[1]+'</p>';
   }).join('');
   $('rBody').innerHTML=html;
   var sel=$('rToc');
