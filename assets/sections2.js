@@ -56,16 +56,18 @@ var CITIES=[['ירושלים',31.778,35.235,'Asia/Jerusalem'],['תל אביב',3
 function fmtTZ(ms,tz){try{return new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz}).format(new Date(ms));}catch(e){return '--:--';}}
 function zmanim(lat,lon,tz,date){
   function st(zen,rise){var v=sunTimeUTC(date,lat,lon,zen,rise);return v;}
-  var sunrise=st(90.833,true),sunset=st(90.833,false),dawn=st(106.1,true),tzeit=st(98.5,false);
+  var sunrise=st(90.833,true),sunset=st(90.833,false),dawn=st(106.1,true),misheyakir=st(101.5,true),tzeit=st(98.5,false);
   if(sunrise==null||sunset==null)return null;
   var sha=(sunset-sunrise)/12;
-  return [['עלות השחר',dawn],['הנץ החמה',sunrise],['סוף זמן קריאת שמע',sunrise+3*sha],['סוף זמן תפילה',sunrise+4*sha],['חצות היום',sunrise+6*sha],['מנחה גדולה',sunrise+6.5*sha],['מנחה קטנה',sunrise+9.5*sha],['פלג המנחה',sunrise+10.75*sha],['שקיעה',sunset],['צאת הכוכבים',tzeit]].map(function(x){return [x[0],x[1]==null?'--:--':fmtTZ(x[1],tz)];});
+  var mgaSha=((sunset+72*60000)-(sunrise-72*60000))/12;
+  return [['עלות השחר',dawn],['משיכיר',misheyakir],['הנץ החמה',sunrise],['סוף זמן קריאת שמע מג״א',(sunrise-72*60000)+3*mgaSha],['סוף זמן קריאת שמע גר״א',sunrise+3*sha],['סוף זמן תפילה גר״א',sunrise+4*sha],['חצות היום',sunrise+6*sha],['מנחה גדולה',sunrise+6.5*sha],['מנחה קטנה',sunrise+9.5*sha],['פלג המנחה',sunrise+10.75*sha],['שקיעה',sunset],['צאת הכוכבים',tzeit],['צאת הכוכבים ר״ת',sunset+72*60000]].map(function(x){return [x[0],x[1]==null?'--:--':fmtTZ(x[1],tz)];});
 }
-function shabbatTimes(lat,lon,tz){
+function shabbatTimes(lat,lon,tz,name){
   var now=new Date(),fri=new Date(now);fri.setDate(now.getDate()+((5-now.getDay()+7)%7));
   var sat=new Date(fri);sat.setDate(fri.getDate()+1);
   var ss=sunTimeUTC(fri,lat,lon,90.833,false),tz2=sunTimeUTC(sat,lat,lon,98.5,false);
-  return {candle:ss==null?'--:--':fmtTZ(ss-18*60000,tz),motzei:tz2==null?'--:--':fmtTZ(tz2,tz)};
+  var mins=(name==='ירושלים')?40:18;
+  return {candle:ss==null?'--:--':fmtTZ(ss-mins*60000,tz),motzei:tz2==null?'--:--':fmtTZ(tz2,tz)};
 }
 /* ---------- מה מברכים ---------- */
 var BRACHOT=[['לחם','המוציא לחם מן הארץ','ברכת המזון'],['חלה','המוציא לחם מן הארץ','ברכת המזון'],['עוגה','בורא מיני מזונות','על המחיה'],['עוגיות','בורא מיני מזונות','על המחיה'],['קרקר','בורא מיני מזונות','על המחיה'],['פסטה','בורא מיני מזונות','על המחיה'],['אורז','בורא מיני מזונות','בורא נפשות'],['קוסקוס','בורא מיני מזונות','על המחיה'],['יין','בורא פרי הגפן','על הגפן'],['מיץ ענבים','בורא פרי הגפן','על הגפן'],['תפוח','בורא פרי העץ','בורא נפשות'],['אגס','בורא פרי העץ','בורא נפשות'],['אפרסק','בורא פרי העץ','בורא נפשות'],['שזיף','בורא פרי העץ','בורא נפשות'],['ענבים','בורא פרי העץ','על העץ'],['תאנה','בורא פרי העץ','על העץ'],['רימון','בורא פרי העץ','על העץ'],['זית','בורא פרי העץ','על העץ'],['תמר','בורא פרי העץ','על העץ'],['תפוז','בורא פרי העץ','בורא נפשות'],['לימון','בורא פרי העץ','בורא נפשות'],['אבוקדו','בורא פרי העץ','בורא נפשות'],['מנגו','בורא פרי העץ','בורא נפשות'],['אגוזים','בורא פרי העץ','בורא נפשות'],['שקדים','בורא פרי העץ','בורא נפשות'],['בננה','בורא פרי האדמה','בורא נפשות'],['מלון','בורא פרי האדמה','בורא נפשות'],['אבטיח','בורא פרי האדמה','בורא נפשות'],['אננס','בורא פרי האדמה','בורא נפשות'],['תות','בורא פרי האדמה','בורא נפשות'],['עגבניה','בורא פרי האדמה','בורא נפשות'],['מלפפון','בורא פרי האדמה','בורא נפשות'],['גזר','בורא פרי האדמה','בורא נפשות'],['תפוח אדמה','בורא פרי האדמה','בורא נפשות'],['בצל','בורא פרי האדמה','בורא נפשות'],['חסה','בורא פרי האדמה','בורא נפשות'],['תירס','בורא פרי האדמה','בורא נפשות'],['בוטנים','בורא פרי האדמה','בורא נפשות'],['גרעינים','בורא פרי האדמה','בורא נפשות'],['בשר','שהכל נהיה בדברו','בורא נפשות'],['עוף','שהכל נהיה בדברו','בורא נפשות'],['דג','שהכל נהיה בדברו','בורא נפשות'],['ביצה','שהכל נהיה בדברו','בורא נפשות'],['גבינה','שהכל נהיה בדברו','בורא נפשות'],['חלב','שהכל נהיה בדברו','בורא נפשות'],['יוגורט','שהכל נהיה בדברו','בורא נפשות'],['גלידה','שהכל נהיה בדברו','בורא נפשות'],['שוקולד','שהכל נהיה בדברו','בורא נפשות'],['סוכריה','שהכל נהיה בדברו','בורא נפשות'],['דבש','שהכל נהיה בדברו','בורא נפשות'],['מים','שהכל נהיה בדברו','בורא נפשות'],['קפה','שהכל נהיה בדברו','בורא נפשות'],['תה','שהכל נהיה בדברו','בורא נפשות'],['מיץ תפוזים','שהכל נהיה בדברו','בורא נפשות'],['בירה','שהכל נהיה בדברו','בורא נפשות'],['חומוס','בורא פרי האדמה','בורא נפשות'],['טחינה','שהכל נהיה בדברו','בורא נפשות'],['מרק','שהכל נהיה בדברו','בורא נפשות'],['פופקורן','בורא פרי האדמה','בורא נפשות'],['צ׳יפס','בורא פרי האדמה','בורא נפשות']];
@@ -85,9 +87,9 @@ function section(id,title,inner){
 var big='font-size:22px;line-height:1.8';
 section('maomrim','מה אומרים היום','<div style="'+big+'">'+maOmrim().map(function(x){return '<p style="margin:6px 0"><b>'+esc(x[0])+':</b> '+esc(x[1])+'</p>';}).join('')+'</div><p class="note">לפי לוח השנה העברי. במנהגים שונים יש שינויים, וכל אחד כמנהגו.</p>');
 var cityOpts=CITIES.map(function(c,i){return '<option value="'+i+'">'+c[0]+'</option>';}).join('');
-section('zmanim2','זמני היום בעולם','<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label style="font-size:20px">עיר <select id="zCity" style="font-size:1.15em;padding:8px">'+cityOpts+'</select></label><button type="button" class="bigbtn alt" id="zGeo" style="flex:0 0 auto">המיקום שלי</button></div><div id="zOut" style="'+big+';margin-top:10px"></div><p class="note">חישוב אסטרונומי. הדלקת נרות 18 דקות לפני השקיעה, בירושלים נוהגים 40 דקות. צאת שבת לפי צאת הכוכבים.</p>');
+section('zmanim2','זמני היום בעולם','<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label style="font-size:20px">עיר <select id="zCity" style="font-size:1.15em;padding:8px">'+cityOpts+'</select></label><button type="button" class="bigbtn alt" id="zGeo" style="flex:0 0 auto">המיקום שלי</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="zPlaceSearch2" type="search" placeholder="חיפוש כל מקום בארץ ובעולם…" aria-label="חיפוש מקום לזמני היום" style="flex:1;min-width:220px;font-size:20px;padding:10px"></div><div id="zResults2" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div><div id="zOut" style="'+big+';margin-top:10px"></div><p class="note">הזמנים כמקובל לרוב הדעות ובלוחות הארץ: עלות השחר 16.1 מעלות, משיכיר 11.5 מעלות, שעות זמניות מהנץ עד שקיעה כגר״א, וסוף קריאת שמע גם כמגן אברהם, צאת הכוכבים 8.5 מעלות וגם כרבנו תם. הדלקת נרות 18 דקות לפני השקיעה, בירושלים 40 דקות. לשבת וחג יש לנהוג לפי לוח העיר.</p>');
 function showZmanim(lat,lon,tz,name){
-  var z=zmanim(lat,lon,tz,new Date()),sh=shabbatTimes(lat,lon,tz),out=document.getElementById('zOut');
+  var z=zmanim(lat,lon,tz,new Date()),sh=shabbatTimes(lat,lon,tz,name),out=document.getElementById('zOut');
   if(!z){out.innerHTML='לא ניתן לחשב למקום זה היום.';return;}
   out.innerHTML='<h3 style="margin:4px 0">'+esc(name)+' — היום</h3>'+z.map(function(x){return '<p style="margin:4px 0"><b>'+x[0]+':</b> '+x[1]+'</p>';}).join('')
    +'<p style="margin:8px 0"><b>הדלקת נרות שבת:</b> '+sh.candle+'</p><p style="margin:4px 0"><b>צאת שבת:</b> '+sh.motzei+'</p>';
@@ -96,10 +98,27 @@ var zSel=document.getElementById('zCity');
 function zFromCity(){var c=CITIES[+zSel.value];showZmanim(c[1],c[2],c[3],c[0]);}
 zSel.addEventListener('change',zFromCity);zFromCity();
 document.getElementById('zGeo').addEventListener('click',function(){
-  if(!navigator.geolocation){alert('המכשיר אינו תומך במיקום');return;}
-  navigator.geolocation.getCurrentPosition(function(p){
-    showZmanim(p.coords.latitude,p.coords.longitude,Intl.DateTimeFormat().resolvedOptions().timeZone,'המיקום שלי');
-  },function(){alert('לא ניתן אישור מיקום, בחרו עיר מהרשימה');});
+  var btn=this;btn.textContent='מאתר מיקום…';
+  getMyLocation(function(lat,lon){
+    btn.textContent='לפי המיקום שלי';
+    showZmanim(lat,lon,Intl.DateTimeFormat().resolvedOptions().timeZone,'המיקום שלי');
+  },function(err){
+    btn.textContent='המיקום שלי';
+    document.getElementById('zOut').innerHTML='<p>'+esc(geoErrorText(err))+'</p>';
+  });
+});
+var zTimer2=null;
+document.getElementById('zPlaceSearch2').addEventListener('input',function(){
+  var q=this.value.trim();clearTimeout(zTimer2);
+  if(q.length<2){document.getElementById('zResults2').innerHTML='';return;}
+  zTimer2=setTimeout(function(){
+    searchPlaces(q,function(res){
+      placeButtons(document.getElementById('zResults2'),res,function(r){
+        showZmanim(r.latitude,r.longitude,r.timezone||'Asia/Jerusalem',r.name);
+        document.getElementById('zResults2').innerHTML='';
+      });
+    });
+  },450);
 });
 section('brachot','מה מברכים','<input type="text" id="brSearch" placeholder="חפשו מאכל, למשל תפוח" style="font-size:22px;padding:10px;width:100%;box-sizing:border-box"><div id="brOut" style="'+big+';margin-top:10px"></div><p class="note">לפי שולחן ערוך אורח חיים סימנים רב–רט. בספק שואלים רב.</p>');
 function showBrachot(q){
