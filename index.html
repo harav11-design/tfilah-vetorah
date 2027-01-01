@@ -1760,7 +1760,9 @@ var SERVICES=[
  {id:'kabbalat',name:'קבלת שבת וערבית של שבת',edotOnly:true},
  {id:'shabbat-shacharit',name:'שחרית של שבת',edotOnly:true},
  {id:'shabbat-musaf',name:'מוסף של שבת',edotOnly:true},
- {id:'shabbat-mincha',name:'מנחה של שבת והבדלה',edotOnly:true}
+ {id:'shabbat-mincha',name:'מנחה של שבת והבדלה',edotOnly:true},
+ {id:'brit-pidyon',name:'ברית מילה ופדיון הבן',edotOnly:true},
+ {id:'wedding',name:'שבע ברכות וחתונה',edotOnly:true}
 ];
 var SERVICE_NOTES={
  baladi:{chatzot:'סדר האשמורות בנוסח בלדי.'}
@@ -1888,7 +1890,7 @@ function renderNusach(){
     return '<button class="bigbtn alt" onclick="openService(\''+s.id+'\')">'+s.name+'</button>';
   }).join('');
   var notes={
-    edot:'נוסח ספרדי - עדות המזרח, ליום חול ולשבת, עם פירושי רבי שאול נחמיאש, מספריו שהדפיס בנו רבי שלמה, משובצים בתוך התפילות.',
+    edot:'נוסח ספרדי - עדות המזרח, ליום חול ולשבת, עם מאות ציטוטים קצרים ופירושי רבי שאול נחמיאש, מספריו שהדפיס בנו רבי שלמה, משובצים בתוך התפילות, בשבת, בברכות, בתפילה, בתפילין ובציצית, בברית מילה ובפדיון הבן, בחתונה, בגשמים, ברפואה, בתשובה ובמקדש.',
     ashkenaz:'נוסח אשכנז.',
     sefard:'נוסח ספרד (חסידי).',
     baladi:'נוסח בלדי תימני. בתיקון חצות מובא סדר האשמורות.'
