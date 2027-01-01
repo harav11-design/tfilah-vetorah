@@ -39,7 +39,7 @@ main{max-width:900px;margin:0 auto;padding:14px}
 #text p{margin:0 0 14px;text-align:right}
 #text p.head{font-size:28px;font-weight:bold;color:#8a4b12;text-align:center;margin:22px 0 12px}
 #text p.daf{font-size:26px;font-weight:bold;color:#a85b12;text-align:center;border-top:1px solid #d9b45b;border-bottom:1px solid #d9b45b;padding:6px;margin:22px 0 12px}
-footer{text-align:center;padding:20px;font-size:17px;color:#6b4a2a}
+#mafteach{display:none}.mrow{display:block;width:100%;text-align:right;font-family:inherit;font-size:21px;background:#fffdf6;color:#3d2410;border:1px solid #d9b45b;border-radius:10px;padding:10px 14px;margin:6px 0;cursor:pointer}.mrow small{color:#8a4b12;font-weight:bold}.letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.letters button{font-family:inherit;font-size:20px;font-weight:bold;padding:6px 12px;border:2px solid #b8860b;border-radius:10px;background:#fffdf6;color:#3d2410;cursor:pointer}footer{text-align:center;padding:20px;font-size:17px;color:#6b4a2a}
 a{color:#8a4b12}
 @media(max-width:600px){h1{font-size:34px}#text{font-size:22px;padding:14px}.tab,.boxbtn{font-size:19px}}
 </style>
@@ -56,6 +56,7 @@ a{color:#8a4b12}
 <div class="boxes">
 <button class="boxbtn" onclick="showTab('bavli')">תלמוד בבלי<small>כל הש״ס עם ביאור פורת יוסף</small></button>
 <button class="boxbtn" onclick="showTab('yeru')">תלמוד ירושלמי<small>תקצירי הדף היומי לשינון</small></button>
+<button class="boxbtn" style="grid-column:1/-1" onclick="openMafteach()">מפתח עניינים<small>לכל התלמוד הבבלי בא״ב, עם מסכת ודף</small></button>
 <button class="boxbtn" onclick="soon('רמב״ם')">רמב״ם<small>משנה תורה עם פירוש פורת יוסף — בהכנה</small></button>
 <button class="boxbtn" onclick="soon('שולחן ערוך')">שולחן ערוך<small>עם פירוש פורת יוסף — בהכנה</small></button>
 </div>
@@ -69,6 +70,14 @@ a{color:#8a4b12}
 <button onclick="shareSite()">שיתוף</button>
 <a href="https://harav11-design.github.io/tfilah-vetorah/" style="font-size:19px;padding:8px">תפילות ותורת אמת</a>
 </div>
+</div>
+<div id="mafteach">
+<div id="rtitle2" style="font-size:34px;text-align:center;color:#4a2a0a;margin:10px 0">מפתח עניינים</div>
+<div style="text-align:center;font-size:19px;color:#8a4b12">לכל התלמוד הבבלי בא״ב, עם ציון המסכת והדף. נקודה אחרי הדף עמוד א, נקודתיים עמוד ב.</div>
+<div class="toolbar"><button onclick="backHome()">חזרה</button><input id="mq" placeholder="חיפוש עניין במפתח" oninput="renderMafteach()"></div>
+<div class="letters" id="mletters"></div>
+<div id="mlist">טוען…</div>
+<div class="toolbar"><button onclick="backHome()">חזרה</button></div>
 </div>
 <div id="reader">
 <div id="rtitle"></div>
@@ -104,15 +113,15 @@ function renderList(){if(!INDEX)return;var items=INDEX[TAB],html='',seder='';
   var small=TAB=='bavli'?'עם ביאור פורת יוסף':(it.dapim+' דפים');
   html+='<button class="tract" onclick="openTract(\''+it.slug+'\')">'+it.name+'<small>'+small+'</small></button>'});
  html+='</div>';document.getElementById('list').innerHTML=html}
-function openTract(slug){document.getElementById('home').style.display='none';
+function openTract(slug,daf){document.getElementById('home').style.display='none';
  document.getElementById('reader').style.display='block';document.getElementById('text').textContent='טוען…';window.scrollTo(0,0);
- fetch('assets/shas-'+TAB+'/'+slug+'.json').then(function(r){return r.json()}).then(function(d){CUR=d;buildSections();SEC=0;renderSection()})
+ fetch('assets/shas-'+TAB+'/'+slug+'.json').then(function(r){return r.json()}).then(function(d){CUR=d;buildSections();SEC=0;if(daf){for(var i=0;i<SECTIONS.length;i++){if(SECTIONS[i].title.indexOf(daf)>-1){SEC=i;break}}}renderSection()})
  .catch(function(){document.getElementById('text').textContent='הטעינה נכשלה, נסו שוב.'})}
 function buildSections(){SECTIONS=[];
  if(TAB=='yeru'){CUR.dapim.forEach(function(d){SECTIONS.push({title:'דף '+d.daf,paras:d.paras})})}
  else{var cur={title:'תחילת המסכת',paras:[]};
   CUR.paras.forEach(function(p){
-   if(/^(מסכת .+|דף .+)[.:]$/.test(p)&&p.length<40){if(cur.paras.length)SECTIONS.push(cur);cur={title:p,paras:[p]}}
+   if((/^(מסכת .+|דף .+)[.:]$/.test(p)&&p.length<40)||/^דף [א-ת]+ עמוד [אב]$/.test(p)||/^פרק [א-ת]+ — /.test(p)){if(cur.paras.length)SECTIONS.push(cur);cur={title:p,paras:[p]}}
    else cur.paras.push(p)});
   if(cur.paras.length)SECTIONS.push(cur);
   // split very long sections for phone reading
@@ -125,22 +134,38 @@ function renderSection(){var s=SECTIONS[SEC];if(!s)return;
  document.getElementById('rtitle').textContent=(TAB=='bavli'?'גמרא מסכת ':'תלמוד ירושלמי מסכת ')+CUR.name;
  document.getElementById('dafsel').value=SEC;
  var html=s.paras.map(function(p){
-  var cls='';if(/^(מסכת .+|דף .+)[.:]$/.test(p)&&p.length<40)cls='daf';
+  var cls='';if((/^(מסכת .+|דף .+)[.:]$/.test(p)&&p.length<40)||/^דף [א-ת]+ עמוד [אב]$/.test(p)||/^פרק [א-ת]+ — /.test(p))cls='daf';
   else if(/^(פרק |משנה |גמרא מסכת|עם ביאור|תוכן העניינים|מפתח)/.test(p)&&p.length<80)cls='head';
   return '<p class="'+cls+'">'+esc(p)+'</p>'}).join('');
  var t=document.getElementById('text');t.innerHTML=html;t.style.fontSize=FS+'px';window.scrollTo(0,0)}
 function gotoSection(v){SEC=+v;renderSection()}
 function stepSection(d){var n=SEC+d;if(n<0||n>=SECTIONS.length)return;SEC=n;renderSection()}
 function fontSize(d){FS=Math.max(17,Math.min(38,FS+d));document.getElementById('text').style.fontSize=FS+'px'}
-function backHome(){document.getElementById('reader').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function backHome(){document.getElementById('reader').style.display='none';document.getElementById('mafteach').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0)}
 function searchText(){var q=document.getElementById('q').value.trim();if(q.length<2){renderSection();return}
- var all=[];SECTIONS.forEach(function(s){s.paras.forEach(function(p){if(p.indexOf(q)>-1)all.push(p)})});
- document.getElementById('text').innerHTML=all.length?all.slice(0,200).map(function(p){return '<p>'+esc(p)+'</p>'}).join(''):'<p>לא נמצא.</p>'}
+ var all=[];SECTIONS.forEach(function(s,si){s.paras.forEach(function(p){if(p.indexOf(q)>-1)all.push({t:s.title,p:p,si:si})})});
+ document.getElementById('text').innerHTML=all.length?all.slice(0,200).map(function(x){return '<p><b>'+esc(x.t)+'</b><br>'+esc(x.p)+'</p>'}).join(''):'<p>לא נמצא.</p>'}
+var MAF=null,MLET='';
+function openMafteach(){document.getElementById('home').style.display='none';document.getElementById('reader').style.display='none';
+ document.getElementById('mafteach').style.display='block';window.scrollTo(0,0);
+ if(MAF){renderMafteach();return}
+ fetch('assets/mafteach-bavli.json').then(function(r){return r.json()}).then(function(d){MAF=d.entries;
+  var L='אבגדהוזחטיכלמנסעפצקרשת',lh='<button onclick="mLetter(\'\')">הכול</button>';
+  for(var i=0;i<L.length;i++)lh+='<button onclick="mLetter(\''+L[i]+'\')">'+L[i]+'</button>';
+  document.getElementById('mletters').innerHTML=lh;renderMafteach()})
+ .catch(function(){document.getElementById('mlist').textContent='הטעינה נכשלה, נסו שוב.'})}
+function mLetter(l){MLET=l;renderMafteach()}
+function renderMafteach(){if(!MAF)return;var q=document.getElementById('mq').value.trim();
+ var list=MAF.filter(function(e){return(!MLET||e.t.replace(/^[^א-ת]+/,'').charAt(0)==MLET||(MLET=='כ'&&e.t.charAt(0)=='ך')||(MLET=='מ'&&e.t.charAt(0)=='ם')||(MLET=='נ'&&e.t.charAt(0)=='ן')||(MLET=='פ'&&e.t.charAt(0)=='ף')||(MLET=='צ'&&e.t.charAt(0)=='ץ'))&&(!q||e.t.indexOf(q)>-1||e.m.indexOf(q)>-1)});
+ document.getElementById('mlist').innerHTML='<div style="text-align:center;font-size:18px;color:#8a4b12">'+list.length+' עניינים</div>'+
+  list.slice(0,600).map(function(e){var daf=e.d.split(',')[0].trim();
+   return '<button class="mrow" onclick="openDaf(\''+e.s+'\',\''+daf+'\')">'+esc(e.t)+'<br><small>מסכת '+esc(e.m)+' דף '+esc(e.d)+'</small></button>'}).join('')}
+function openDaf(slug,daf){TAB='bavli';document.getElementById('mafteach').style.display='none';openTract(slug,daf)}
 function shareSite(){var url=location.href.split('#')[0];
  var txt='תלמוד ירושלמי ותלמוד בבלי עם ביאור פורת יוסף, מאת הרב יוסף אלנקווה שליט״א. מצוה להפיץ לשימוש חינמי לזיכוי הרבים.\n'+url;
  if(navigator.share)navigator.share({title:'תלמוד ירושלמי ותלמוד בבלי',text:txt,url:url}).catch(function(){});
  else location.href='https://wa.me/?text='+encodeURIComponent(txt)}
-if('serviceWorker' in navigator&&location.pathname.indexOf('shas.html')<0){navigator.serviceWorker.register('sw.js?v=3',{updateViaCache:'none'}).then(function(r){return r.update()}).catch(function(){})}
+if('serviceWorker' in navigator&&location.pathname.indexOf('shas.html')<0){navigator.serviceWorker.register('sw.js?v=4',{updateViaCache:'none'}).then(function(r){return r.update()}).catch(function(){})}
 </script>
 </body>
 </html>
