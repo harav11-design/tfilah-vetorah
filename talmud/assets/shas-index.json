@@ -1,0 +1,499 @@
+{
+ "bavli": [
+  {
+   "slug": "berakhot",
+   "name": "ברכות",
+   "seder": "זרעים",
+   "paras": 4104,
+   "markers": 125
+  },
+  {
+   "slug": "shabbat",
+   "name": "שבת",
+   "seder": "מועד",
+   "paras": 5063,
+   "markers": 312
+  },
+  {
+   "slug": "eruvin",
+   "name": "עירובין",
+   "seder": "מועד",
+   "paras": 4549,
+   "markers": 207
+  },
+  {
+   "slug": "pesachim",
+   "name": "פסחים",
+   "seder": "מועד",
+   "paras": 4507,
+   "markers": 240
+  },
+  {
+   "slug": "yoma",
+   "name": "יומא",
+   "seder": "מועד",
+   "paras": 3029,
+   "markers": 173
+  },
+  {
+   "slug": "sukkah",
+   "name": "סוכה",
+   "seder": "מועד",
+   "paras": 2066,
+   "markers": 110
+  },
+  {
+   "slug": "beitza",
+   "name": "ביצה",
+   "seder": "מועד",
+   "paras": 1709,
+   "markers": 78
+  },
+  {
+   "slug": "rosh-hashanah",
+   "name": "ראש השנה",
+   "seder": "מועד",
+   "paras": 1469,
+   "markers": 67
+  },
+  {
+   "slug": "taanit",
+   "name": "תענית",
+   "seder": "מועד",
+   "paras": 1387,
+   "markers": 59
+  },
+  {
+   "slug": "megillah",
+   "name": "מגילה",
+   "seder": "מועד",
+   "paras": 1598,
+   "markers": 61
+  },
+  {
+   "slug": "moed-katan",
+   "name": "מועד קטן",
+   "seder": "מועד",
+   "paras": 1318,
+   "markers": 55
+  },
+  {
+   "slug": "chagigah",
+   "name": "חגיגה",
+   "seder": "מועד",
+   "paras": 1092,
+   "markers": 51
+  },
+  {
+   "slug": "yevamot",
+   "name": "יבמות",
+   "seder": "נשים",
+   "paras": 5321,
+   "markers": 0
+  },
+  {
+   "slug": "ketubot",
+   "name": "כתובות",
+   "seder": "נשים",
+   "paras": 4275,
+   "markers": 0
+  },
+  {
+   "slug": "nedarim",
+   "name": "נדרים",
+   "seder": "נשים",
+   "paras": 2850,
+   "markers": 180
+  },
+  {
+   "slug": "nazir",
+   "name": "נזיר",
+   "seder": "נשים",
+   "paras": 2120,
+   "markers": 130
+  },
+  {
+   "slug": "sotah",
+   "name": "סוטה",
+   "seder": "נשים",
+   "paras": 2005,
+   "markers": 0
+  },
+  {
+   "slug": "gittin",
+   "name": "גיטין",
+   "seder": "נשים",
+   "paras": 3399,
+   "markers": 0
+  },
+  {
+   "slug": "kiddushin",
+   "name": "קידושין",
+   "seder": "נשים",
+   "paras": 2770,
+   "markers": 0
+  },
+  {
+   "slug": "bava-kamma",
+   "name": "בבא קמא",
+   "seder": "נזיקין",
+   "paras": 5045,
+   "markers": 0
+  },
+  {
+   "slug": "bava-metzia",
+   "name": "בבא מציעא",
+   "seder": "נזיקין",
+   "paras": 4367,
+   "markers": 0
+  },
+  {
+   "slug": "bava-batra",
+   "name": "בבא בתרא",
+   "seder": "נזיקין",
+   "paras": 5016,
+   "markers": 0
+  },
+  {
+   "slug": "sanhedrin",
+   "name": "סנהדרין",
+   "seder": "נזיקין",
+   "paras": 5006,
+   "markers": 0
+  },
+  {
+   "slug": "makkot",
+   "name": "מכות",
+   "seder": "נזיקין",
+   "paras": 1008,
+   "markers": 0
+  },
+  {
+   "slug": "shevuot",
+   "name": "שבועות",
+   "seder": "נזיקין",
+   "paras": 1863,
+   "markers": 0
+  },
+  {
+   "slug": "avodah-zarah",
+   "name": "עבודה זרה",
+   "seder": "נזיקין",
+   "paras": 2470,
+   "markers": 0
+  },
+  {
+   "slug": "horayot",
+   "name": "הוריות",
+   "seder": "נזיקין",
+   "paras": 773,
+   "markers": 0
+  },
+  {
+   "slug": "zevachim",
+   "name": "זבחים",
+   "seder": "קדשים",
+   "paras": 4241,
+   "markers": 0
+  },
+  {
+   "slug": "menachot",
+   "name": "מנחות",
+   "seder": "קדשים",
+   "paras": 4165,
+   "markers": 0
+  },
+  {
+   "slug": "chullin",
+   "name": "חולין",
+   "seder": "קדשים",
+   "paras": 5042,
+   "markers": 281
+  },
+  {
+   "slug": "bechorot",
+   "name": "בכורות",
+   "seder": "קדשים",
+   "paras": 2572,
+   "markers": 119
+  },
+  {
+   "slug": "arachin",
+   "name": "ערכין",
+   "seder": "קדשים",
+   "paras": 1603,
+   "markers": 0
+  },
+  {
+   "slug": "temurah",
+   "name": "תמורה",
+   "seder": "קדשים",
+   "paras": 1509,
+   "markers": 0
+  },
+  {
+   "slug": "keritot",
+   "name": "כריתות",
+   "seder": "קדשים",
+   "paras": 1557,
+   "markers": 0
+  },
+  {
+   "slug": "meilah",
+   "name": "מעילה",
+   "seder": "קדשים",
+   "paras": 784,
+   "markers": 0
+  },
+  {
+   "slug": "tamid",
+   "name": "תמיד",
+   "seder": "קדשים",
+   "paras": 488,
+   "markers": 0
+  },
+  {
+   "slug": "niddah",
+   "name": "נידה",
+   "seder": "טהרות",
+   "paras": 3205,
+   "markers": 0
+  }
+ ],
+ "yeru": [
+  {
+   "slug": "berakhot",
+   "name": "ברכות",
+   "seder": "זרעים",
+   "dapim": 68
+  },
+  {
+   "slug": "peah",
+   "name": "פאה",
+   "seder": "זרעים",
+   "dapim": 37
+  },
+  {
+   "slug": "demai",
+   "name": "דמאי",
+   "seder": "זרעים",
+   "dapim": 34
+  },
+  {
+   "slug": "kilayim",
+   "name": "כלאים",
+   "seder": "זרעים",
+   "dapim": 44
+  },
+  {
+   "slug": "sheviit",
+   "name": "שביעית",
+   "seder": "זרעים",
+   "dapim": 31
+  },
+  {
+   "slug": "terumot",
+   "name": "תרומות",
+   "seder": "זרעים",
+   "dapim": 59
+  },
+  {
+   "slug": "maasrot",
+   "name": "מעשרות",
+   "seder": "זרעים",
+   "dapim": 26
+  },
+  {
+   "slug": "maaser-sheni",
+   "name": "מעשר שני",
+   "seder": "זרעים",
+   "dapim": 33
+  },
+  {
+   "slug": "challah",
+   "name": "חלה",
+   "seder": "זרעים",
+   "dapim": 28
+  },
+  {
+   "slug": "orlah",
+   "name": "ערלה",
+   "seder": "זרעים",
+   "dapim": 20
+  },
+  {
+   "slug": "bikkurim",
+   "name": "ביכורים",
+   "seder": "זרעים",
+   "dapim": 13
+  },
+  {
+   "slug": "shabbat",
+   "name": "שבת",
+   "seder": "מועד",
+   "dapim": 92
+  },
+  {
+   "slug": "eruvin",
+   "name": "עירובין",
+   "seder": "מועד",
+   "dapim": 65
+  },
+  {
+   "slug": "pesachim",
+   "name": "פסחים",
+   "seder": "מועד",
+   "dapim": 71
+  },
+  {
+   "slug": "shekalim",
+   "name": "שקלים",
+   "seder": "מועד",
+   "dapim": 33
+  },
+  {
+   "slug": "yoma",
+   "name": "יומא",
+   "seder": "מועד",
+   "dapim": 42
+  },
+  {
+   "slug": "sukkah",
+   "name": "סוכה",
+   "seder": "מועד",
+   "dapim": 26
+  },
+  {
+   "slug": "beitza",
+   "name": "ביצה",
+   "seder": "מועד",
+   "dapim": 22
+  },
+  {
+   "slug": "rosh-hashanah",
+   "name": "ראש השנה",
+   "seder": "מועד",
+   "dapim": 22
+  },
+  {
+   "slug": "taanit",
+   "name": "תענית",
+   "seder": "מועד",
+   "dapim": 26
+  },
+  {
+   "slug": "megillah",
+   "name": "מגילה",
+   "seder": "מועד",
+   "dapim": 34
+  },
+  {
+   "slug": "chagigah",
+   "name": "חגיגה",
+   "seder": "מועד",
+   "dapim": 22
+  },
+  {
+   "slug": "moed-katan",
+   "name": "מועד קטן",
+   "seder": "מועד",
+   "dapim": 19
+  },
+  {
+   "slug": "yevamot",
+   "name": "יבמות",
+   "seder": "נשים",
+   "dapim": 85
+  },
+  {
+   "slug": "ketubot",
+   "name": "כתובות",
+   "seder": "נשים",
+   "dapim": 72
+  },
+  {
+   "slug": "nedarim",
+   "name": "נדרים",
+   "seder": "נשים",
+   "dapim": 40
+  },
+  {
+   "slug": "nazir",
+   "name": "נזיר",
+   "seder": "נשים",
+   "dapim": 47
+  },
+  {
+   "slug": "sotah",
+   "name": "סוטה",
+   "seder": "נשים",
+   "dapim": 47
+  },
+  {
+   "slug": "gittin",
+   "name": "גיטין",
+   "seder": "נשים",
+   "dapim": 54
+  },
+  {
+   "slug": "kiddushin",
+   "name": "קידושין",
+   "seder": "נשים",
+   "dapim": 48
+  },
+  {
+   "slug": "bava-kamma",
+   "name": "בבא קמא",
+   "seder": "נזיקין",
+   "dapim": 44
+  },
+  {
+   "slug": "bava-metzia",
+   "name": "בבא מציעא",
+   "seder": "נזיקין",
+   "dapim": 37
+  },
+  {
+   "slug": "bava-batra",
+   "name": "בבא בתרא",
+   "seder": "נזיקין",
+   "dapim": 34
+  },
+  {
+   "slug": "sanhedrin",
+   "name": "סנהדרין",
+   "seder": "נזיקין",
+   "dapim": 57
+  },
+  {
+   "slug": "makkot",
+   "name": "מכות",
+   "seder": "נזיקין",
+   "dapim": 9
+  },
+  {
+   "slug": "shevuot",
+   "name": "שבועות",
+   "seder": "נזיקין",
+   "dapim": 44
+  },
+  {
+   "slug": "avodah-zarah",
+   "name": "עבודה זרה",
+   "seder": "נזיקין",
+   "dapim": 37
+  },
+  {
+   "slug": "horayot",
+   "name": "הוריות",
+   "seder": "נזיקין",
+   "dapim": 19
+  },
+  {
+   "slug": "niddah",
+   "name": "נידה",
+   "seder": "טהרות",
+   "dapim": 13
+  }
+ ]
+}
