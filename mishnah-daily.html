@@ -66,8 +66,7 @@ hr{border:none!important;height:2px!important;background:linear-gradient(90deg,t
 </head>
 <body>
 <header>
-<h1>לשמיעת המשנה (קריאת המשניות דיגיטלית, מחילה על טעות הגייה)</h1>
-<p class="note">(קריאת המשניות דיגיטלית, מחילה על טעות הגייה)</p>
+<h1>לשמיעת המשנה</h1>
 <p>שתי משניות היום לפי סדר המשנה היומית העולמית, </p>
 </header>
 <main>
@@ -118,7 +117,7 @@ function showDay(){
   });
   if(!audioDayCache[iso])audioDayCache[iso]=fetch('assets/daily-mishnah-audio/'+iso+'.json').then(function(r){return r.ok?r.json():[];}).catch(function(){return[];});
   audioDayCache[iso].then(function(files){
-   if(!files[k]){btn.disabled=true;btn.textContent='ההשמעה תתווסף';note.textContent='הלשמיעת המשנה ליום זה תתווסף בהמשך.';return;}
+   if(!files[k]){btn.disabled=true;btn.textContent='ההשמעה תתווסף';note.textContent='השמעת המשנה ליום זה תתווסף בהמשך.';return;}
    var bin=atob(files[k]),bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
    aud.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
    note.textContent='לחצו לשמיעת המשנה, או לחצו בנגן.';

@@ -866,17 +866,17 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
 <section id="tehillim">
   <h2>תהילים</h2>
   <div class="card calc-card">
+    <h3>בחירת פרק תהילים</h3>
+    <p class="note" style="font-size:19px">טבלת כל 150 הפרקים. לוחצים על פרק, למשל א׳ או ס״ח, והפרק נפתח באותיות גדולות.</p>
+    <div class="teh-grid" id="tehGrid"></div>
+    <div id="tehChapterOut"></div>
+  </div>
+  <div class="card calc-card">
     <h3>תהילים יומי</h3>
     <p class="note" id="tehDailyInfo" style="font-size:19px"></p>
     <div class="teh-days" id="tehDays"></div>
     <div class="teh-tools"><button type="button" id="tehBigger">הגדלה +</button><button type="button" id="tehSmaller">הקטנה −</button></div>
     <div id="tehDailyOut"><p class="note">טוען תהילים…</p></div>
-  </div>
-  <div class="card calc-card">
-    <h3>בחירת פרק</h3>
-    <p class="note" style="font-size:19px">לוחצים על פרק, למשל ס׳, והפרק נפתח באותיות גדולות.</p>
-    <div class="teh-grid" id="tehGrid"></div>
-    <div id="tehChapterOut"></div>
   </div>
 </section>
 <section id="taamim">
@@ -967,10 +967,12 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
     }
     return -1;
   }
+  var tries=0;
   function init(){
     if(loaded)return;
     var i=currentParshaIndex();
-    if(i<0){setTimeout(init,700);return;}
+    if(i<0&&++tries<4){setTimeout(init,700);return;}
+    if(i<0){var now=new Date(),anchor=new Date(2027,0,2);var weeks=Math.round((now-anchor)/(7*86400000));i=((12+weeks)%54+54)%54;}
     loaded=true;sel.value=i;load(i);
   }
   sel.addEventListener('change',function(){loaded=true;load(+sel.value);});
@@ -1675,9 +1677,9 @@ function sunTimeUTC(date,lat,lon,zenith,isSunrise){
   UT=((UT%24)+24)%24;
   return Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())+UT*3600000;
 }
-function fmtTime(ms){
+function fmtTime(ms,tz){
   if(ms==null) return '--:--';
-  return new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Jerusalem'}).format(new Date(ms));
+  return new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz||'Asia/Jerusalem'}).format(new Date(ms));
 }
 function computeZmanim(date,lat,lon){
   // use Israel civil date components
@@ -1698,7 +1700,7 @@ function computeZmanim(date,lat,lon){
     ['מנחה גדולה',chatzot+0.5*shaah],['מנחה קטנה',sunrise+9.5*shaah],
     ['פלג המנחה',sunrise+10.75*shaah],['שקיעת החמה',sunset],
     ['צאת הכוכבים',tzeit],['צאת הכוכבים ר״ת',sunset+72*60000]
-  ];
+  ].concat(d.getUTCDay()===5?[['הדלקת נרות',sunset-(Math.abs(lon-35.2345)<0.6&&Math.abs(lat-31.7767)<0.6?40:18)*60000]]:[]);
 }
 /* ---------- Daf Yomi ---------- */
 var BAVLI=[["ברכות",64],["שבת",157],["עירובין",105],["פסחים",121],["שקלים",22],["יומא",88],["סוכה",56],["ביצה",40],["ראש השנה",35],["תענית",31],["מגילה",32],["מועד קטן",29],["חגיגה",27],["יבמות",122],["כתובות",112],["נדרים",91],["נזיר",66],["סוטה",49],["גיטין",90],["קידושין",82],["בבא קמא",119],["בבא מציעא",119],["בבא בתרא",176],["סנהדרין",113],["מכות",24],["שבועות",49],["עבודה זרה",76],["הוריות",14],["זבחים",120],["מנחות",110],["חולין",142],["בכורות",61],["ערכין",34],["תמורה",34],["כריתות",28],["מעילה",22],["קינים",24],["תמיד",33],["מידות",36],["נידה",73]];
@@ -1844,12 +1846,12 @@ function renderQuick(){
   }).join('');
 }
 /* zmanim */
-function renderZmanim(lat,lon,label){
+function renderZmanim(lat,lon,label,tz){
   var z=computeZmanim(now,lat,lon);
   var nowMs=now.getTime(),nextIdx=-1;
   for(var i=0;i<z.length;i++){if(z[i][1]&&z[i][1]>nowMs){nextIdx=i;break;}}
-  $('zmanim').innerHTML=z.map(function(x,i){
-    return '<div class="zman'+(i===nextIdx?' next':'')+'"><div class="zn">'+x[0]+'</div><div class="zt">'+fmtTime(x[1])+'</div></div>';
+  $('zmanim').innerHTML='<p class="note" style="grid-column:1/-1;font-size:19px;margin:0">זמני היום לפי '+(label||'ירושלים')+', '+new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'long',year:'numeric',timeZone:tz||'Asia/Jerusalem'}).format(now)+'</p>'+z.map(function(x,i){
+    return '<div class="zman'+(i===nextIdx?' next':'')+'"><div class="zn">'+x[0]+'</div><div class="zt">'+fmtTime(x[1],tz)+'</div></div>';
   }).join('');
   if(label)$('city').dataset.label=label;
 }
@@ -1905,7 +1907,7 @@ function initCities(){
     zTimer=setTimeout(function(){
       searchPlaces(q,function(res){
         placeButtons($('zResults'),res,function(r){
-          renderZmanim(r.latitude,r.longitude,r.name);
+          renderZmanim(r.latitude,r.longitude,r.name,r.timezone);
           $('geoBtn').textContent='המיקום שלי';
           $('zResults').innerHTML='<p class="note">זמני היום לפי '+esc(r.name)+'</p>';
         });
