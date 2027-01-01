@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/thumbnail?id=1_JcLH8R2sEU_0GX3oq_SIEAticr7eBWv&sz=w192">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="תפילות ותורת אמת">
+<meta name="apple-mobile-web-app-title" content="קול התורה">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=20">
+<link rel="manifest" href="manifest.webmanifest?v=21">
 <style>
 .add-home-btn{grid-column:1/-1;background:linear-gradient(180deg,#ff9800,#e65100 60%,#bf360c)!important;color:#fff!important;border:3px solid #ffd54f!important;font-size:27px!important;font-weight:900!important;min-height:92px!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(230,81,0,.55),inset 0 2px 0 rgba(255,255,255,.5)!important;text-shadow:0 2px 4px rgba(120,40,0,.6)}
 .add-home-btn small{font-size:17px!important;font-weight:700}
@@ -22,7 +22,7 @@
 window.__installPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__installPrompt=e;});
 window.SITE_URL='https://harav11-design.github.io/tfilah-vetorah/';
-window.SHARE_MSG='תפילות ותורת אמת, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה, תהילים, פרשת השבוע עם המפרשים, הברטנורא ופורת יוסף, לשמיעת המשנה, תקצירי הדף היומי, הזוהר הקדוש, מאגרי ספרי קודש ועוד.\nמצוה להפיץ לשימוש חינמי לזיכוי הרבים.\n'+window.SITE_URL;
+window.SHARE_MSG='קול התורה, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה, תהילים, פרשת השבוע עם המפרשים, הברטנורא ופורת יוסף, לשמיעת המשנה, תקצירי הדף היומי, הזוהר הקדוש, מאגרי ספרי קודש ועוד.\nמצוה להפיץ לשימוש חינמי לזיכוי הרבים.\n'+window.SITE_URL;
 function showStepsModal(title,html){
   var m=document.getElementById('installModal');
   if(m){
@@ -58,11 +58,11 @@ window.addToHomeSteps=function(){
   }else{
     steps='<ol><li>ודאו שהאתר פתוח בדפדפן כרום. אם פתחתם מתוך וואטסאפ, לחצו על שלוש הנקודות למעלה ובחרו «פתיחה בדפדפן».</li><li>בכרום לחצו על שלוש הנקודות ⋮ למעלה בצד.</li><li>בחרו «התקנת האפליקציה» או «הוספה למסך הבית».</li><li>לחצו «התקנה» או «הוספה» לאישור.</li></ol>';
   }
-  steps+='<p style="font-size:20px;line-height:1.7">אז יופיע במסך הבית הסמל הכתום עם הכותל המערבי וכתוב עליו «תפילות ותורת אמת», ובלחיצה אחת תיפתח האפליקציה.</p>';
+  steps+='<p style="font-size:20px;line-height:1.7">אז יופיע במסך הבית הסמל הכתום עם הכותל המערבי וכתוב עליו «קול התורה», ובלחיצה אחת תיפתח האפליקציה.</p>';
   showStepsModal('הוסף למסך הבית',steps);
 };
 window.shareApp=function(){
-  var data={title:'תפילות ותורת אמת - מבית המדרש כתר שאול',text:window.SHARE_MSG,url:window.SITE_URL};
+  var data={title:'קול התורה - מבית המדרש כתר שאול',text:window.SHARE_MSG,url:window.SITE_URL};
   function fallback(){
     var m=document.getElementById('shareModal');
     if(m){
@@ -87,11 +87,11 @@ window.shareApp=function(){
   fallback();
 };
 </script>
-<meta name="description" content="תפילות ותורת אמת מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א, ושיעורי הרב צבי יהודה הכהן קוק זצ״ל לפרשת השבוע: סידורי תפילה בארבעה נוסחים, חוק לישראל, שיחות הרב צבי יהודה מחולקות לשישה ימים, הזוהר הקדוש יומי, הלכה יומית מהרמב״ם, פתגם יומי, השיעור השבועי, תקצירי הדף היומי, לוח עברי וזמני היום.">
+<meta name="description" content="קול התורה מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א, ושיעורי הרב צבי יהודה הכהן קוק זצ״ל לפרשת השבוע: סידורי תפילה בארבעה נוסחים, חוק לישראל, שיחות הרב צבי יהודה מחולקות לשישה ימים, הזוהר הקדוש יומי, הלכה יומית מהרמב״ם, פתגם יומי, השיעור השבועי, תקצירי הדף היומי, לוח עברי וזמני היום.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
-<title>תפילות ותורת אמת - מבית המדרש כתר שאול</title>
+<title>קול התורה - מבית המדרש כתר שאול</title>
 <style>
 :root{
   --bg:#f4f1e8; --card:#fffdf6; --ink:#1c2433; --muted:#5b6474;
@@ -631,8 +631,8 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
 <div class="updatebar"><button type="button" class="update-version">עדכון גרסה</button><span>גרסה 1, כ׳ בטבת התשפ״ז</span></div>
 <header class="top">
   <p class="bezrat-hashem">בְּעֶזְרַת הַשֵּׁם, בְּשֵׁם הַשֵּׁם נַעֲשֶׂה וְנַצְלִיחַ</p>
-  <img class="prayer-icon" src="assets/icon-kotel-light.svg" alt="תפילות ותורת אמת - הכותל המערבי" width="92" height="92">
-  <h1 class="main-title"><span class="title-tfilot">תפילות ותורת אמת</span><span class="title-line">תהילים</span><span class="title-line">תורה יומי</span><span class="title-line">מחשבון יהודי</span><span class="title-line">בית המקדש השלישי</span></h1>
+  <img class="prayer-icon" src="assets/icon-kotel-light.svg" alt="קול התורה - הכותל המערבי" width="92" height="92">
+  <h1 class="main-title"><span class="title-tfilot">קול התורה</span><span class="title-line">תהילים</span><span class="title-line">תורה יומי</span><span class="title-line">מחשבון יהודי</span><span class="title-line">בית המקדש השלישי</span></h1>
   <div class="ornament" aria-hidden="true"><span>◆</span></div>
   <p class="beit">מבית המדרש כתר שאול</p>
   <p class="dedication">על שם רבי שאול נחמיאש זיע״א</p>
@@ -1529,7 +1529,7 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
 
 <footer>
   © כל הזכויות שמורות לרב יוסף אלנקווה שליט״א<br>
-  תפילות ותורת אמת - מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א<br>
+  קול התורה - מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א<br>
   גרסה 1, כ׳ בטבת התשפ״ז
 </footer>
 </div>
@@ -1559,7 +1559,7 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
 <div class="modal" id="shareModal">
   <div class="box">
     <h3>שיתוף האפליקציה לזיכוי הרבים</h3>
-    <p style="text-align:center;margin:0">תפילות ותורת אמת מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>
+    <p style="text-align:center;margin:0">קול התורה מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>
     <div class="share-options">
       <a class="share-wa" id="shareWhatsApp" href="https://wa.me/?text=%D7%AA%D7%A4%D7%99%D7%9C%D7%95%D7%AA%20%D7%95%D7%AA%D7%95%D7%A8%D7%AA%20%D7%90%D7%9E%D7%AA%2C%20%D7%9E%D7%91%D7%99%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%A9%20%D7%9B%D7%AA%D7%A8%20%D7%A9%D7%90%D7%95%D7%9C%2C%20%D7%A2%D7%9C%20%D7%A9%D7%9D%20%D7%A8%D7%91%D7%99%20%D7%A9%D7%90%D7%95%D7%9C%20%D7%A0%D7%97%D7%9E%D7%99%D7%90%D7%A9%20%D7%96%D7%99%D7%A2%D7%B4%D7%90%2C%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%AA%20%D7%94%D7%A8%D7%94%D7%B4%D7%92%20%D7%99%D7%95%D7%A1%D7%A3%20%D7%90%D7%9C%D7%A0%D7%A7%D7%95%D7%95%D7%94%20%D7%A9%D7%9C%D7%99%D7%98%D7%B4%D7%90.%0A%D7%A1%D7%99%D7%93%D7%95%D7%A8%D7%99%20%D7%AA%D7%A4%D7%99%D7%9C%D7%94%2C%20%D7%AA%D7%94%D7%99%D7%9C%D7%99%D7%9D%2C%20%D7%A4%D7%A8%D7%A9%D7%AA%20%D7%94%D7%A9%D7%91%D7%95%D7%A2%20%D7%A2%D7%9D%20%D7%94%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D%2C%20%D7%94%D7%91%D7%A8%D7%98%D7%A0%D7%95%D7%A8%D7%90%20%D7%95%D7%A4%D7%95%D7%A8%D7%AA%20%D7%99%D7%95%D7%A1%D7%A3%2C%20%D7%9E%D7%A9%D7%A0%D7%94%20%D7%99%D7%95%D7%9E%D7%99%D7%AA%20%D7%91%D7%A7%D7%95%D7%9C%20%D7%94%D7%A8%D7%91%2C%20%D7%AA%D7%A7%D7%A6%D7%99%D7%A8%D7%99%20%D7%94%D7%93%D7%A3%20%D7%94%D7%99%D7%95%D7%9E%D7%99%2C%20%D7%94%D7%96%D7%95%D7%94%D7%A8%20%D7%94%D7%A7%D7%93%D7%95%D7%A9%2C%20%D7%9E%D7%90%D7%92%D7%A8%D7%99%20%D7%A1%D7%A4%D7%A8%D7%99%20%D7%A7%D7%95%D7%93%D7%A9%20%D7%95%D7%A2%D7%95%D7%93.%0A%D7%9E%D7%A6%D7%95%D7%94%20%D7%9C%D7%94%D7%A4%D7%99%D7%A5%20%D7%9C%D7%A9%D7%99%D7%9E%D7%95%D7%A9%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%9C%D7%96%D7%99%D7%9B%D7%95%D7%99%20%D7%94%D7%A8%D7%91%D7%99%D7%9D.%0Ahttps%3A//harav11-design.github.io/tfilah-vetorah/" target="_blank" rel="noopener">שיתוף בוואטסאפ</a>
       <button type="button" class="share-copy" id="shareCopy">העתקת ההזמנה והקישור</button>
@@ -1568,7 +1568,7 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
     <p class="share-status" id="shareStatus" role="status"></p>
     <div class="share-linkbox">
       <label for="shareLinkText" id="shareLinkLabel">ההזמנה והקישור להעתקה ידנית</label>
-      <textarea id="shareLinkText" rows="8" readonly dir="rtl" style="text-align:right">תפילות ותורת אמת, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.
+      <textarea id="shareLinkText" rows="8" readonly dir="rtl" style="text-align:right">קול התורה, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.
 מצוה להפיץ לשימוש חינמי לזיכוי הרבים.
 https://harav11-design.github.io/tfilah-vetorah/</textarea>
     </div>
@@ -2522,11 +2522,11 @@ function installFlow(){ if(window.addToHome){window.addToHome();return;}
   var ua=navigator.userAgent;
   var steps;
   if(/iPhone|iPad|iPod/.test(ua)){
-    steps='<ol><li>פתחו את הקישור בדפדפן Safari.</li><li>לחצו על כפתור השיתוף (ריבוע עם חץ למעלה).</li><li>בחרו «הוספה למסך הבית» ואשרו.</li></ol><p>אז יופיע סמל «תפילות ותורת אמת» במסך הבית, ובלחיצה אחת תיפתח האפליקציה.</p>';
+    steps='<ol><li>פתחו את הקישור בדפדפן Safari.</li><li>לחצו על כפתור השיתוף (ריבוע עם חץ למעלה).</li><li>בחרו «הוספה למסך הבית» ואשרו.</li></ol><p>אז יופיע סמל «קול התורה» במסך הבית, ובלחיצה אחת תיפתח האפליקציה.</p>';
   }else if(/WhatsApp/.test(ua)){
-    steps='<ol><li>לחצו על שלוש הנקודות למעלה.</li><li>בחרו «פתיחה בדפדפן» (כרום).</li><li>בכרום לחצו על שלוש הנקודות ובחרו «הוספה למסך הבית» או «התקנת אפליקציה», ואשרו.</li></ol><p>אז יופיע סמל «תפילות ותורת אמת» במסך הבית, ובלחיצה אחת תיפתח האפליקציה.</p>';
+    steps='<ol><li>לחצו על שלוש הנקודות למעלה.</li><li>בחרו «פתיחה בדפדפן» (כרום).</li><li>בכרום לחצו על שלוש הנקודות ובחרו «הוספה למסך הבית» או «התקנת אפליקציה», ואשרו.</li></ol><p>אז יופיע סמל «קול התורה» במסך הבית, ובלחיצה אחת תיפתח האפליקציה.</p>';
   }else{
-    steps='<ol><li>פתחו את הקישור בדפדפן כרום.</li><li>לחצו על שלוש הנקודות למעלה בצד.</li><li>בחרו «הוספה למסך הבית» או «התקנת אפליקציה», ואשרו.</li></ol><p>אז יופיע סמל «תפילות ותורת אמת» במסך הבית, ובלחיצה אחת תיפתח האפליקציה.</p>';
+    steps='<ol><li>פתחו את הקישור בדפדפן כרום.</li><li>לחצו על שלוש הנקודות למעלה בצד.</li><li>בחרו «הוספה למסך הבית» או «התקנת אפליקציה», ואשרו.</li></ol><p>אז יופיע סמל «קול התורה» במסך הבית, ובלחיצה אחת תיפתח האפליקציה.</p>';
   }
   $('installTitle').textContent='הוסף למסך הבית';
   $('installSteps').innerHTML=steps;
@@ -2534,7 +2534,7 @@ function installFlow(){ if(window.addToHome){window.addToHome();return;}
 }
 
 /* share */
-var SHARE_TEXT='תפילות ותורת אמת, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה, תהילים, פרשת השבוע עם המפרשים, הברטנורא ופורת יוסף, לשמיעת המשנה, תקצירי הדף היומי, הזוהר הקדוש, מאגרי ספרי קודש ועוד.\nמצוה להפיץ לשימוש חינמי לזיכוי הרבים.';
+var SHARE_TEXT='קול התורה, מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א, בראשות הרה״ג יוסף אלנקווה שליט״א.\nסידורי תפילה, תהילים, פרשת השבוע עם המפרשים, הברטנורא ופורת יוסף, לשמיעת המשנה, תקצירי הדף היומי, הזוהר הקדוש, מאגרי ספרי קודש ועוד.\nמצוה להפיץ לשימוש חינמי לזיכוי הרבים.';
 /* The download link is fixed and always included at the end of every
    invitation - WhatsApp, system share and copy alike. The address of
    this page itself is never shared: inside the installed app and inside
@@ -2582,7 +2582,7 @@ function systemShare(){
   /* The full invitation, link included, goes in text itself. A separate
      url field is dropped by WhatsApp and other apps, which left the
      recipient with words and no link. */
-  var data={title:'תפילות ותורת אמת - מבית המדרש כתר שאול',text:shareMessage()};
+  var data={title:'קול התורה - מבית המדרש כתר שאול',text:shareMessage()};
   function unavailable(){
     $('shareModal').style.removeProperty('display');$('shareModal').classList.add('open');
     $('shareStatus').textContent='שיתוף המערכת לא נפתח במכשיר זה - לחצו שיתוף בוואטסאפ או העתקת ההזמנה והקישור.';
@@ -2633,12 +2633,12 @@ function fallbackCopy(text){
   return ok;
 }
 window.addEventListener('appinstalled',function(){
-  showMsg('האפליקציה נוספה למסך הבית. תפילות ותורת אמת מבית המדרש כתר שאול.','הוסף למסך הבית');
+  showMsg('האפליקציה נוספה למסך הבית. קול התורה מבית המדרש כתר שאול.','הוסף למסך הבית');
 });
 /* about */
 function renderAbout(){
   $('aboutBox').innerHTML=
-   '<p style="margin:0 0 6px">תפילות ותורת אמת מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>'+
+   '<p style="margin:0 0 6px">קול התורה מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א.</p>'+
    '<p style="margin:0 0 6px">סידורי תפילה בארבעה נוסחים, חוק לישראל, התנך היומי, הזוהר הקדוש יומי ורמב״ם יומי.</p>'+
    '<p style="margin:0 0 6px">תקציר הדף היומי, הלכה יומית, דבר תורה יומי, פתגם יומי, שיחות הרב צבי יהודה לפרשת השבוע ומחשבון יהודי.</p>'+
    '<p style="margin:0 0 6px">© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א.</p>'+
