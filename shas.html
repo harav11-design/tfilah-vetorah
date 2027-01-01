@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תלמוד ירושלמי ותלמוד בבלי</title>
+<meta name="description" content="תלמוד בבלי עם ביאור פורת יוסף ותלמוד ירושלמי, מאת הרב יוסף אלנקווה שליט״א. מצוה להפיץ לשימוש חינמי לזיכוי הרבים.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fff8ec">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8ec;color:#3d2410;font-family:"David","Frank Ruhl Libre",serif;line-height:1.7}
+header{text-align:center;padding:22px 14px 10px;border-bottom:3px double #b8860b;background:#fffdf6}
+h1{margin:0;font-size:42px;color:#4a2a0a}
+.sub{font-size:21px;color:#8a4b12;font-weight:bold}
+.ded{font-size:16px;color:#6b4a2a}
+main{max-width:900px;margin:0 auto;padding:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tab,.boxbtn,.tract,.navbtn{font-family:inherit;cursor:pointer;background:#fffdf6;color:#3d2410;border:2px solid #b8860b;border-radius:14px;padding:14px;font-size:22px;font-weight:bold;text-align:center}
+.tab.on{background:#a85b12;color:#fff}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.boxbtn small{display:block;font-size:16px;font-weight:normal;color:#8a4b12}
+.seder{font-size:26px;color:#8a4b12;margin:18px 0 8px;border-bottom:1px solid #d9b45b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tract{font-size:21px;padding:12px 6px}
+.tract small{display:block;font-size:14px;font-weight:normal;color:#8a4b12}
+#reader{display:none}
+#rtitle{font-size:34px;text-align:center;color:#4a2a0a;margin:10px 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.toolbar button,.toolbar select,.toolbar input{font-family:inherit;font-size:18px;padding:8px 14px;border:2px solid #b8860b;border-radius:10px;background:#fffdf6;color:#3d2410}
+#text{font-size:24px;background:#fffdf6;border:2px solid #d9b45b;border-radius:14px;padding:18px}
+#text p{margin:0 0 14px;text-align:right}
+#text p.head{font-size:28px;font-weight:bold;color:#8a4b12;text-align:center;margin:22px 0 12px}
+#text p.daf{font-size:26px;font-weight:bold;color:#a85b12;text-align:center;border-top:1px solid #d9b45b;border-bottom:1px solid #d9b45b;padding:6px;margin:22px 0 12px}
+footer{text-align:center;padding:20px;font-size:17px;color:#6b4a2a}
+a{color:#8a4b12}
+@media(max-width:600px){h1{font-size:34px}#text{font-size:22px;padding:14px}.tab,.boxbtn{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+<div class="ded">בְּעֶזְרַת הַשֵּׁם, בְּשֵׁם הַשֵּׁם נַעֲשֶׂה וְנַצְלִיחַ</div>
+<h1>תלמוד ירושלמי ותלמוד בבלי</h1>
+<div class="sub">עם ביאור פורת יוסף</div>
+<div class="ded">מבית המדרש כתר שאול, על שם רבי שאול נחמיאש זיע״א<br>בראשות הרה״ג יוסף אלנקווה שליט״א</div>
+</header>
+<main>
+<div id="home">
+<div class="boxes">
+<button class="boxbtn" onclick="showTab('bavli')">תלמוד בבלי<small>כל הש״ס עם ביאור פורת יוסף</small></button>
+<button class="boxbtn" onclick="showTab('yeru')">תלמוד ירושלמי<small>תקצירי הדף היומי לשינון</small></button>
+<button class="boxbtn" onclick="soon('רמב״ם')">רמב״ם<small>משנה תורה עם פירוש פורת יוסף — בהכנה</small></button>
+<button class="boxbtn" onclick="soon('שולחן ערוך')">שולחן ערוך<small>עם פירוש פורת יוסף — בהכנה</small></button>
+</div>
+<div class="tabs">
+<button class="tab on" id="tab-bavli" onclick="showTab('bavli')">תלמוד בבלי</button>
+<button class="tab" id="tab-yeru" onclick="showTab('yeru')">תלמוד ירושלמי</button>
+</div>
+<div id="soon" style="display:none;text-align:center;font-size:22px;padding:16px;border:2px solid #b8860b;border-radius:14px;background:#fffdf6"></div>
+<div id="list">טוען…</div>
+<div class="toolbar">
+<button onclick="shareSite()">שיתוף</button>
+<a href="https://harav11-design.github.io/tfilah-vetorah/" style="font-size:19px;padding:8px">תפילות ותורת אמת</a>
+</div>
+</div>
+<div id="reader">
+<div id="rtitle"></div>
+<div class="toolbar">
+<button onclick="backHome()">חזרה למסכתות</button>
+<select id="dafsel" onchange="gotoSection(this.value)"></select>
+<button onclick="stepSection(-1)">הקודם</button>
+<button onclick="stepSection(1)">הבא</button>
+<button onclick="fontSize(2)">הגדל אותיות</button>
+<button onclick="fontSize(-2)">הקטן אותיות</button>
+</div>
+<div class="toolbar"><input id="q" placeholder="חיפוש מילה במסכת" oninput="searchText()"></div>
+<div id="text">טוען…</div>
+<div class="toolbar">
+<button onclick="stepSection(-1)">הקודם</button>
+<button onclick="backHome()">חזרה למסכתות</button>
+<button onclick="stepSection(1)">הבא</button>
+</div>
+</div>
+</main>
+<footer>© כל הזכויות שמורות לרב יוסף אלנקווה שליט״א<br>מצוה להפיץ לשימוש חינמי לזיכוי הרבים</footer>
+<script>
+var INDEX=null,TAB='bavli',CUR=null,SECTIONS=[],SEC=0,FS=24;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+fetch('assets/shas-index.json').then(function(r){return r.json()}).then(function(d){INDEX=d;renderList()}).catch(function(){document.getElementById('list').textContent='הטעינה נכשלה, נסו שוב.'});
+function showTab(t){TAB=t;document.getElementById('soon').style.display='none';
+ document.getElementById('tab-bavli').className='tab'+(t=='bavli'?' on':'');
+ document.getElementById('tab-yeru').className='tab'+(t=='yeru'?' on':'');renderList();window.scrollTo(0,0)}
+function soon(name){var e=document.getElementById('soon');e.style.display='block';
+ e.textContent=name+' עם פירוש פורת יוסף בהכנה, וייכנס לכאן בעזרת השם.';e.scrollIntoView()}
+function renderList(){if(!INDEX)return;var items=INDEX[TAB],html='',seder='';
+ items.forEach(function(it){if(it.seder!=seder){seder=it.seder;html+='<div class="seder">סדר '+seder+'</div><div class="grid">'}
+  var small=TAB=='bavli'?'עם ביאור פורת יוסף':(it.dapim+' דפים');
+  html+='<button class="tract" onclick="openTract(\''+it.slug+'\')">'+it.name+'<small>'+small+'</small></button>'});
+ html+='</div>';document.getElementById('list').innerHTML=html}
+function openTract(slug){document.getElementById('home').style.display='none';
+ document.getElementById('reader').style.display='block';document.getElementById('text').textContent='טוען…';window.scrollTo(0,0);
+ fetch('assets/shas-'+TAB+'/'+slug+'.json').then(function(r){return r.json()}).then(function(d){CUR=d;buildSections();SEC=0;renderSection()})
+ .catch(function(){document.getElementById('text').textContent='הטעינה נכשלה, נסו שוב.'})}
+function buildSections(){SECTIONS=[];
+ if(TAB=='yeru'){CUR.dapim.forEach(function(d){SECTIONS.push({title:'דף '+d.daf,paras:d.paras})})}
+ else{var cur={title:'תחילת המסכת',paras:[]};
+  CUR.paras.forEach(function(p){
+   if(/^(מסכת .+|דף .+)[.:]$/.test(p)&&p.length<40){if(cur.paras.length)SECTIONS.push(cur);cur={title:p,paras:[p]}}
+   else cur.paras.push(p)});
+  if(cur.paras.length)SECTIONS.push(cur);
+  // split very long sections for phone reading
+  var out=[];SECTIONS.forEach(function(s){if(s.paras.length<=260)out.push(s);
+   else for(var i=0;i<s.paras.length;i+=260)out.push({title:s.title+(i?' — המשך':''),paras:s.paras.slice(i,i+260)})});
+  SECTIONS=out}
+ var sel=document.getElementById('dafsel');sel.innerHTML='';
+ SECTIONS.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.title;sel.appendChild(o)})}
+function renderSection(){var s=SECTIONS[SEC];if(!s)return;
+ document.getElementById('rtitle').textContent=(TAB=='bavli'?'גמרא מסכת ':'תלמוד ירושלמי מסכת ')+CUR.name;
+ document.getElementById('dafsel').value=SEC;
+ var html=s.paras.map(function(p){
+  var cls='';if(/^(מסכת .+|דף .+)[.:]$/.test(p)&&p.length<40)cls='daf';
+  else if(/^(פרק |משנה |גמרא מסכת|עם ביאור|תוכן העניינים|מפתח)/.test(p)&&p.length<80)cls='head';
+  return '<p class="'+cls+'">'+esc(p)+'</p>'}).join('');
+ var t=document.getElementById('text');t.innerHTML=html;t.style.fontSize=FS+'px';window.scrollTo(0,0)}
+function gotoSection(v){SEC=+v;renderSection()}
+function stepSection(d){var n=SEC+d;if(n<0||n>=SECTIONS.length)return;SEC=n;renderSection()}
+function fontSize(d){FS=Math.max(17,Math.min(38,FS+d));document.getElementById('text').style.fontSize=FS+'px'}
+function backHome(){document.getElementById('reader').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function searchText(){var q=document.getElementById('q').value.trim();if(q.length<2){renderSection();return}
+ var all=[];SECTIONS.forEach(function(s){s.paras.forEach(function(p){if(p.indexOf(q)>-1)all.push(p)})});
+ document.getElementById('text').innerHTML=all.length?all.slice(0,200).map(function(p){return '<p>'+esc(p)+'</p>'}).join(''):'<p>לא נמצא.</p>'}
+function shareSite(){var url=location.href.split('#')[0];
+ var txt='תלמוד ירושלמי ותלמוד בבלי עם ביאור פורת יוסף, מאת הרב יוסף אלנקווה שליט״א. מצוה להפיץ לשימוש חינמי לזיכוי הרבים.\n'+url;
+ if(navigator.share)navigator.share({title:'תלמוד ירושלמי ותלמוד בבלי',text:txt,url:url}).catch(function(){});
+ else location.href='https://wa.me/?text='+encodeURIComponent(txt)}
+if('serviceWorker' in navigator&&location.pathname.indexOf('shas.html')<0){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
