@@ -1467,15 +1467,12 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
         </g>
         <circle cx="150" cy="150" r="13" fill="#d4af37" stroke="#8a6d2f" stroke-width="3"/>
       </svg>
-      <div class="mk-bearing" id="mkBearing">מאתר את מקומך… אשרו מיקום בדפדפן, והחץ יראה כיוון לבית המקדש מהמקום שבו אתם עומדים</div>
-      <input class="mk-search" id="mkPlaceSearch" type="search" placeholder="חיפוש כל מקום בארץ: עיר, יישוב, מושב, קיבוץ…" aria-label="חיפוש מקום לכיוון תפילה">
-      <div id="mkResults" style="width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
-      <select class="mk-city" id="mkCity" aria-label="בחירת מקום לכיוון תפילה"></select>
+      <div class="mk-bearing" id="mkBearing">מאתר את המקום שבו אתה עומד עכשיו… אשר מיקום, והחץ האדום יראה איפה ירושלים ממקום עמידתך בדיוק</div>
       <div class="mk-row" style="width:100%">
-        <button type="button" class="mk-btn" id="mkGeo">המיקום שלי</button>
+        <button type="button" class="mk-btn" id="mkGeo">איפה ירושלים ממקום עמידתי</button>
         <button type="button" class="mk-btn alt" id="mkOrient">מצפן הטלפון</button>
       </div>
-      <p class="note">החץ האדום מראה את כיוון ירושלים ובית המקדש מהמקום שבו אתם עומדים. במצפן הטלפון החץ מסתובב עם הטלפון. אפשר גם לחפש כל מקום בארץ ובעולם, כל עיר, יישוב, מושב וקיבוץ, וגם יהודה ושומרון, עזה, רמת הגולן ולבנון. כתבו שם מקום ולחצו על התוצאה.</p>
+      <p class="note">המצפן אינו שואל באיזו עיר אתה. הוא מאתר את המקום המדויק שבו אתה עומד, בצפון העיר או בדרומה, ומראה משם את כיוון ירושלים ובית המקדש. החץ מתעדכן כשאתה זז, ועם מצפן הטלפון הוא מסתובב עם הטלפון.</p>
     </div>
 
     <h3 class="mk-h">חיובי קרבנות כשיבנה המקדש, לפי א׳ ב׳</h3>
@@ -1875,14 +1872,14 @@ function placeButtons(box,results,onPick){
   });
 }
 function geoErrorText(err){
-  if(err&&err.code===1)return 'המיקום חסום בדפדפן. כדי לאשר: פתחו את האתר בכרום, לחצו על סמל המנעול ליד הכתובת, הרשאות, מיקום, אישור. או חפשו את שם המקום למעלה.';
-  if(err&&err.code===3)return 'האיתור לקח זמן רב. נסו שוב במקום פתוח, או חפשו את שם המקום למעלה.';
-  return 'לא הצלחנו לאתר את המיקום. חפשו את שם המקום למעלה או בחרו מהרשימה.';
+  if(err&&err.code===1)return 'המיקום חסום בדפדפן. כדי לאשר: פתחו את האתר בכרום, לחצו על סמל המנעול ליד הכתובת, הרשאות, מיקום, אישור. ולחצו שוב איפה ירושלים ממקום עמידתי.';
+  if(err&&err.code===3)return 'האיתור לקח זמן רב. נסו שוב במקום פתוח, ולחצו שוב איפה ירושלים ממקום עמידתי.';
+  return 'לא הצלחנו לאתר את המיקום. לחצו שוב איפה ירושלים ממקום עמידתי.';
 }
 function getMyLocation(onOk,onErr){
   if(!navigator.geolocation){onErr({code:2});return;}
   navigator.geolocation.getCurrentPosition(function(pos){onOk(pos.coords.latitude,pos.coords.longitude);},
-    function(err){onErr(err);},{timeout:20000,maximumAge:300000,enableHighAccuracy:false});
+    function(err){onErr(err);},{timeout:20000,maximumAge:0,enableHighAccuracy:true});
 }
 function initCities(){
   var sel=$('city');
@@ -3164,47 +3161,27 @@ function renderNeedle(){
   var rot=curBearing-(heading||0);
   $('mkNeedle').style.transform='rotate('+rot+'deg)';
 }
-function setPlace(name,lat,lon){
+function setPlace(name,lat,lon,acc){
   curBearing=bearing(lat,lon);
   var d=distKm(lat,lon);
   var dir=DIRS[Math.round(curBearing/45)%8];
-  $('mkBearing').textContent='מ'+name+' מתפללים לכיוון '+dir+', '+Math.round(curBearing)+' מעלות, מרחק כ־'+Math.round(d)+' ק״מ לירושלים';
+  $('mkBearing').textContent='מהמקום שבו אתה עומד עכשיו ירושלים לכיוון '+dir+', '+Math.round(curBearing)+' מעלות, מרחק כ־'+(d<10?d.toFixed(1):Math.round(d))+' ק״מ'+(acc?' (דיוק מיקום כ־'+Math.round(acc)+' מטר)':'');
   renderNeedle();
 }
-var sel=$('mkCity');
-function fillPlaces(q){
-  var groups={},order=[];
-  PLACES.forEach(function(c,i){if(q&&c[0].indexOf(q)<0)return;if(!groups[c[3]]){groups[c[3]]=[];order.push(c[3]);}groups[c[3]].push([c,i]);});
-  sel.innerHTML='<option value="">בחירת מקום…</option>'+order.map(function(g){
-    return '<optgroup label="'+g+'">'+groups[g].map(function(x){return '<option value="'+x[1]+'">'+x[0][0]+'</option>';}).join('')+'</optgroup>';
-  }).join('');
-}
-fillPlaces('');
-var mkTimer=null;
-$('mkPlaceSearch').addEventListener('input',function(){
-  var q=this.value.trim();fillPlaces(q);clearTimeout(mkTimer);
-  if(q.length<2){$('mkResults').innerHTML='';return;}
-  mkTimer=setTimeout(function(){
-    searchPlaces(q,function(res){
-      placeButtons($('mkResults'),res,function(r){
-        setPlace(r.name,r.latitude,r.longitude);
-        $('mkResults').innerHTML='';
-      });
-    });
-  },450);
-});
-sel.onchange=function(){if(sel.value!==''){var c=PLACES[+sel.value];setPlace(c[0],c[1],c[2]);}};
-$('mkGeo').onclick=function(){
-  $('mkGeo').textContent='מאתר מיקום…';
-  $('mkBearing').textContent='מאתר את מקומך, רגע אחד…';
-  getMyLocation(function(lat,lon){
-    $('mkGeo').textContent='המיקום שלי';
-    setPlace('מקומך',lat,lon);
+var mkWatch=null;
+function startExactLocation(){
+  if(!navigator.geolocation){$('mkBearing').textContent=geoErrorText({code:2});return;}
+  $('mkGeo').textContent='מאתר את מקום עמידתך…';
+  if(mkWatch!==null)navigator.geolocation.clearWatch(mkWatch);
+  mkWatch=navigator.geolocation.watchPosition(function(pos){
+    $('mkGeo').textContent='איפה ירושלים ממקום עמידתי';
+    setPlace('מקומך',pos.coords.latitude,pos.coords.longitude,pos.coords.accuracy);
   },function(err){
-    $('mkGeo').textContent='המיקום שלי';
+    $('mkGeo').textContent='איפה ירושלים ממקום עמידתי';
     $('mkBearing').textContent=geoErrorText(err);
-  });
-};
+  },{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+}
+$('mkGeo').onclick=startExactLocation;
 $('mkOrient').onclick=function(){
   function listen(){
     window.addEventListener('deviceorientationabsolute',function(e){
@@ -3222,15 +3199,23 @@ $('mkOrient').onclick=function(){
     }).catch(function(){});
   }else listen();
 };
-/* default: direction from where the person stands */
-/* איתור אוטומטי רק אם כבר ניתן אישור, כדי לא לחסום את ההרשאה */
-if(navigator.permissions&&navigator.permissions.query){
+/* המצפן לפי מקום העמידה המדויק, לא לפי עיר */
+function startCompass(){
+  startExactLocation();
+  if(!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')){
+    window.addEventListener('deviceorientationabsolute',function(e){
+      if(e.alpha!==null){heading=(360-e.alpha)%360;renderNeedle();}
+    },true);
+  }
+}
+document.querySelectorAll('a[href="#mikdash"]').forEach(function(a){
+  a.addEventListener('click',function(){setTimeout(startCompass,50);});
+});
+if(location.hash==='#mikdash')startCompass();
+else if(navigator.permissions&&navigator.permissions.query){
   navigator.permissions.query({name:'geolocation'}).then(function(st){
-    if(st.state==='granted')getMyLocation(function(lat,lon){setPlace('מקומך',lat,lon);},function(){});
-    else $('mkBearing').textContent='לחצו המיקום שלי ואשרו מיקום, והחץ יראה כיוון מהמקום שבו אתם עומדים. אפשר גם לחפש כל מקום בארץ למעלה.';
+    if(st.state==='granted')startCompass();
   }).catch(function(){});
-}else{
-  $('mkBearing').textContent='לחצו המיקום שלי ואשרו מיקום, והחץ יראה כיוון מהמקום שבו אתם עומדים. אפשר גם לחפש כל מקום בארץ למעלה.';
 }
 /* korbanot */
 var K=[
@@ -3385,6 +3370,7 @@ BOOKS.forEach(function(b,i){
  btn.onclick=function(){openBook(i,0);};list.appendChild(btn);
 });
 function renderMore(){
+ if(!cur||!cache[cur.f])return;
  var d=cache[cur.f],box=document.getElementById('bookText'),end=Math.min(shown+200,d.paras.length),h='';
  for(var i=shown;i<end;i++)h+='<p id="bp'+i+'" style="margin:0 0 10px">'+esc(d.paras[i])+'</p>';
  box.insertAdjacentHTML('beforeend',h);shown=end;
