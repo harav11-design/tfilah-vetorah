@@ -1,0 +1,1477 @@
+{
+ "midrash-rabbah": [
+  {
+   "parasha": "בראשית",
+   "slug": "bereshit",
+   "files": [
+    "midrash-rabbah-bereshit.json",
+    "midrash-rabbah-bereshit-2.json"
+   ],
+   "blocks": 293,
+   "words": 40897
+  },
+  {
+   "parasha": "נח",
+   "slug": "noach",
+   "files": [
+    "midrash-rabbah-noach.json"
+   ],
+   "blocks": 99,
+   "words": 14405
+  },
+  {
+   "parasha": "לך לך",
+   "slug": "lech-lecha",
+   "files": [
+    "midrash-rabbah-lech-lecha.json"
+   ],
+   "blocks": 114,
+   "words": 16227
+  },
+  {
+   "parasha": "וירא",
+   "slug": "vayera",
+   "files": [
+    "midrash-rabbah-vayera.json"
+   ],
+   "blocks": 124,
+   "words": 17448
+  },
+  {
+   "parasha": "חיי שרה",
+   "slug": "chayei-sara",
+   "files": [
+    "midrash-rabbah-chayei-sara.json"
+   ],
+   "blocks": 53,
+   "words": 7097
+  },
+  {
+   "parasha": "תולדות",
+   "slug": "toldot",
+   "files": [
+    "midrash-rabbah-toldot.json"
+   ],
+   "blocks": 72,
+   "words": 10327
+  },
+  {
+   "parasha": "ויצא",
+   "slug": "vayetzei",
+   "files": [
+    "midrash-rabbah-vayetzei.json"
+   ],
+   "blocks": 94,
+   "words": 13007
+  },
+  {
+   "parasha": "וישלח",
+   "slug": "vayishlach",
+   "files": [
+    "midrash-rabbah-vayishlach.json"
+   ],
+   "blocks": 95,
+   "words": 13212
+  },
+  {
+   "parasha": "וישב",
+   "slug": "vayeshev",
+   "files": [
+    "midrash-rabbah-vayeshev.json"
+   ],
+   "blocks": 64,
+   "words": 8034
+  },
+  {
+   "parasha": "מקץ",
+   "slug": "miketz",
+   "files": [
+    "midrash-rabbah-miketz.json"
+   ],
+   "blocks": 39,
+   "words": 6509
+  },
+  {
+   "parasha": "ויגש",
+   "slug": "vayigash",
+   "files": [
+    "midrash-rabbah-vayigash.json"
+   ],
+   "blocks": 28,
+   "words": 4472
+  },
+  {
+   "parasha": "ויחי",
+   "slug": "vayechi",
+   "files": [
+    "midrash-rabbah-vayechi.json"
+   ],
+   "blocks": 61,
+   "words": 11012
+  },
+  {
+   "parasha": "שמות",
+   "slug": "shemot",
+   "files": [
+    "midrash-rabbah-shemot.json"
+   ],
+   "blocks": 91,
+   "words": 18010
+  },
+  {
+   "parasha": "וארא",
+   "slug": "vaera",
+   "files": [
+    "midrash-rabbah-vaera.json"
+   ],
+   "blocks": 53,
+   "words": 8272
+  },
+  {
+   "parasha": "בא",
+   "slug": "bo",
+   "files": [
+    "midrash-rabbah-bo.json"
+   ],
+   "blocks": 78,
+   "words": 17077
+  },
+  {
+   "parasha": "בשלח",
+   "slug": "beshalach",
+   "files": [
+    "midrash-rabbah-beshalach.json"
+   ],
+   "blocks": 74,
+   "words": 15250
+  },
+  {
+   "parasha": "יתרו",
+   "slug": "yitro",
+   "files": [
+    "midrash-rabbah-yitro.json"
+   ],
+   "blocks": 27,
+   "words": 4418
+  },
+  {
+   "parasha": "משפטים",
+   "slug": "mishpatim",
+   "files": [
+    "midrash-rabbah-mishpatim.json"
+   ],
+   "blocks": 53,
+   "words": 12679
+  },
+  {
+   "parasha": "תרומה",
+   "slug": "terumah",
+   "files": [
+    "midrash-rabbah-terumah.json"
+   ],
+   "blocks": 20,
+   "words": 3783
+  },
+  {
+   "parasha": "תצוה",
+   "slug": "tetzaveh",
+   "files": [
+    "midrash-rabbah-tetzaveh.json"
+   ],
+   "blocks": 20,
+   "words": 3599
+  },
+  {
+   "parasha": "כי תשא",
+   "slug": "ki-tisa",
+   "files": [
+    "midrash-rabbah-ki-tisa.json"
+   ],
+   "blocks": 69,
+   "words": 15028
+  },
+  {
+   "parasha": "ויקהל",
+   "slug": "vayakhel",
+   "files": [
+    "midrash-rabbah-vayakhel.json"
+   ],
+   "blocks": 16,
+   "words": 2492
+  },
+  {
+   "parasha": "פקודי",
+   "slug": "pekudei",
+   "files": [
+    "midrash-rabbah-pekudei.json"
+   ],
+   "blocks": 15,
+   "words": 3266
+  },
+  {
+   "parasha": "ויקרא",
+   "slug": "vayikra",
+   "files": [
+    "midrash-rabbah-vayikra.json"
+   ],
+   "blocks": 62,
+   "words": 13564
+  },
+  {
+   "parasha": "צו",
+   "slug": "tzav",
+   "files": [
+    "midrash-rabbah-tzav.json"
+   ],
+   "blocks": 32,
+   "words": 7155
+  },
+  {
+   "parasha": "שמיני",
+   "slug": "shmini",
+   "files": [
+    "midrash-rabbah-shmini.json"
+   ],
+   "blocks": 22,
+   "words": 6579
+  },
+  {
+   "parasha": "תזריע",
+   "slug": "tazria",
+   "files": [
+    "midrash-rabbah-tazria.json"
+   ],
+   "blocks": 20,
+   "words": 3269
+  },
+  {
+   "parasha": "מצורע",
+   "slug": "metzora",
+   "files": [
+    "midrash-rabbah-metzora.json"
+   ],
+   "blocks": 31,
+   "words": 8110
+  },
+  {
+   "parasha": "אחרי מות",
+   "slug": "achrei-mot",
+   "files": [
+    "midrash-rabbah-achrei-mot.json"
+   ],
+   "blocks": 51,
+   "words": 9259
+  },
+  {
+   "parasha": "קדושים",
+   "slug": "kedoshim",
+   "files": [
+    "midrash-rabbah-kedoshim.json"
+   ],
+   "blocks": 19,
+   "words": 3676
+  },
+  {
+   "parasha": "אמור",
+   "slug": "emor",
+   "files": [
+    "midrash-rabbah-emor.json"
+   ],
+   "blocks": 81,
+   "words": 16772
+  },
+  {
+   "parasha": "בהר",
+   "slug": "behar",
+   "files": [
+    "midrash-rabbah-behar.json"
+   ],
+   "blocks": 24,
+   "words": 5377
+  },
+  {
+   "parasha": "בחקותי",
+   "slug": "bechukotai",
+   "files": [
+    "midrash-rabbah-bechukotai.json"
+   ],
+   "blocks": 25,
+   "words": 4719
+  },
+  {
+   "parasha": "במדבר",
+   "slug": "bamidbar",
+   "files": [
+    "midrash-rabbah-bamidbar.json"
+   ],
+   "blocks": 86,
+   "words": 27328
+  },
+  {
+   "parasha": "נשא",
+   "slug": "nasso",
+   "files": [
+    "midrash-rabbah-nasso.json",
+    "midrash-rabbah-nasso-2.json",
+    "midrash-rabbah-nasso-3.json"
+   ],
+   "blocks": 184,
+   "words": 87604
+  },
+  {
+   "parasha": "בהעלותך",
+   "slug": "behaalotcha",
+   "files": [
+    "midrash-rabbah-behaalotcha.json"
+   ],
+   "blocks": 26,
+   "words": 5857
+  },
+  {
+   "parasha": "שלח",
+   "slug": "shlach",
+   "files": [
+    "midrash-rabbah-shlach.json"
+   ],
+   "blocks": 36,
+   "words": 6500
+  },
+  {
+   "parasha": "קרח",
+   "slug": "korach",
+   "files": [
+    "midrash-rabbah-korach.json"
+   ],
+   "blocks": 24,
+   "words": 6541
+  },
+  {
+   "parasha": "חקת",
+   "slug": "chukat",
+   "files": [
+    "midrash-rabbah-chukat.json"
+   ],
+   "blocks": 34,
+   "words": 7208
+  },
+  {
+   "parasha": "בלק",
+   "slug": "balak",
+   "files": [
+    "midrash-rabbah-balak.json"
+   ],
+   "blocks": 26,
+   "words": 7374
+  },
+  {
+   "parasha": "פינחס",
+   "slug": "pinchas",
+   "files": [
+    "midrash-rabbah-pinchas.json"
+   ],
+   "blocks": 26,
+   "words": 4706
+  },
+  {
+   "parasha": "מטות",
+   "slug": "matot",
+   "files": [
+    "midrash-rabbah-matot.json"
+   ],
+   "blocks": 10,
+   "words": 1671
+  },
+  {
+   "parasha": "מסעי",
+   "slug": "masei",
+   "files": [
+    "midrash-rabbah-masei.json"
+   ],
+   "blocks": 15,
+   "words": 3745
+  },
+  {
+   "parasha": "דברים",
+   "slug": "devarim",
+   "files": [
+    "midrash-rabbah-devarim.json"
+   ],
+   "blocks": 26,
+   "words": 5191
+  },
+  {
+   "parasha": "ואתחנן",
+   "slug": "vaetchanan",
+   "files": [
+    "midrash-rabbah-vaetchanan.json"
+   ],
+   "blocks": 37,
+   "words": 7145
+  },
+  {
+   "parasha": "עקב",
+   "slug": "eikev",
+   "files": [
+    "midrash-rabbah-eikev.json"
+   ],
+   "blocks": 18,
+   "words": 4407
+  },
+  {
+   "parasha": "ראה",
+   "slug": "reeh",
+   "files": [
+    "midrash-rabbah-reeh.json"
+   ],
+   "blocks": 12,
+   "words": 2458
+  },
+  {
+   "parasha": "שופטים",
+   "slug": "shoftim",
+   "files": [
+    "midrash-rabbah-shoftim.json"
+   ],
+   "blocks": 16,
+   "words": 3583
+  },
+  {
+   "parasha": "כי תצא",
+   "slug": "ki-teitzei",
+   "files": [
+    "midrash-rabbah-ki-teitzei.json"
+   ],
+   "blocks": 15,
+   "words": 2395
+  },
+  {
+   "parasha": "כי תבוא",
+   "slug": "ki-tavo",
+   "files": [
+    "midrash-rabbah-ki-tavo.json"
+   ],
+   "blocks": 13,
+   "words": 2810
+  },
+  {
+   "parasha": "נצבים",
+   "slug": "nitzavim",
+   "files": [
+    "midrash-rabbah-nitzavim.json"
+   ],
+   "blocks": 8,
+   "words": 1686
+  },
+  {
+   "parasha": "וילך",
+   "slug": "vayeilech",
+   "files": [
+    "midrash-rabbah-vayeilech.json"
+   ],
+   "blocks": 10,
+   "words": 1432
+  },
+  {
+   "parasha": "האזינו",
+   "slug": "haazinu",
+   "files": [
+    "midrash-rabbah-haazinu.json"
+   ],
+   "blocks": 5,
+   "words": 1328
+  },
+  {
+   "parasha": "וזאת הברכה",
+   "slug": "vezot-haberachah",
+   "files": [
+    "midrash-rabbah-vezot-haberachah.json"
+   ],
+   "blocks": 11,
+   "words": 3746
+  }
+ ],
+ "midrash-tanchuma": [
+  {
+   "parasha": "בראשית",
+   "slug": "bereshit",
+   "files": [
+    "midrash-tanchuma-bereshit.json"
+   ],
+   "blocks": 128,
+   "words": 6282
+  },
+  {
+   "parasha": "נח",
+   "slug": "noach",
+   "files": [
+    "midrash-tanchuma-noach.json"
+   ],
+   "blocks": 141,
+   "words": 7446
+  },
+  {
+   "parasha": "לך לך",
+   "slug": "lech-lecha",
+   "files": [
+    "midrash-tanchuma-lech-lecha.json"
+   ],
+   "blocks": 88,
+   "words": 5510
+  },
+  {
+   "parasha": "וירא",
+   "slug": "vayera",
+   "files": [
+    "midrash-tanchuma-vayera.json"
+   ],
+   "blocks": 130,
+   "words": 7563
+  },
+  {
+   "parasha": "חיי שרה",
+   "slug": "chayei-sara",
+   "files": [
+    "midrash-tanchuma-chayei-sara.json"
+   ],
+   "blocks": 43,
+   "words": 2656
+  },
+  {
+   "parasha": "תולדות",
+   "slug": "toldot",
+   "files": [
+    "midrash-tanchuma-toldot.json"
+   ],
+   "blocks": 55,
+   "words": 3526
+  },
+  {
+   "parasha": "ויצא",
+   "slug": "vayetzei",
+   "files": [
+    "midrash-tanchuma-vayetzei.json"
+   ],
+   "blocks": 56,
+   "words": 3032
+  },
+  {
+   "parasha": "וישלח",
+   "slug": "vayishlach",
+   "files": [
+    "midrash-tanchuma-vayishlach.json"
+   ],
+   "blocks": 61,
+   "words": 3438
+  },
+  {
+   "parasha": "וישב",
+   "slug": "vayeshev",
+   "files": [
+    "midrash-tanchuma-vayeshev.json"
+   ],
+   "blocks": 65,
+   "words": 4650
+  },
+  {
+   "parasha": "מקץ",
+   "slug": "miketz",
+   "files": [
+    "midrash-tanchuma-miketz.json"
+   ],
+   "blocks": 58,
+   "words": 3842
+  },
+  {
+   "parasha": "ויגש",
+   "slug": "vayigash",
+   "files": [
+    "midrash-tanchuma-vayigash.json"
+   ],
+   "blocks": 70,
+   "words": 3498
+  },
+  {
+   "parasha": "ויחי",
+   "slug": "vayechi",
+   "files": [
+    "midrash-tanchuma-vayechi.json"
+   ],
+   "blocks": 123,
+   "words": 5272
+  },
+  {
+   "parasha": "שמות",
+   "slug": "shemot",
+   "files": [
+    "midrash-tanchuma-shemot.json"
+   ],
+   "blocks": 128,
+   "words": 7724
+  },
+  {
+   "parasha": "וארא",
+   "slug": "vaera",
+   "files": [
+    "midrash-tanchuma-vaera.json"
+   ],
+   "blocks": 86,
+   "words": 5937
+  },
+  {
+   "parasha": "בא",
+   "slug": "bo",
+   "files": [
+    "midrash-tanchuma-bo.json"
+   ],
+   "blocks": 63,
+   "words": 4459
+  },
+  {
+   "parasha": "בשלח",
+   "slug": "beshalach",
+   "files": [
+    "midrash-tanchuma-beshalach.json"
+   ],
+   "blocks": 127,
+   "words": 8803
+  },
+  {
+   "parasha": "יתרו",
+   "slug": "yitro",
+   "files": [
+    "midrash-tanchuma-yitro.json"
+   ],
+   "blocks": 72,
+   "words": 4172
+  },
+  {
+   "parasha": "משפטים",
+   "slug": "mishpatim",
+   "files": [
+    "midrash-tanchuma-mishpatim.json"
+   ],
+   "blocks": 137,
+   "words": 8795
+  },
+  {
+   "parasha": "תרומה",
+   "slug": "terumah",
+   "files": [
+    "midrash-tanchuma-terumah.json"
+   ],
+   "blocks": 63,
+   "words": 4031
+  },
+  {
+   "parasha": "תצוה",
+   "slug": "tetzaveh",
+   "files": [
+    "midrash-tanchuma-tetzaveh.json"
+   ],
+   "blocks": 78,
+   "words": 5494
+  },
+  {
+   "parasha": "כי תשא",
+   "slug": "ki-tisa",
+   "files": [
+    "midrash-tanchuma-ki-tisa.json"
+   ],
+   "blocks": 185,
+   "words": 12044
+  },
+  {
+   "parasha": "ויקהל",
+   "slug": "vayakhel",
+   "files": [
+    "midrash-tanchuma-vayakhel.json"
+   ],
+   "blocks": 69,
+   "words": 4501
+  },
+  {
+   "parasha": "פקודי",
+   "slug": "pekudei",
+   "files": [
+    "midrash-tanchuma-pekudei.json"
+   ],
+   "blocks": 75,
+   "words": 6073
+  },
+  {
+   "parasha": "ויקרא",
+   "slug": "vayikra",
+   "files": [
+    "midrash-tanchuma-vayikra.json"
+   ],
+   "blocks": 16,
+   "words": 5869
+  },
+  {
+   "parasha": "צו",
+   "slug": "tzav",
+   "files": [
+    "midrash-tanchuma-tzav.json"
+   ],
+   "blocks": 28,
+   "words": 7240
+  },
+  {
+   "parasha": "שמיני",
+   "slug": "shmini",
+   "files": [
+    "midrash-tanchuma-shmini.json"
+   ],
+   "blocks": 26,
+   "words": 6976
+  },
+  {
+   "parasha": "תזריע",
+   "slug": "tazria",
+   "files": [
+    "midrash-tanchuma-tazria.json"
+   ],
+   "blocks": 22,
+   "words": 4910
+  },
+  {
+   "parasha": "מצורע",
+   "slug": "metzora",
+   "files": [
+    "midrash-tanchuma-metzora.json"
+   ],
+   "blocks": 18,
+   "words": 3992
+  },
+  {
+   "parasha": "אחרי מות",
+   "slug": "achrei-mot",
+   "files": [
+    "midrash-tanchuma-achrei-mot.json"
+   ],
+   "blocks": 24,
+   "words": 4641
+  },
+  {
+   "parasha": "קדושים",
+   "slug": "kedoshim",
+   "files": [
+    "midrash-tanchuma-kedoshim.json"
+   ],
+   "blocks": 30,
+   "words": 3840
+  },
+  {
+   "parasha": "אמור",
+   "slug": "emor",
+   "files": [
+    "midrash-tanchuma-emor.json"
+   ],
+   "blocks": 48,
+   "words": 7730
+  },
+  {
+   "parasha": "בהר",
+   "slug": "behar",
+   "files": [
+    "midrash-tanchuma-behar.json"
+   ],
+   "blocks": 8,
+   "words": 2703
+  },
+  {
+   "parasha": "בחקותי",
+   "slug": "bechukotai",
+   "files": [
+    "midrash-tanchuma-bechukotai.json"
+   ],
+   "blocks": 12,
+   "words": 2693
+  },
+  {
+   "parasha": "במדבר",
+   "slug": "bamidbar",
+   "files": [
+    "midrash-tanchuma-bamidbar.json"
+   ],
+   "blocks": 52,
+   "words": 7841
+  },
+  {
+   "parasha": "נשא",
+   "slug": "nasso",
+   "files": [
+    "midrash-tanchuma-nasso.json"
+   ],
+   "blocks": 60,
+   "words": 8646
+  },
+  {
+   "parasha": "בהעלותך",
+   "slug": "behaalotcha",
+   "files": [
+    "midrash-tanchuma-behaalotcha.json"
+   ],
+   "blocks": 32,
+   "words": 6436
+  },
+  {
+   "parasha": "שלח",
+   "slug": "shlach",
+   "files": [
+    "midrash-tanchuma-shlach.json"
+   ],
+   "blocks": 30,
+   "words": 5181
+  },
+  {
+   "parasha": "קרח",
+   "slug": "korach",
+   "files": [
+    "midrash-tanchuma-korach.json"
+   ],
+   "blocks": 24,
+   "words": 4545
+  },
+  {
+   "parasha": "חקת",
+   "slug": "chukat",
+   "files": [
+    "midrash-tanchuma-chukat.json"
+   ],
+   "blocks": 50,
+   "words": 8790
+  },
+  {
+   "parasha": "בלק",
+   "slug": "balak",
+   "files": [
+    "midrash-tanchuma-balak.json"
+   ],
+   "blocks": 42,
+   "words": 6865
+  },
+  {
+   "parasha": "פינחס",
+   "slug": "pinchas",
+   "files": [
+    "midrash-tanchuma-pinchas.json"
+   ],
+   "blocks": 34,
+   "words": 4644
+  },
+  {
+   "parasha": "מטות",
+   "slug": "matot",
+   "files": [
+    "midrash-tanchuma-matot.json"
+   ],
+   "blocks": 14,
+   "words": 1793
+  },
+  {
+   "parasha": "מסעי",
+   "slug": "masei",
+   "files": [
+    "midrash-tanchuma-masei.json"
+   ],
+   "blocks": 27,
+   "words": 3781
+  },
+  {
+   "parasha": "דברים",
+   "slug": "devarim",
+   "files": [
+    "midrash-tanchuma-devarim.json"
+   ],
+   "blocks": 8,
+   "words": 1318
+  },
+  {
+   "parasha": "ואתחנן",
+   "slug": "vaetchanan",
+   "files": [
+    "midrash-tanchuma-vaetchanan.json"
+   ],
+   "blocks": 12,
+   "words": 3455
+  },
+  {
+   "parasha": "עקב",
+   "slug": "eikev",
+   "files": [
+    "midrash-tanchuma-eikev.json"
+   ],
+   "blocks": 22,
+   "words": 2943
+  },
+  {
+   "parasha": "ראה",
+   "slug": "reeh",
+   "files": [
+    "midrash-tanchuma-reeh.json"
+   ],
+   "blocks": 36,
+   "words": 4808
+  },
+  {
+   "parasha": "שופטים",
+   "slug": "shoftim",
+   "files": [
+    "midrash-tanchuma-shoftim.json"
+   ],
+   "blocks": 38,
+   "words": 5423
+  },
+  {
+   "parasha": "כי תצא",
+   "slug": "ki-teitzei",
+   "files": [
+    "midrash-tanchuma-ki-teitzei.json"
+   ],
+   "blocks": 22,
+   "words": 4161
+  },
+  {
+   "parasha": "כי תבוא",
+   "slug": "ki-tavo",
+   "files": [
+    "midrash-tanchuma-ki-tavo.json"
+   ],
+   "blocks": 8,
+   "words": 1824
+  },
+  {
+   "parasha": "נצבים",
+   "slug": "nitzavim",
+   "files": [
+    "midrash-tanchuma-nitzavim.json"
+   ],
+   "blocks": 8,
+   "words": 1627
+  },
+  {
+   "parasha": "וילך",
+   "slug": "vayeilech",
+   "files": [
+    "midrash-tanchuma-vayeilech.json"
+   ],
+   "blocks": 6,
+   "words": 731
+  },
+  {
+   "parasha": "האזינו",
+   "slug": "haazinu",
+   "files": [
+    "midrash-tanchuma-haazinu.json"
+   ],
+   "blocks": 16,
+   "words": 2717
+  },
+  {
+   "parasha": "וזאת הברכה",
+   "slug": "vezot-haberachah",
+   "files": [
+    "midrash-tanchuma-vezot-haberachah.json"
+   ],
+   "blocks": 15,
+   "words": 2157
+  }
+ ],
+ "yalkut-shimoni": [
+  {
+   "parasha": "בראשית",
+   "slug": "bereshit",
+   "files": [
+    "yalkut-shimoni-bereshit.json",
+    "yalkut-shimoni-bereshit-2.json"
+   ],
+   "blocks": 262,
+   "words": 36082
+  },
+  {
+   "parasha": "נח",
+   "slug": "noach",
+   "files": [
+    "yalkut-shimoni-noach.json"
+   ],
+   "blocks": 79,
+   "words": 13388
+  },
+  {
+   "parasha": "לך לך",
+   "slug": "lech-lecha",
+   "files": [
+    "yalkut-shimoni-lech-lecha.json"
+   ],
+   "blocks": 144,
+   "words": 18368
+  },
+  {
+   "parasha": "וירא",
+   "slug": "vayera",
+   "files": [
+    "yalkut-shimoni-vayera.json"
+   ],
+   "blocks": 122,
+   "words": 15877
+  },
+  {
+   "parasha": "חיי שרה",
+   "slug": "chayei-sara",
+   "files": [
+    "yalkut-shimoni-chayei-sara.json"
+   ],
+   "blocks": 67,
+   "words": 8045
+  },
+  {
+   "parasha": "תולדות",
+   "slug": "toldot",
+   "files": [
+    "yalkut-shimoni-toldot.json"
+   ],
+   "blocks": 83,
+   "words": 9547
+  },
+  {
+   "parasha": "ויצא",
+   "slug": "vayetzei",
+   "files": [
+    "yalkut-shimoni-vayetzei.json"
+   ],
+   "blocks": 85,
+   "words": 11620
+  },
+  {
+   "parasha": "וישלח",
+   "slug": "vayishlach",
+   "files": [
+    "yalkut-shimoni-vayishlach.json"
+   ],
+   "blocks": 72,
+   "words": 13517
+  },
+  {
+   "parasha": "וישב",
+   "slug": "vayeshev",
+   "files": [
+    "yalkut-shimoni-vayeshev.json"
+   ],
+   "blocks": 49,
+   "words": 9310
+  },
+  {
+   "parasha": "מקץ",
+   "slug": "miketz",
+   "files": [
+    "yalkut-shimoni-miketz.json"
+   ],
+   "blocks": 21,
+   "words": 6318
+  },
+  {
+   "parasha": "ויגש",
+   "slug": "vayigash",
+   "files": [
+    "yalkut-shimoni-vayigash.json"
+   ],
+   "blocks": 15,
+   "words": 3382
+  },
+  {
+   "parasha": "ויחי",
+   "slug": "vayechi",
+   "files": [
+    "yalkut-shimoni-vayechi.json"
+   ],
+   "blocks": 27,
+   "words": 6078
+  },
+  {
+   "parasha": "שמות",
+   "slug": "shemot",
+   "files": [
+    "yalkut-shimoni-shemot.json"
+   ],
+   "blocks": 99,
+   "words": 14103
+  },
+  {
+   "parasha": "וארא",
+   "slug": "vaera",
+   "files": [
+    "yalkut-shimoni-vaera.json"
+   ],
+   "blocks": 44,
+   "words": 6819
+  },
+  {
+   "parasha": "בא",
+   "slug": "bo",
+   "files": [
+    "yalkut-shimoni-bo.json"
+   ],
+   "blocks": 167,
+   "words": 27705
+  },
+  {
+   "parasha": "בשלח",
+   "slug": "beshalach",
+   "files": [
+    "yalkut-shimoni-beshalach.json",
+    "yalkut-shimoni-beshalach-2.json"
+   ],
+   "blocks": 272,
+   "words": 34635
+  },
+  {
+   "parasha": "יתרו",
+   "slug": "yitro",
+   "files": [
+    "yalkut-shimoni-yitro.json"
+   ],
+   "blocks": 147,
+   "words": 23041
+  },
+  {
+   "parasha": "משפטים",
+   "slug": "mishpatim",
+   "files": [
+    "yalkut-shimoni-mishpatim.json",
+    "yalkut-shimoni-mishpatim-2.json"
+   ],
+   "blocks": 311,
+   "words": 45945
+  },
+  {
+   "parasha": "תרומה",
+   "slug": "terumah",
+   "files": [
+    "yalkut-shimoni-terumah.json"
+   ],
+   "blocks": 60,
+   "words": 10946
+  },
+  {
+   "parasha": "תצוה",
+   "slug": "tetzaveh",
+   "files": [
+    "yalkut-shimoni-tetzaveh.json"
+   ],
+   "blocks": 56,
+   "words": 7986
+  },
+  {
+   "parasha": "כי תשא",
+   "slug": "ki-tisa",
+   "files": [
+    "yalkut-shimoni-ki-tisa.json"
+   ],
+   "blocks": 117,
+   "words": 17794
+  },
+  {
+   "parasha": "ויקהל",
+   "slug": "vayakhel",
+   "files": [
+    "yalkut-shimoni-vayakhel.json"
+   ],
+   "blocks": 26,
+   "words": 2558
+  },
+  {
+   "parasha": "פקודי",
+   "slug": "pekudei",
+   "files": [
+    "yalkut-shimoni-pekudei.json"
+   ],
+   "blocks": 36,
+   "words": 4517
+  },
+  {
+   "parasha": "ויקרא",
+   "slug": "vayikra",
+   "files": [
+    "yalkut-shimoni-vayikra.json",
+    "yalkut-shimoni-vayikra-2.json",
+    "yalkut-shimoni-vayikra-3.json"
+   ],
+   "blocks": 274,
+   "words": 55753
+  },
+  {
+   "parasha": "צו",
+   "slug": "tzav",
+   "files": [
+    "yalkut-shimoni-tzav.json"
+   ],
+   "blocks": 169,
+   "words": 27301
+  },
+  {
+   "parasha": "שמיני",
+   "slug": "shmini",
+   "files": [
+    "yalkut-shimoni-shmini.json"
+   ],
+   "blocks": 159,
+   "words": 27438
+  },
+  {
+   "parasha": "תזריע",
+   "slug": "tazria",
+   "files": [
+    "yalkut-shimoni-tazria.json"
+   ],
+   "blocks": 62,
+   "words": 17600
+  },
+  {
+   "parasha": "מצורע",
+   "slug": "metzora",
+   "files": [
+    "yalkut-shimoni-metzora.json"
+   ],
+   "blocks": 139,
+   "words": 24805
+  },
+  {
+   "parasha": "אחרי מות",
+   "slug": "achrei-mot",
+   "files": [
+    "yalkut-shimoni-achrei-mot.json"
+   ],
+   "blocks": 138,
+   "words": 24253
+  },
+  {
+   "parasha": "קדושים",
+   "slug": "kedoshim",
+   "files": [
+    "yalkut-shimoni-kedoshim.json"
+   ],
+   "blocks": 107,
+   "words": 18265
+  },
+  {
+   "parasha": "אמור",
+   "slug": "emor",
+   "files": [
+    "yalkut-shimoni-emor.json",
+    "yalkut-shimoni-emor-2.json"
+   ],
+   "blocks": 176,
+   "words": 39389
+  },
+  {
+   "parasha": "בהר",
+   "slug": "behar",
+   "files": [
+    "yalkut-shimoni-behar.json"
+   ],
+   "blocks": 71,
+   "words": 14728
+  },
+  {
+   "parasha": "בחקותי",
+   "slug": "bechukotai",
+   "files": [
+    "yalkut-shimoni-bechukotai.json"
+   ],
+   "blocks": 74,
+   "words": 16697
+  },
+  {
+   "parasha": "במדבר",
+   "slug": "bamidbar",
+   "files": [
+    "yalkut-shimoni-bamidbar.json"
+   ],
+   "blocks": 39,
+   "words": 6328
+  },
+  {
+   "parasha": "נשא",
+   "slug": "nasso",
+   "files": [
+    "yalkut-shimoni-nasso.json",
+    "yalkut-shimoni-nasso-2.json"
+   ],
+   "blocks": 160,
+   "words": 35779
+  },
+  {
+   "parasha": "בהעלותך",
+   "slug": "behaalotcha",
+   "files": [
+    "yalkut-shimoni-behaalotcha.json"
+   ],
+   "blocks": 151,
+   "words": 21886
+  },
+  {
+   "parasha": "שלח",
+   "slug": "shlach",
+   "files": [
+    "yalkut-shimoni-shlach.json"
+   ],
+   "blocks": 86,
+   "words": 21217
+  },
+  {
+   "parasha": "קרח",
+   "slug": "korach",
+   "files": [
+    "yalkut-shimoni-korach.json"
+   ],
+   "blocks": 84,
+   "words": 16122
+  },
+  {
+   "parasha": "חקת",
+   "slug": "chukat",
+   "files": [
+    "yalkut-shimoni-chukat.json"
+   ],
+   "blocks": 96,
+   "words": 21788
+  },
+  {
+   "parasha": "בלק",
+   "slug": "balak",
+   "files": [
+    "yalkut-shimoni-balak.json"
+   ],
+   "blocks": 72,
+   "words": 11429
+  },
+  {
+   "parasha": "פינחס",
+   "slug": "pinchas",
+   "files": [
+    "yalkut-shimoni-pinchas.json"
+   ],
+   "blocks": 88,
+   "words": 18869
+  },
+  {
+   "parasha": "מטות",
+   "slug": "matot",
+   "files": [
+    "yalkut-shimoni-matot.json"
+   ],
+   "blocks": 62,
+   "words": 11655
+  },
+  {
+   "parasha": "מסעי",
+   "slug": "masei",
+   "files": [
+    "yalkut-shimoni-masei.json"
+   ],
+   "blocks": 52,
+   "words": 7877
+  },
+  {
+   "parasha": "דברים",
+   "slug": "devarim",
+   "files": [
+    "yalkut-shimoni-devarim.json"
+   ],
+   "blocks": 93,
+   "words": 10751
+  },
+  {
+   "parasha": "ואתחנן",
+   "slug": "vaetchanan",
+   "files": [
+    "yalkut-shimoni-vaetchanan.json"
+   ],
+   "blocks": 146,
+   "words": 22364
+  },
+  {
+   "parasha": "עקב",
+   "slug": "eikev",
+   "files": [
+    "yalkut-shimoni-eikev.json"
+   ],
+   "blocks": 134,
+   "words": 16762
+  },
+  {
+   "parasha": "ראה",
+   "slug": "reeh",
+   "files": [
+    "yalkut-shimoni-reeh.json"
+   ],
+   "blocks": 177,
+   "words": 29221
+  },
+  {
+   "parasha": "שופטים",
+   "slug": "shoftim",
+   "files": [
+    "yalkut-shimoni-shoftim.json"
+   ],
+   "blocks": 125,
+   "words": 20203
+  },
+  {
+   "parasha": "כי תצא",
+   "slug": "ki-teitzei",
+   "files": [
+    "yalkut-shimoni-ki-teitzei.json",
+    "yalkut-shimoni-ki-teitzei-2.json"
+   ],
+   "blocks": 159,
+   "words": 35036
+  },
+  {
+   "parasha": "כי תבוא",
+   "slug": "ki-tavo",
+   "files": [
+    "yalkut-shimoni-ki-tavo.json"
+   ],
+   "blocks": 37,
+   "words": 7540
+  },
+  {
+   "parasha": "נצבים",
+   "slug": "nitzavim",
+   "files": [
+    "yalkut-shimoni-nitzavim.json"
+   ],
+   "blocks": 18,
+   "words": 2521
+  },
+  {
+   "parasha": "וילך",
+   "slug": "vayeilech",
+   "files": [
+    "yalkut-shimoni-vayeilech.json"
+   ],
+   "blocks": 14,
+   "words": 4271
+  },
+  {
+   "parasha": "האזינו",
+   "slug": "haazinu",
+   "files": [
+    "yalkut-shimoni-haazinu.json"
+   ],
+   "blocks": 129,
+   "words": 14594
+  },
+  {
+   "parasha": "וזאת הברכה",
+   "slug": "vezot-haberachah",
+   "files": [
+    "yalkut-shimoni-vezot-haberachah.json"
+   ],
+   "blocks": 123,
+   "words": 13407
+  }
+ ]
+}
