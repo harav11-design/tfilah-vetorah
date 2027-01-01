@@ -187,6 +187,10 @@ select,input[type=text]{font-size:19px;padding:10px;border-radius:10px;border:1.
 .rbody .vn{color:var(--gold);font-weight:bold}
 .rbody .tg{color:var(--muted)}
 .rbody .cm{font-size:.82em;color:var(--muted)}
+.rbody.tikkunei{font-family:"Livorno","ליוורנו","Livorno Chadash","Frank Ruhl Libre","David Libre",David,serif;line-height:2}
+.rbody.tikkunei b{font-weight:900}
+.tikgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.tikgrid button{font-size:19px;padding:12px 6px}
 .rbody .cl{font-weight:bold;color:var(--gold)}
 .rbody .kv{font-size:.8em;color:var(--blue)}
 .chokdays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -646,7 +650,7 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידורי תפילה</a><a href="#limud">לימוד יומי</a><a href="#daf">תקצירי הדף היומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#midrashim">מדרשים</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">לשמיעת המשנה</a><a href="shas.html">תלמוד ירושלמי ותלמוד בבלי</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#sifrei">מאגרי ספרי קודש</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#midrashim">מדרשים</a><a href="#tikkunei">תיקוני זוהר</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">לשמיעת המשנה</a><a href="shas.html">תלמוד ירושלמי ותלמוד בבלי</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#sifrei">מאגרי ספרי קודש</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -775,6 +779,14 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
     <div class="dafhead" style="text-align:center;margin-top:14px">זוהר חדש</div>
     <select id="zoharChadashSel" style="width:100%;font-size:21px;padding:12px;margin:8px 0"><option value="achrei-mot">פרשת אחרי מות</option><option value="balak">פרשת בלק</option><option value="behar">פרשת בהר</option><option value="bereshit">פרשת בראשית</option><option value="beshalach">פרשת בשלח</option><option value="chukat">פרשת חוקת</option><option value="ki-tavo">פרשת כי־תבוא</option><option value="ki-teitzei">פרשת כי־תצא</option><option value="ki-tisa">פרשת כי תשא</option><option value="lech-lecha">פרשת לך־לך</option><option value="matot">פרשת מטות</option><option value="midrash-haneelam-eichah">מדרש הנעלם על איכה</option><option value="midrash-rut">מדרש רות</option><option value="more-noach">עוד לפרשת נח</option><option value="more-shlach">עוד לפרשת שלח־לך</option><option value="more-vayera">עוד לפרשת וירא</option><option value="nasso">פרשת נשא</option><option value="noach">פרשת נח</option><option value="shir-hashirim">שיר השירים</option><option value="sifra-tanina">ספרא תנינא</option><option value="terumah">פרשת תרומה</option><option value="tikkunim">תיקונים מזוהר חדש</option><option value="tikuna-kadmaah">תיקונא קדמאה</option><option value="toldot">פרשת תולדות</option><option value="tzav">פרשת צו</option><option value="vaetchanan">פרשת ואתחנן</option><option value="vayera">פרשת וירא</option><option value="vayeshev">פרשת וישב</option><option value="vayetzei">פרשת ויצא</option><option value="yitro">פרשת יתרו</option></select>
     <button class="bigbtn gold" id="zoharChadashBtn">קריאת זוהר חדש<small>החלק של היום, לפי בחירת החלק</small></button>
+    <div class="dafhead" style="text-align:center;margin-top:14px">זוהר חדש והפרשיות המוצגות</div>
+    <p style="margin:6px 0">לפרשיות כי־תבוא, מסעי, נצבים ווזאת הברכה מוצגים כאן זוהר חדש לכי־תבוא, ספר הזהר למטות, לוילך, ולהאזינו והאדרא זוטא.</p>
+    <div class="grid">
+      <button class="bigbtn alt" onclick="openZoharShown('assets/zohar-chadash-ki-tavo.json','זוהר חדש - פרשת כי־תבוא')">כי־תבוא<small>זוהר חדש</small></button>
+      <button class="bigbtn alt" onclick="openZoharShown('assets/zohar-matot.json','ספר הזהר - פרשת מטות')">מסעי<small>ספר הזהר, מטות</small></button>
+      <button class="bigbtn alt" onclick="openZoharShown('assets/zohar-vayeilech.json','ספר הזהר - פרשת וילך')">נצבים<small>ספר הזהר, וילך</small></button>
+      <button class="bigbtn alt" onclick="openZoharShown('assets/zohar-haazinu.json','ספר הזהר - פרשת האזינו והאדרא זוטא')">וזאת הברכה<small>האזינו והאדרא זוטא</small></button>
+    </div>
   </div>
   <div class="card royal-card">
     <div class="dafhead" style="text-align:center">הלכה יומית מהרמב״ם</div>
@@ -811,6 +823,16 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
     <p style="margin:6px 0">ילקוט שמעוני על התורה, לפי סדר הפרשיות.</p>
     <select id="midrashSel-yalkut" style="width:100%;font-size:21px;padding:12px;margin:8px 0"></select>
     <button class="bigbtn gold" onclick="openMidrash('yalkut')">קריאת ילקוט שמעוני לפרשה</button>
+  </div>
+</section>
+
+
+<section id="tikkunei">
+  <h2>תיקוני זוהר</h2>
+  <div class="card royal-card">
+    <div class="dafhead" style="text-align:center">תיקוני זוהר לארבעים יום</div>
+    <p style="margin:6px 0">כל תיקוני זוהר מחולק לארבעים יום, מראש חודש אלול עד יום הכיפורים. כל יום נפתח בפני עצמו, בטקסט מנוקד והשמות מודגשים.</p>
+    <div class="tikgrid"><button class="bigbtn alt" onclick="openTikkunei(1)">יום 1<small>א באלול - ראש חודש אלול</small></button><button class="bigbtn alt" onclick="openTikkunei(2)">יום 2<small>ב באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(3)">יום 3<small>ג באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(4)">יום 4<small>ד באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(5)">יום 5<small>ה באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(6)">יום 6<small>ו באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(7)">יום 7<small>ז באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(8)">יום 8<small>ח באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(9)">יום 9<small>ט באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(10)">יום 10<small>י באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(11)">יום 11<small>י״א באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(12)">יום 12<small>י״ב באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(13)">יום 13<small>י״ג באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(14)">יום 14<small>י״ד באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(15)">יום 15<small>ט״ו באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(16)">יום 16<small>ט״ז באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(17)">יום 17<small>י״ז באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(18)">יום 18<small>י״ח באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(19)">יום 19<small>י״ט באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(20)">יום 20<small>כ באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(21)">יום 21<small>כ״א באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(22)">יום 22<small>כ״ב באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(23)">יום 23<small>כ״ג באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(24)">יום 24<small>כ״ד באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(25)">יום 25<small>כ״ה באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(26)">יום 26<small>כ״ו באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(27)">יום 27<small>כ״ז באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(28)">יום 28<small>כ״ח באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(29)">יום 29<small>כ״ט באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(30)">יום 30<small>ל באלול</small></button><button class="bigbtn alt" onclick="openTikkunei(31)">יום 31<small>א בתשרי - ראש השנה</small></button><button class="bigbtn alt" onclick="openTikkunei(32)">יום 32<small>ב בתשרי - ראש השנה</small></button><button class="bigbtn alt" onclick="openTikkunei(33)">יום 33<small>ג בתשרי</small></button><button class="bigbtn alt" onclick="openTikkunei(34)">יום 34<small>ד בתשרי</small></button><button class="bigbtn alt" onclick="openTikkunei(35)">יום 35<small>ה בתשרי</small></button><button class="bigbtn alt" onclick="openTikkunei(36)">יום 36<small>ו בתשרי</small></button><button class="bigbtn alt" onclick="openTikkunei(37)">יום 37<small>ז בתשרי</small></button><button class="bigbtn alt" onclick="openTikkunei(38)">יום 38<small>ח בתשרי</small></button><button class="bigbtn alt" onclick="openTikkunei(39)">יום 39<small>ט בתשרי</small></button><button class="bigbtn alt" onclick="openTikkunei(40)">יום 40<small>י בתשרי - יום הכיפורים</small></button></div>
   </div>
 </section>
 
@@ -1878,7 +1900,7 @@ function fetchJSON(url){
 function openReader(title){
   state.readerSeq=(state.readerSeq||0)+1;
   $('rTitle').textContent=title;
-  $('rBody').innerHTML='<div class="loading">טוען…</div>';
+  $('rBody').classList.remove('tikkunei');$('rBody').innerHTML='<div class="loading">טוען…</div>';
   $('rBody').style.setProperty('--rfs',state.fontSize+'px');
   $('reader').style.removeProperty('display');$('reader').classList.add('open');
   $('rBody').scrollTop=0;
@@ -2350,6 +2372,17 @@ function openZoharSpecial(dayIdx,seq){
     renderBlocks(blocks,true);
   }).catch(function(){if(!readerStale(seq))openZoharFromChok(dayIdx,seq);});
 }
+function openZoharShown(file,title){
+  var dow=todayIL.getDay();
+  var seq=openReader(title+', יום '+WEEKDAYS[dow]);
+  fetchJSON(file).then(function(d){
+    if(readerStale(seq))return;
+    var blocks=(d.days[dow]||[]).slice();
+    if(!blocks.length){d.days.forEach(function(day){blocks=blocks.concat(day);});}
+    blocks.unshift(['h',title+', יום '+WEEKDAYS[dow]]);
+    renderBlocks(blocks,true);
+  }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את הזוהר. בדקו את החיבור לרשת ונסו שוב.</p>';$('rToc').style.display='none';}});
+}
 function openZoharChadash(){
   var sel=$('zoharChadashSel'),slug=sel.value,name=sel.options[sel.selectedIndex].text;
   var dow=todayIL.getDay();
@@ -2393,6 +2426,15 @@ function openMidrash(k){
     datas.forEach(function(d){blocks=blocks.concat(d.blocks||[]);});
     renderBlocks(blocks,true);
   }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את המדרש. בדקו את החיבור לרשת ונסו שוב.</p>';$('rToc').style.display='none';}});
+}
+function openTikkunei(day){
+  var seq=openReader('תיקוני זוהר - יום '+day+' מתוך ארבעים');
+  $('rBody').classList.add('tikkunei');
+  fetchJSON('assets/tikkunei/day-'+(day<10?'0':'')+day+'.json').then(function(d){
+    if(readerStale(seq))return;
+    $('rTitle').textContent='תיקוני זוהר - '+d.date;
+    renderBlocks(d.blocks.concat([['s','תיקוני זוהר, יום '+day+' מתוך ארבעים, '+d.date+'.']]),true);
+  }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את תיקוני זוהר. בדקו את החיבור לרשת ונסו שוב.</p>';$('rToc').style.display='none';}});
 }
 var rambamOffset=0;
 function rambamIdx(total){var d=cycleDay()+rambamOffset;return ((d%total)+total)%total;}
