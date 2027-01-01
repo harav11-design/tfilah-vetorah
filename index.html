@@ -1901,9 +1901,7 @@ function openService(svcId){
       $('rToc').innerHTML='';$('rToc').style.display='none';
       return;
     }
-    var prefix=note?'<p class="s">'+esc(note)+'</p>':'';
     renderBlocks(blocks);
-    if(prefix)$('rBody').insertAdjacentHTML('afterbegin',prefix);
   }).catch(function(){
     if(readerStale(seq))return;
     $('rBody').innerHTML='<p>לא הצלחנו לטעון את הטקסט. בדקו את החיבור לרשת ונסו שוב.</p>';

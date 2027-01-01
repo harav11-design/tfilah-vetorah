@@ -73,7 +73,7 @@ var BRACHOT=[['לחם','המוציא לחם מן הארץ','ברכת המזון'
 var HILULOT=[[7,11,'רחל אמנו'],[3,15,'החזון איש'],[3,3,'רבי עובדיה יוסף'],[10,20,'הרמב״ם, רבי משה בן מימון'],[10,20,'רבי יעקב אבוחצירא'],[11,4,'רבי ישראל אבוחצירא, בבא סאלי'],[11,10,'רבי שלום שבזי'],[11,17,'רבי חיים פלאג׳י'],[11,25,'רבי ישראל מסלנט'],[12,7,'משה רבנו'],[1,11,'הרמב״ן, רבי משה בן נחמן'],[1,13,'רבי יוסף קארו, מרן השולחן ערוך'],[2,14,'רבי מאיר בעל הנס'],[2,18,'רבי שמעון בר יוחאי'],[3,6,'דוד המלך'],[3,6,'הבעל שם טוב'],[3,25,'רבי מרדכי אליהו'],[4,15,'רבי חיים בן עטר, אור החיים הקדוש'],[4,23,'רבי משה קורדובירו, הרמ״ק'],[4,29,'רש״י, רבי שלמה יצחקי'],[5,1,'אהרן הכהן'],[5,5,'האר״י הקדוש, רבי יצחק לוריא'],[5,15,'רבי עמרם בן דיוואן'],[6,13,'רבי יוסף חיים, הבן איש חי'],[6,24,'החפץ חיים, רבי ישראל מאיר הכהן'],[7,18,'רבי נחמן מברסלב'],[9,15,'רבי יהודה הנשיא'],[1,30,'רבי חיים ויטאל'],[4,10,'מרים הנביאה']];
 /* ---------- בניית מדורים ---------- */
 var nav=document.querySelector('nav.chips');
-var links=[['maomrim','מה אומרים היום'],['zmanim2','זמני היום בעולם'],['brachot','מה מברכים'],['mishnah2','משנה יומית'],['haftara','הפטרה בטעמים'],['machzorim','מחזורים ומועדים'],['chaluka','חלוקת תהילים'],['hilulot','הילולות צדיקים'],['musar','מוסר יומי'],['nach','נ״ך יומי'],['sa','שולחן ערוך יומי']];
+var links=[['maomrim','מה אומרים היום'],['zmanim2','זמני היום בעולם'],['brachot','מה מברכים'],['mishnah2','משנה יומית'],['haftara','הפטרה בטעמים'],['machzorim','מחזורים ומועדים'],['chaluka','חלוקת תהילים'],['hilulot','הילולות צדיקים'],['musar','מוסר יומי'],['nachsa','נ״ך ושולחן ערוך יומי']];
 if(nav){links.forEach(function(l){var a=document.createElement('a');a.href='#'+l[0];a.textContent=l[1];nav.appendChild(a);});}
 var about=document.getElementById('about');
 function section(id,title,inner){
@@ -119,8 +119,7 @@ section('hilulot','הילולות צדיקים','<div id="hilToday" style="'+big
   document.getElementById('hilToday').innerHTML=t.length?'<b>היום הילולת:</b> '+t.map(function(x){return esc(x[2]);}).join(', ')+'. טוב לקרוא תהילים וללמוד משנה לעילוי נשמה.':'היום אין הילולה ברשימה.';
 })();
 section('musar','מוסר יומי','<div id="musarBody" style="'+big+'">טוען…</div><p class="note">פרקי אבות ומסילת ישרים ממקור ספריא.</p>');
-section('nach','נ״ך יומי','<div id="nachBody" style="'+big+'">טוען…</div><p class="note">פרק נביאים וכתובים ביום, ממקור ספריא.</p>');
-section('sa','שולחן ערוך יומי','<div id="saBody" style="'+big+'">טוען…</div><p class="note">סעיף שולחן ערוך ביום, ממקור ספריא.</p>');
+section('nachsa','נ״ך יומי ושולחן ערוך יומי','<div id="nachBody" style="'+big+'">טוען…</div><p class="note">פרק נביאים וכתובים ביום, וסעיף שולחן ערוך ביום, ממקור ספריא.</p>');
 /* חלוקת תהילים */
 (function(){
   var grid=document.getElementById('chalGrid'),count=document.getElementById('chalCount'),nameIn=document.getElementById('chalName');
@@ -155,24 +154,19 @@ section('sa','שולחן ערוך יומי','<div id="saBody" style="'+big+'">ט
 /* טעינת נתונים */
 function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
 var dayIndex=Math.floor(todayJD)%100000;
-fetchJSON('assets/mishnah-index.json').then(function(d){
-  var tractCache={};
-  function fetchTract(ti){if(!tractCache[ti])tractCache[ti]=fetchJSON('assets/mishnah-t/'+ti+'.json');return tractCache[ti];}
-  function locate(idx){var n=idx;for(var a=0;a<63;a++){var ch=d.tractates[a].chapters;for(var b=0;b<ch.length;b++){if(n<ch[b])return[a,b,n];n-=ch[b];}}return[62,0,0];}
+fetchJSON('assets/mishnah-all.json').then(function(d){
+  var flat=[];
+  d.tractates.forEach(function(t){t.chapters.forEach(function(ch,ci){ch.forEach(function(mn,mi){flat.push([t.name,ci+1,mi+1,mn]);});});});
   var cycleStart=Date.UTC(2021,11,25),dayOffset=0;
   function showDaily(){
     var now=new Date(),todayUTC=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
     var days=Math.round((todayUTC-cycleStart)/86400000)+dayOffset;
-    var cyc=((days%2096)+2096)%2096,i1=cyc*2;
+    var cyc=((days%2096)+2096)%2096,i1=cyc*2,i2=i1+1;
     var dt=new Date(todayUTC+dayOffset*86400000);
     var heb='';try{heb=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(dt);}catch(e){}
-    var locs=[locate(i1),locate(i1+1)];
-    document.getElementById('mishDaily').innerHTML='<h3 style="margin:4px 0">משנה יומית עולמית, שתי משניות ביום</h3><p style="margin:4px 0"><b>'+(dayOffset===0?'היום':dayOffset>0?'בעוד '+dayOffset+' ימים':'לפני '+(-dayOffset)+' ימים')+', '+esc(heb)+' ('+esc(dt.toLocaleDateString('he-IL'))+')</b></p>'+locs.map(function(x){
-      return '<p style="margin:8px 0"><b>מסכת '+esc(d.tractates[x[0]].name)+' פרק '+heNum(x[1]+1)+' משנה '+heNum(x[2]+1)+':</b> <span class="mishDailyText" data-t="'+x[0]+'" data-c="'+x[1]+'" data-m="'+x[2]+'">טוען…</span></p>';}).join('');
-    locs.forEach(function(x){fetchTract(x[0]).then(function(t){
-      var el=document.querySelector('.mishDailyText[data-t="'+x[0]+'"][data-c="'+x[1]+'"][data-m="'+x[2]+'"]');
-      if(el)el.textContent=cleanName(t.chapters[x[1]][x[2]]);
-    }).catch(function(){});});
+    var greg=dt.toLocaleDateString('he-IL');
+    document.getElementById('mishDaily').innerHTML='<h3 style="margin:4px 0">משנה יומית עולמית, שתי משניות ביום</h3><p style="margin:4px 0"><b>'+(dayOffset===0?'היום':dayOffset>0?'בעוד '+dayOffset+' ימים':'לפני '+(-dayOffset)+' ימים')+', '+esc(heb)+' ('+esc(greg)+')</b></p>'+[flat[i1],flat[i2]].map(function(x){
+      return '<p style="margin:8px 0"><b>מסכת '+esc(x[0])+' פרק '+heNum(x[1])+' משנה '+heNum(x[2])+':</b> '+esc(cleanName(x[3]))+'</p>';}).join('');
   }
   showDaily();
   document.getElementById('mishDayPrev').onclick=function(){dayOffset--;showDaily();};
@@ -180,28 +174,22 @@ fetchJSON('assets/mishnah-index.json').then(function(d){
   document.getElementById('mishDayToday').onclick=function(){dayOffset=0;showDaily();};
   var selT=document.getElementById('mishSelT'),selC=document.getElementById('mishSelC'),selM=document.getElementById('mishSelM');
   d.tractates.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent='סדר '+t.seder+' · מסכת '+t.name;selT.appendChild(o);});
-  function fillM(){var n=d.tractates[+selT.value].chapters[+selC.value];selM.innerHTML='';for(var i=0;i<n;i++){var o=document.createElement('option');o.value=i;o.textContent='משנה '+heNum(i+1);selM.appendChild(o);}}
+  function fillM(){var t=d.tractates[+selT.value],ch=t.chapters[+selC.value];selM.innerHTML='';ch.forEach(function(mn,i){var o=document.createElement('option');o.value=i;o.textContent='משנה '+heNum(i+1);selM.appendChild(o);});}
   function fillC(){var t=d.tractates[+selT.value];selC.innerHTML='';t.chapters.forEach(function(ch,i){var o=document.createElement('option');o.value=i;o.textContent='פרק '+heNum(i+1);selC.appendChild(o);});fillM();}
-  function showChosen(){var ti=+selT.value,ci=+selC.value,mi=+selM.value,t=d.tractates[ti];
-    document.getElementById('mishChosen').innerHTML='<p style="margin:8px 0">טוען…</p>';
-    fetchTract(ti).then(function(tr){
-      document.getElementById('mishChosen').innerHTML='<p style="margin:8px 0"><b>סדר '+esc(t.seder)+' · מסכת '+esc(t.name)+' · פרק '+heNum(ci+1)+' · משנה '+heNum(mi+1)+':</b> '+esc(cleanName(tr.chapters[ci][mi]))+'</p>';
-    }).catch(function(){document.getElementById('mishChosen').textContent='לא הצלחנו לטעון את המשנה.';});}
+  function showChosen(){var t=d.tractates[+selT.value],ci=+selC.value,mi=+selM.value;
+    document.getElementById('mishChosen').innerHTML='<p style="margin:8px 0"><b>סדר '+esc(t.seder)+' · מסכת '+esc(t.name)+' · פרק '+heNum(ci+1)+' · משנה '+heNum(mi+1)+':</b> '+esc(cleanName(t.chapters[ci][mi]))+'</p>';}
   selT.onchange=function(){fillC();showChosen();};
   selC.onchange=function(){fillM();showChosen();};
   selM.onchange=showChosen;
   fillC();showChosen();
   var table=document.getElementById('mishTable'),body=document.getElementById('mishBody');
-  d.tractates.forEach(function(t,ti){
+  d.tractates.forEach(function(t){
     var b=document.createElement('button');b.type='button';b.className='bigbtn alt';b.style.flex='0 0 auto';b.textContent=t.name;
     b.onclick=function(){
-      body.innerHTML='<h3>מסכת '+esc(t.name)+'</h3><p>טוען…</p>';
-      fetchTract(ti).then(function(tr){
-        body.innerHTML='<h3>מסכת '+esc(t.name)+'</h3>'+tr.chapters.map(function(ch,ci){
-          return '<h4>פרק '+heNum(ci+1)+'</h4>'+ch.map(function(mn,mi){return '<p style="margin:7px 0"><b>'+heNum(mi+1)+'</b> '+esc(cleanName(mn))+'</p>';}).join('');
-        }).join('');
-        body.scrollIntoView({behavior:'smooth'});
-      }).catch(function(){body.textContent='לא הצלחנו לטעון את המסכת.';});
+      body.innerHTML='<h3>מסכת '+esc(t.name)+'</h3>'+t.chapters.map(function(ch,ci){
+        return '<h4>פרק '+heNum(ci+1)+'</h4>'+ch.map(function(mn,mi){return '<p style="margin:7px 0"><b>'+heNum(mi+1)+'</b> '+esc(cleanName(mn))+'</p>';}).join('');
+      }).join('');
+      body.scrollIntoView({behavior:'smooth'});
     };
     table.appendChild(b);
   });
@@ -211,15 +199,19 @@ fetchJSON('assets/haftarot.json').then(function(d){
   d.haftarot.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent='פרשת '+h.parsha;sel.appendChild(o);});
   function load(i){
     var h=d.haftarot[i];
+    function paras(a){return (Array.isArray(a)?a:[a]).filter(Boolean).map(function(x){return '<p style="font-size:0.85em">'+esc(cleanName(x))+'</p>';}).join('');}
+    function verses(a){return (a||[]).map(function(v){return '<p style="margin:7px 0;text-align:right">'+esc(cleanName(v))+'</p>';}).join('');}
     var html='<h3 style="margin:4px 0">הפטרת '+esc(h.parsha)+' — '+esc(h.ref||'')+'</h3>';
-    if(d.brachotBefore)html+='<p style="font-size:0.85em">'+esc(cleanName(d.brachotBefore))+'</p>';
-    html+=(h.verses||[]).map(function(v){return '<p style="margin:7px 0;text-align:right">'+esc(cleanName(v))+'</p>';}).join('');
-    if(d.brachotAfter)html+='<p style="font-size:0.85em">'+esc(cleanName(d.brachotAfter))+'</p>';
+    html+=paras(d.brachotBefore)+verses(h.verses)+paras(d.brachotAfter);
+    if(h.sephardiVerses&&h.sephardiVerses.length){
+      html+='<h3 style="margin:14px 0 4px">מנהג ספרד — '+esc(h.sephardiRef||'')+'</h3>';
+      html+=paras(d.brachotBeforeSephardi)+verses(h.sephardiVerses)+paras(d.brachotAfterSephardi);
+    }
     body.innerHTML=html;
   }
   sel.addEventListener('change',function(){load(+sel.value);});
   var cur=-1;
-  try{if(typeof state!=='undefined'&&state.parasha&&state.parasha[1]){var nm=String(state.parasha[1]).split('-')[0].trim();
+  try{if(typeof state!=='undefined'&&state.parasha&&state.parasha[1]){var nm=String(state.parasha[1]).split('-')[0].trim();var alias={'בחקתי':'בחוקותי','חקת':'חוקת','כי תבא':'כי תבוא','פנחס':'פינחס','קרח':'קורח'};if(alias[nm])nm=alias[nm];
     d.haftarot.forEach(function(h,i){if(h.parsha===nm)cur=i;});}}catch(e){}
   if(cur<0)cur=0;sel.value=cur;load(cur);
 }).catch(function(){document.getElementById('haftBody').textContent='לא הצלחנו לטעון את ההפטרה.';});
@@ -251,11 +243,11 @@ fetchJSON('assets/musar.json').then(function(d){
   document.getElementById('musarBody').innerHTML=html||'לא נמצא חומר.';
 }).catch(function(){document.getElementById('musarBody').textContent='לא הצלחנו לטעון.';});
 Promise.all([fetchJSON('assets/nach-daily.json').catch(function(){return null;}),fetchJSON('assets/sa-daily.json').catch(function(){return null;})]).then(function(res){
-  var nach=res[0],sa=res[1],nachHtml='',saHtml='';
+  var nach=res[0],sa=res[1],html='';
   if(nach&&nach.books){
     var total=nach.books.reduce(function(s,b){return s+b.chapters;},0),idx=dayIndex%total,book=null,ch=0;
     for(var i=0;i<nach.books.length;i++){if(idx<nach.books[i].chapters){book=nach.books[i];ch=idx+1;break;}idx-=nach.books[i].chapters;}
-    if(book)nachHtml+='<h3 style="margin:4px 0">נ״ך היום</h3><p><b>'+esc(book.name)+' פרק '+heNum(ch)+'</b></p><div id="nachText">טוען פרק…</div>';
+    if(book)html+='<h3 style="margin:4px 0">נ״ך היום</h3><p><b>'+esc(book.name)+' פרק '+heNum(ch)+'</b></p><div id="nachText">טוען פרק…</div>';
     setTimeout(function(){
       if(!book)return;
       fetch('https://www.sefaria.org/api/texts/'+encodeURIComponent(book.ref+'.'+ch)+'?lang=he').then(function(r){return r.json();}).then(function(t){
@@ -268,7 +260,7 @@ Promise.all([fetchJSON('assets/nach-daily.json').catch(function(){return null;})
   if(sa&&sa.simanim&&sa.simanim.length){
     var flat2=[];sa.simanim.forEach(function(s){for(var k=1;k<=(s.seifim||1);k++)flat2.push([s.siman,s.title||'',k]);});
     var pick=flat2[dayIndex%flat2.length];
-    saHtml+='<h3>שולחן ערוך היום</h3><p><b>אורח חיים סימן '+heNum(pick[0])+(pick[1]?' — '+esc(pick[1]):'')+', סעיף '+heNum(pick[2])+'</b></p><div id="saText">טוען סעיף…</div>';
+    html+='<h3>שולחן ערוך היום</h3><p><b>אורח חיים סימן '+heNum(pick[0])+(pick[1]?' — '+esc(pick[1]):'')+', סעיף '+heNum(pick[2])+'</b></p><div id="saText">טוען סעיף…</div>';
     setTimeout(function(){
       fetch('https://www.sefaria.org/api/texts/Shulchan_Arukh,_Orach_Chayim.'+pick[0]+'.'+pick[2]+'?lang=he').then(function(r){return r.json();}).then(function(t){
         var txt=typeof t.he==='string'?t.he:(t.he||[]).join(' ');
@@ -277,7 +269,6 @@ Promise.all([fetchJSON('assets/nach-daily.json').catch(function(){return null;})
       }).catch(function(){var el=document.getElementById('saText');if(el)el.textContent='לא הצלחנו לטעון את הסעיף.';});
     },50);
   }
-  document.getElementById('nachBody').innerHTML=nachHtml||'לא נמצא חומר.';
-  document.getElementById('saBody').innerHTML=saHtml||'לא נמצא חומר.';
+  document.getElementById('nachBody').innerHTML=html||'לא נמצא חומר.';
 });
 })();
