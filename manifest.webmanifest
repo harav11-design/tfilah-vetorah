@@ -2,12 +2,48 @@
   "name": "סידורי תפילה - קול התורה",
   "short_name": "קול התורה",
   "description": "קול התורה מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א, ושיעורי הרב צבי יהודה לפרשת השבוע",
-  "lang": "he", "dir": "rtl", "start_url": ".", "scope": ".", "display": "standalone",
-  "background_color": "#fdf3df", "theme_color": "#fdf3df",
-  "icons": [
-    {"src": "assets/icon-kol-hatorah.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
-    {"src": "https://drive.google.com/thumbnail?id=1_JcLH8R2sEU_0GX3oq_SIEAticr7eBWv&sz=w192&v=39", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "https://drive.google.com/thumbnail?id=1yWLz5eIQmweAUz_4n3dgXfd9tQJK0QYV&sz=w512&v=39", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "id": "kol-hatorah",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
   ],
-  "id": "tfilah-vetorat-emet-kotel"
+  "background_color": "#fdf3df",
+  "theme_color": "#fdf3df",
+  "icons": [
+    {
+      "src": "assets/icon-kol-hatorah.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-kol-hatorah.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-kol-hatorah.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://drive.google.com/thumbnail?id=1_JcLH8R2sEU_0GX3oq_SIEAticr7eBWv&sz=w192&v=40",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://drive.google.com/thumbnail?id=1yWLz5eIQmweAUz_4n3dgXfd9tQJK0QYV&sz=w512&v=40",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
