@@ -646,7 +646,7 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
 <div class="wrap">
 <nav class="chips">
   <a href="#today">היום</a><a href="#sichot">שיחות הרב צבי יהודה</a><a href="#siddur">סידורי תפילה</a><a href="#limud">לימוד יומי</a><a href="#daf">תקצירי הדף היומי</a>
-  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">לשמיעת המשנה</a><a href="shas.html">תלמוד ירושלמי ותלמוד בבלי</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#sifrei">מאגרי ספרי קודש</a><a href="#about">על האפליקציה</a>
+  <a href="#shiur">השיעור השבועי</a><a href="#zohar">הזוהר הקדוש ורמב״ם</a><a href="#midrashim">מדרשים</a><a href="#pitgam">פתגם יומי</a><a href="#dvar">דבר תורה יומי</a><a href="#halacha">הלכה יומית</a><a href="#calculator">מחשבון יהודי</a><a href="#azkara">אזכרה, משנה ותהילים קי״ט</a><a href="#tehillim">תהילים</a><a href="mishnah.html">הברטנורא ופורת יוסף</a><a href="mishnah-daily.html">לשמיעת המשנה</a><a href="shas.html">תלמוד ירושלמי ותלמוד בבלי</a><a href="#taamim">טעמים ובקשות</a><a href="#shnayim">שנים מקרא ואחד תרגום</a><a href="#parsha">פרשת השבוע</a><a href="#nahmiash">לימוד יומי בדברי רבי שאול ורבי שלמה נחמיאש</a><a href="#shiurim">שיעורי הרב</a><a href="#synagogues">בתי כנסת</a><a href="#mikdash">בית המקדש</a><a href="#sifrei">מאגרי ספרי קודש</a><a href="#about">על האפליקציה</a>
 </nav>
 
 <section id="today">
@@ -772,6 +772,9 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
     <button class="bigbtn gold" id="zoharBtn">הזוהר הקדוש של היום<small>דף מהזוהר הקדוש לפרשת השבוע, נפתח כאן באפליקציה</small></button>
     <div class="chokdays" id="zoharDays" style="grid-template-columns:repeat(4,1fr)"></div>
     <p class="note" id="zoharNote"></p>
+    <div class="dafhead" style="text-align:center;margin-top:14px">זוהר חדש</div>
+    <select id="zoharChadashSel" style="width:100%;font-size:21px;padding:12px;margin:8px 0"><option value="achrei-mot">פרשת אחרי מות</option><option value="balak">פרשת בלק</option><option value="behar">פרשת בהר</option><option value="bereshit">פרשת בראשית</option><option value="beshalach">פרשת בשלח</option><option value="chukat">פרשת חוקת</option><option value="ki-tavo">פרשת כי־תבוא</option><option value="ki-teitzei">פרשת כי־תצא</option><option value="ki-tisa">פרשת כי תשא</option><option value="lech-lecha">פרשת לך־לך</option><option value="matot">פרשת מטות</option><option value="midrash-haneelam-eichah">מדרש הנעלם על איכה</option><option value="midrash-rut">מדרש רות</option><option value="more-noach">עוד לפרשת נח</option><option value="more-shlach">עוד לפרשת שלח־לך</option><option value="more-vayera">עוד לפרשת וירא</option><option value="nasso">פרשת נשא</option><option value="noach">פרשת נח</option><option value="shir-hashirim">שיר השירים</option><option value="sifra-tanina">ספרא תנינא</option><option value="terumah">פרשת תרומה</option><option value="tikkunim">תיקונים מזוהר חדש</option><option value="tikuna-kadmaah">תיקונא קדמאה</option><option value="toldot">פרשת תולדות</option><option value="tzav">פרשת צו</option><option value="vaetchanan">פרשת ואתחנן</option><option value="vayera">פרשת וירא</option><option value="vayeshev">פרשת וישב</option><option value="vayetzei">פרשת ויצא</option><option value="yitro">פרשת יתרו</option></select>
+    <button class="bigbtn gold" id="zoharChadashBtn">קריאת זוהר חדש<small>החלק של היום, לפי בחירת החלק</small></button>
   </div>
   <div class="card royal-card">
     <div class="dafhead" style="text-align:center">הלכה יומית מהרמב״ם</div>
@@ -784,6 +787,30 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
       <button class="bigbtn alt" id="rambamNext">הפרק הבא</button>
     </div>
     <p class="note">פרק אחד ביום לפי הסדר, מתחילת משנה תורה: ספר המדע, הלכות יסודי התורה. דפוס ורשא־ווילנא.</p>
+    <div class="dafhead" style="text-align:center;margin-top:14px">הקדמות הרמב״ם למשנה תורה</div>
+    <div class="grid"><button class="bigbtn alt" onclick="openRambamIntro('transmission','מסירת תורה שבעל פה')">מסירת תורה שבעל פה</button><button class="bigbtn alt" onclick="openRambamIntro('positive-mitzvot','מצוות עשה')">מצוות עשה</button><button class="bigbtn alt" onclick="openRambamIntro('negative-mitzvot','מצוות לא תעשה')">מצוות לא תעשה</button><button class="bigbtn alt" onclick="openRambamIntro('contents','תוכן החיבור')">תוכן החיבור</button><button class="bigbtn alt" onclick="openRambamIntro('mitzvot-intros','מבואות המצוות להלכות')">מבואות המצוות להלכות</button></div>
+  </div>
+</section>
+
+<section id="midrashim">
+  <h2>מדרשים</h2>
+  <div class="card royal-card">
+    <div class="dafhead" style="text-align:center">מדרש רבה</div>
+    <p style="margin:6px 0">מדרש רבה על חמשת חומשי תורה, לפי סדר הפרשיות.</p>
+    <select id="midrashSel-rabbah" style="width:100%;font-size:21px;padding:12px;margin:8px 0"></select>
+    <button class="bigbtn gold" onclick="openMidrash('rabbah')">קריאת מדרש רבה לפרשה</button>
+  </div>
+  <div class="card royal-card">
+    <div class="dafhead" style="text-align:center">מדרש תנחומא</div>
+    <p style="margin:6px 0">מדרש תנחומא על התורה, לפי סדר הפרשיות.</p>
+    <select id="midrashSel-tanchuma" style="width:100%;font-size:21px;padding:12px;margin:8px 0"></select>
+    <button class="bigbtn gold" onclick="openMidrash('tanchuma')">קריאת מדרש תנחומא לפרשה</button>
+  </div>
+  <div class="card royal-card">
+    <div class="dafhead" style="text-align:center">ילקוט שמעוני</div>
+    <p style="margin:6px 0">ילקוט שמעוני על התורה, לפי סדר הפרשיות.</p>
+    <select id="midrashSel-yalkut" style="width:100%;font-size:21px;padding:12px;margin:8px 0"></select>
+    <button class="bigbtn gold" onclick="openMidrash('yalkut')">קריאת ילקוט שמעוני לפרשה</button>
   </div>
 </section>
 
@@ -1781,6 +1808,7 @@ function renderParashaAndSpecial(){
   $('special').innerHTML=html;
   renderChok();
   renderZohar();
+  if(!midrashIndex)fillMidrashim();
   renderSichot();
 }
 function renderQuick(){
@@ -2293,6 +2321,7 @@ function openZohar(dayIdx){
   if(!par){showMsg('פרשת השבוע עדיין נטענת. נסו שוב בעוד רגע.','הזוהר הקדוש יומי');return;}
   var seq=openReader('הזוהר הקדוש היומי - פרשת '+par[1]+', יום '+WEEKDAYS[dayIdx]);
   var slugs=chokSlugs(par[1]).filter(function(sl){return !ZOHAR_NO_FILE[sl];});
+  if(ZOHAR_SPECIAL[par[1]]){openZoharSpecial(dayIdx,seq);return;}
   if(ZOHAR_MISSING[par[1]]||!slugs.length){openZoharFromChok(dayIdx,seq);return;}
   fetchJSON('assets/zohar-'+slugs[0]+'.json').then(function(d){
     if(readerStale(seq))return;
@@ -2305,6 +2334,65 @@ function openZohar(dayIdx){
     if(readerStale(seq))return;
     openZoharFromChok(dayIdx,seq);
   });
+}
+
+var ZOHAR_SPECIAL={'כי־תבוא':['assets/zohar-chadash-ki-tavo.json','זוהר חדש - פרשת כי־תבוא'],
+ 'נצבים':['assets/zohar-vayeilech.json','ספר הזהר - פרשת וילך'],
+ 'וזאת הברכה':['assets/zohar-haazinu.json','ספר הזהר - פרשת האזינו והאדרא זוטא'],
+ 'מסעי':['assets/zohar-matot.json','ספר הזהר - פרשת מטות']};
+function openZoharSpecial(dayIdx,seq){
+  var par=state.parasha,sp=ZOHAR_SPECIAL[par[1]];
+  fetchJSON(sp[0]).then(function(d){
+    if(readerStale(seq))return;
+    var blocks=(d.days[dayIdx]||[]).slice();
+    if(!blocks.length){d.days.forEach(function(day){blocks=blocks.concat(day);});}
+    blocks.unshift(['h',sp[1]+', יום '+WEEKDAYS[dayIdx]]);
+    renderBlocks(blocks,true);
+  }).catch(function(){if(!readerStale(seq))openZoharFromChok(dayIdx,seq);});
+}
+function openZoharChadash(){
+  var sel=$('zoharChadashSel'),slug=sel.value,name=sel.options[sel.selectedIndex].text;
+  var dow=todayIL.getDay();
+  var seq=openReader('זוהר חדש - '+name+', יום '+WEEKDAYS[dow]);
+  fetchJSON('assets/zohar-chadash-'+slug+'.json').then(function(d){
+    if(readerStale(seq))return;
+    var blocks=(d.days[dow]||[]).slice();
+    blocks.unshift(['h',d.name+', יום '+WEEKDAYS[dow]]);
+    renderBlocks(blocks,true);
+  }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את זוהר חדש. בדקו את החיבור לרשת ונסו שוב.</p>';$('rToc').style.display='none';}});
+}
+function openRambamIntro(key,title){
+  var seq=openReader('הקדמות הרמב״ם - '+title);
+  var file=key==='mitzvot-intros'?'assets/rambam-mitzvot-intros.json':'assets/rambam-intro-'+key+'.json';
+  fetchJSON(file).then(function(blocks){
+    if(readerStale(seq))return;
+    renderBlocks(blocks.concat([['s','משנה תורה לרמב״ם.']]),true);
+  }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את ההקדמה. בדקו את החיבור לרשת ונסו שוב.</p>';$('rToc').style.display='none';}});
+}
+var MIDRASHIM={'rabbah':['midrash-rabbah','מדרש רבה'],'tanchuma':['midrash-tanchuma','מדרש תנחומא'],'yalkut':['yalkut-shimoni','ילקוט שמעוני']};
+var midrashIndex=null;
+function fillMidrashim(){
+  fetchJSON('assets/midrashim-index.json').then(function(idx){
+    midrashIndex=idx;
+    Object.keys(MIDRASHIM).forEach(function(k){
+      var sel=$('midrashSel-'+k); if(!sel)return;
+      var list=idx[MIDRASHIM[k][0]]||[];
+      sel.innerHTML=list.map(function(e,i){return '<option value="'+i+'">פרשת '+esc(e.parasha)+'</option>';}).join('');
+      if(state.parasha){for(var i=0;i<list.length;i++){if(list[i].parasha===state.parasha[1]){sel.value=String(i);break;}}}
+    });
+  }).catch(function(){});
+}
+function openMidrash(k){
+  var sel=$('midrashSel-'+k);
+  if(!midrashIndex||!sel||sel.value===''){showMsg('המדרשים עדיין נטענים. נסו שוב בעוד רגע.','מדרשים');return;}
+  var e=midrashIndex[MIDRASHIM[k][0]][Number(sel.value)];
+  var seq=openReader(MIDRASHIM[k][1]+' - פרשת '+e.parasha);
+  Promise.all(e.files.map(function(f){return fetchJSON('assets/'+f);})).then(function(datas){
+    if(readerStale(seq))return;
+    var blocks=[['h',MIDRASHIM[k][1]+' - פרשת '+e.parasha]];
+    datas.forEach(function(d){blocks=blocks.concat(d.blocks||[]);});
+    renderBlocks(blocks,true);
+  }).catch(function(){if(!readerStale(seq)){$('rBody').innerHTML='<p>לא הצלחנו לטעון את המדרש. בדקו את החיבור לרשת ונסו שוב.</p>';$('rToc').style.display='none';}});
 }
 var rambamOffset=0;
 function rambamIdx(total){var d=cycleDay()+rambamOffset;return ((d%total)+total)%total;}
@@ -2524,12 +2612,13 @@ document.addEventListener('DOMContentLoaded',function(){
     bar.style.width=(max>0?Math.min(100,el.scrollTop/max*100):0)+'%';
   });
   $('rambamBtn').onclick=openRambam;
+  var zcb=$('zoharChadashBtn'); if(zcb)zcb.onclick=openZoharChadash;
   $('rambamPrev').onclick=function(){rambamOffset--;renderRambam();};
   $('rambamNext').onclick=function(){rambamOffset++;renderRambam();};
 });
 
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){var swHadController=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swHadController||swReloaded)return;swReloaded=true;location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=20',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){var swHadController=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swHadController||swReloaded)return;swReloaded=true;location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=24',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});});}</script>
 <script>
 (function(){
 'use strict';
