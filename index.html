@@ -230,6 +230,7 @@ section>h2::before,section>h2::after{content:"";flex:1;height:2px;background:lin
 .archive .empty{color:var(--muted);font-size:17px;margin:4px 0}
 .player.portrait{aspect-ratio:9/16;max-height:74vh;max-width:430px;margin:0 auto}
 .player.portrait video{object-fit:contain}
+.halacha-text{text-align:right;direction:rtl;font-size:20px;line-height:1.75;margin:14px 2px 4px}.halacha-text p{margin:0 0 12px}.halacha-text:empty{display:none}
 .nowplaying{text-align:center;font-size:22px;font-weight:bold;color:var(--navy);margin:0 0 10px}
 @media (prefers-color-scheme: dark){.nowplaying{color:var(--gold2)}}
 .vidnav{display:flex;gap:10px;margin-top:12px}
@@ -852,9 +853,10 @@ button.on,.bigbtn.on{color:#ffffff!important;-webkit-text-fill-color:#ffffff!imp
   <div class="video-grid" style="grid-template-columns:1fr">
     <div class="video-card">
       <h3>הלכה יומית מאת הרב</h3>
-      <p class="video-sub">35 סרטוני הלכה יומית של הרב יוסף אלנקווה שליט״א, לפי הסדר מהמוקדם</p>
+      <p class="video-sub">36 סרטוני הלכה יומית של הרב יוסף אלנקווה שליט״א, לפי הסדר מהמוקדם</p>
       <p class="nowplaying" id="halachaNow"></p>
       <div class="player" id="halachaPlayer"></div>
+      <div class="halacha-text" id="halachaText" dir="rtl"></div>
       <div class="archive" id="halachaArchive"></div>
     </div>
   </div>
@@ -2162,14 +2164,15 @@ var HALACHA_VIDEOS=[
  {n:25,sec:122,title:"צום עשרה בטבת",date:"ח׳ בטבת תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1o0FU2HXyGzgjk6zxWhV02uQg0Q9ouOuQ'},
  {n:26,sec:95,title:"קריאת שמע — בן איש חי",date:"י״ח בטבת תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1Acide8s16BfbX4_ppMellt92wHBjeZNb'},
  {n:27,sec:98,title:"ליל כ׳ בטבת — יום פטירת הרמב״ם, שולחן ערוך סימן א׳",date:"ליל כ׳ בטבת תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1ZTzgvD8TDTtAF6SbM-4tzvX3ujetQ9IO'},
- {n:28,sec:142,title:"ואהבת את ה׳ אלוקיך וואהבת לרעך כמוך — תנא דבי אליהו",date:"",src:'https://drive.google.com/uc?export=download&id=1MLbt9Xc60m4RhSSGkENSgVR27oQ7VsJY'},
- {n:29,sec:77,title:"בר מצווה — ברוך שפטרני מעונשו של זה",date:"",src:'https://drive.google.com/uc?export=download&id=1L1gvsKEcbzH8TWvrN3A6qOwp6ZhRbdvn'},
- {n:30,sec:136,title:"שיר של יום — שירת הלויים",date:"",src:'https://drive.google.com/uc?export=download&id=1y5MchCa3PfObXL3ycnVDeuaVNF2wqpRX'},
- {n:31,sec:115,title:"באפס עצים תכבה אש — זהירות בדיבור",date:"",src:'https://drive.google.com/uc?export=download&id=1YPkm7GXFp9_FQkzxQOe__x7rNdvVJ5ZY'},
- {n:32,sec:91,title:"תפילה בציבור — עת רצון",date:"",src:'https://drive.google.com/uc?export=download&id=13aslDIERXpWrJJdq02SQlnObZmjEncED'},
- {n:33,sec:121,title:"אני לדודי ודודי לי — דברי חכם רבי שאול נחמיאס",date:"",src:'https://drive.google.com/uc?export=download&id=1TJQsp-fc_TA5_pEykRn-bWLP3LL5T0Rd'},
- {n:34,sec:131,title:"כיבוד אב ואם — שולחן ערוך יורה דעה סימן ר״מ",date:"",src:'https://drive.google.com/uc?export=download&id=1WEB2YIJnx9MqAmdSVNXvdjWfiuxw5UEH'},
- {n:35,sec:176,title:"מצווה אחת מיוחדת — אבינתן אור וכיבוד אב ואם",date:"",src:'https://drive.google.com/uc?export=download&id=1roGqaNsTbv_1JEHPnd1zjHbNIN0Ns8ge'}
+ {n:28,sec:147,title:"שאין אנו עזי פנים",date:"כ״ב בטבת תשפ״ז",src:'https://drive.google.com/uc?export=download&id=1-AoIX4JDmkkLD3artQhEmHslzcLgdMWG',text:"<p>בכל יום, כשאנחנו אומרים תחנון, אנחנו קודם כול מבקשים ממש סליחה, אנא, מתחננים על נפשנו. ואנחנו אומרים ככה, תשימו לב:</p><p>אָנָּא ה׳ אֱלֹקֵינוּ וֵאלֹקֵי אֲבוֹתֵינוּ, תָּבוֹא לְפָנֶיךָ תְּפִלָּתֵנוּ וְאַל תִּתְעַלַּם מַלְכֵּנוּ מִתְּחִנָּתֵנוּ, שֶׁאֵין אָנוּ עַזֵּי פָנִים וּקְשֵׁי עֹרֶף לוֹמַר לְפָנֶיךָ ה׳ אֱלֹקֵינוּ וֵאלֹקֵי אֲבוֹתֵינוּ צַדִּיקִים אֲנַחְנוּ וְלֹא חָטָאנוּ, אֲבָל חָטָאנוּ אֲנַחְנוּ וַאֲבוֹתֵינוּ (תחנון)</p><p>זה מובן. אבל פתאום אנחנו מוסיפים עוד משפט, ואנחנו אומרים: שאין אנחנו עזי פנים וקשי עורף לומר לפניך ה׳ אלוקינו ואלוקי אבותינו צדיקים אנחנו ולא חטאנו, אבל חטאנו אנחנו ואבותינו.</p><p>למה אנחנו אומרים את המשפט הזה, שאין אנחנו עזי פנים וקשי עורף? ראיתי פירוש מתוק של רבי נחמן מברסלב, שמביא אותו רבי נתן בליקוטי הלכות. הוא אומר ככה, תקשיבו טוב מה שאומר רבי נחמן מברסלב: זו באמת עזות מצח, שיהודי עומד לפני הקדוש ברוך הוא והוא אומר לו: ריבונו של עולם, אשמתי, בגדתי, גזלתי. איך אתה ... ככה לדבר לפני הקדוש ברוך הוא, להגיד לקדוש ברוך הוא: עשיתי הפוך ממה שציווית אותי לעשות? אתה אמרת לי לא לגנוב, ואני גנבתי. אתה אמרת לי לא לנאוף, ואני נאפתי, חלילה. אמרת לי לא להישבע לשקר, ונשבעתי לשקר. זאת צריכה להיות עזות פנים, שאנחנו אומרים לפניך את התחנון.</p><p>לכן אנחנו מתנצלים, ואנחנו אומרים: ריבונו של עולם, אנחנו יודעים שאתה, הקדוש ברוך הוא, בעל הבית. אנחנו יודעים שציווית אותנו בתורתך הקדושה תרי״ג מצוות, רמ״ח מצוות עשה ושס״ה מצוות לא תעשה. ואנחנו גם יודעים שזה עזות מצח להמרות את רצונך ולא לעשות מה שאמרת. את אשר טיהרת טימאנו, את אשר טימאת טיהרנו, את אשר אסרת התרנו, את אשר התרת אסרנו. אנחנו יודעים.</p><p>ולכן אנחנו מתנצלים, לפני שאנחנו אומרים בכלל שגם לא היינו בסדר, וגם אנחנו אומרים שלא היינו בסדר. על זה אנחנו מתחננים ואומרים: אנא ה׳ אלוקינו, תסלח לנו וכפר לכל עמך ישראל.</p><p>ואתם יודעים, שבת זה מלשון:</p><p>וְשַׁבְתָּ עַד ה׳ אֱלֹקֶיךָ (דברים ל, ב)</p><p>שנזכה לעשות תשובה שלמה כל ימינו ולעולם, וכל השבתות. אמן ואמן.</p>"},
+ {n:29,sec:142,title:"ואהבת את ה׳ אלוקיך וואהבת לרעך כמוך — תנא דבי אליהו",date:"",src:'https://drive.google.com/uc?export=download&id=1MLbt9Xc60m4RhSSGkENSgVR27oQ7VsJY'},
+ {n:30,sec:77,title:"בר מצווה — ברוך שפטרני מעונשו של זה",date:"",src:'https://drive.google.com/uc?export=download&id=1L1gvsKEcbzH8TWvrN3A6qOwp6ZhRbdvn'},
+ {n:31,sec:136,title:"שיר של יום — שירת הלויים",date:"",src:'https://drive.google.com/uc?export=download&id=1y5MchCa3PfObXL3ycnVDeuaVNF2wqpRX'},
+ {n:32,sec:115,title:"באפס עצים תכבה אש — זהירות בדיבור",date:"",src:'https://drive.google.com/uc?export=download&id=1YPkm7GXFp9_FQkzxQOe__x7rNdvVJ5ZY'},
+ {n:33,sec:91,title:"תפילה בציבור — עת רצון",date:"",src:'https://drive.google.com/uc?export=download&id=13aslDIERXpWrJJdq02SQlnObZmjEncED'},
+ {n:34,sec:121,title:"אני לדודי ודודי לי — דברי חכם רבי שאול נחמיאס",date:"",src:'https://drive.google.com/uc?export=download&id=1TJQsp-fc_TA5_pEykRn-bWLP3LL5T0Rd'},
+ {n:35,sec:131,title:"כיבוד אב ואם — שולחן ערוך יורה דעה סימן ר״מ",date:"",src:'https://drive.google.com/uc?export=download&id=1WEB2YIJnx9MqAmdSVNXvdjWfiuxw5UEH'},
+ {n:36,sec:176,title:"מצווה אחת מיוחדת — אבינתן אור וכיבוד אב ואם",date:"",src:'https://drive.google.com/uc?export=download&id=1roGqaNsTbv_1JEHPnd1zjHbNIN0Ns8ge'}
 ];
 function hebrewDateOf(iso){
   var p=iso.split('-'),h=jdToHebrew(gregToJD(+p[0],+p[1],+p[2]));
@@ -2211,6 +2214,7 @@ function renderHalacha(){
     player.style.padding='0';
     player.innerHTML='<video controls playsinline preload="metadata" poster="assets/halacha-poster.svg" src="'+v.src+'"></video>';
     nowEl.textContent='הלכה יומית '+v.n+' מתוך '+HALACHA_VIDEOS.length+' · '+v.title+(v.date?' · '+v.date:'')+' · '+fmtDur(v.sec);
+    var ht=$('halachaText'); if(ht)ht.innerHTML=v.text?('<h4 style="margin:0 0 8px">'+esc(v.title)+(v.date?' · '+esc(v.date):'')+'</h4>'+v.text):'';
     arch.querySelectorAll('button[data-n]').forEach(function(b){b.classList.toggle('on',+b.dataset.n===v.n);});
     var prev=$('halPrev'),next=$('halNext');
     if(prev)prev.disabled=cur<=0;
@@ -2231,7 +2235,7 @@ function renderHalacha(){
   });
   $('halPrev').onclick=function(){show(cur-1,true);};
   $('halNext').onclick=function(){show(cur+1,true);};
-  show(cur,false);
+  show(27,false);
 }
 /* pitgam / shiur / zohar / rambam */
 var CYCLE_START=new Date(2026,11,29);
