@@ -4,9 +4,9 @@
   "description": "קול התורה מבית המדרש כתר שאול, בראשות הרה״ג יוסף אלנקווה שליט״א, ושיעורי הרב צבי יהודה לפרשת השבוע",
   "lang": "he",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./?source=pwa",
   "scope": "./",
-  "id": "kol-hatorah",
+  "id": "./",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -45,5 +45,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
